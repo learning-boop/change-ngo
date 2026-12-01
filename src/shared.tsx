@@ -54,7 +54,7 @@ export function useTouchColour() {
     const els = document.querySelectorAll<HTMLElement>('main > section, .site-foot')
     const io = new IntersectionObserver(
       entries => entries.forEach(en => en.target.classList.toggle('in-focus', en.isIntersecting)),
-      { rootMargin: '-45% 0px -45% 0px' },
+      { rootMargin: '-25% 0px -25% 0px' }, // colour zone: the middle half of the screen
     )
     els.forEach(el => io.observe(el))
     return () => io.disconnect()
