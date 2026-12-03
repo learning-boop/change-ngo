@@ -40,14 +40,15 @@ const INITIATIVES: Initiative[] = [
   { name: 'Annapurna', sub: 'Food for the needy', icon: 'bowl', photo: 'food-distribution' },
   { name: 'Suraksha', sub: 'Safe child & women', icon: 'shield', photo: 'suraksha', pos: '68% 40%' },
   { name: 'Sahaya', sub: 'Livelihood initiative', icon: 'people', photo: 'news-stem', pos: '50% 35%' },
-  { name: 'Yuva', sub: 'Youth empowerment', icon: 'cap', photo: null },
+  { name: 'Yuva', sub: 'Youth empowerment', icon: 'cap', photo: 'sewing-machine', pos: '40% 40%' },
   { name: 'Vikas', sub: 'Village development', icon: 'huts', photo: 'guiding-children', pos: '45% 60%' },
   { name: 'Life Changer', sub: 'Honouring change makers', icon: 'star', photo: 'events-4', pos: '35% 40%' },
   { name: 'Life Saver', sub: 'CPR & emergency action', icon: 'pulse', photo: 'hero-help', pos: '62% 50%' },
   { name: 'Swachh Maan', sub: 'Clean · caring · conscious citizens', icon: 'broom', photo: 'swachh-kids', pos: '50% 40%' },
-  { name: 'Human Library', sub: 'Share time, share knowledge', icon: 'library', photo: null },
+  { name: 'Human Library', sub: 'Share time, share knowledge', icon: 'library', photo: 'master-sai', pos: '45% 40%' },
+  { name: 'Social Passport', sub: 'Access to identity, rights & welfare', icon: 'passport', photo: 'smiling-child', pos: '62% 40%' },
   { name: 'Second Life', sub: 'Reuse · recycle · recreate', icon: 'recycle', photo: null },
-  { name: 'Change Lab', sub: 'Social innovation laboratory', icon: 'flask', photo: null },
+  { name: 'Change Lab', sub: 'Social innovation laboratory', icon: 'flask', photo: 'digital-classroom', pos: '50% 40%' },
 ]
 
 const IMPACT: [string, number, string][] = [
@@ -61,7 +62,7 @@ type Menu = { label: string; href?: string; items?: [string, string][] }
 const MENU: Menu[] = [
   { label: 'Home', href: '#top' },
   { label: 'About', items: [['Who we are', `${ABOUT_PAGE}#who`], ['Our founders', `${ABOUT_PAGE}#founders`], ['Transparency', `${ABOUT_PAGE}#transparency`], ['FAQ', `${ABOUT_PAGE}#faq`]] },
-  { label: 'Our Initiatives', items: [['All 18 initiatives', '#initiatives'], ['Vidya · education', '#initiatives'], ['Aarogya · health', '#initiatives'], ['Annapurna · food', '#initiatives'], ['Suraksha · safety', '#initiatives']] },
+  { label: 'Our Initiatives', items: [['All 19 initiatives', '#initiatives'], ['Vidya · education', '#initiatives'], ['Aarogya · health', '#initiatives'], ['Annapurna · food', '#initiatives'], ['Suraksha · safety', '#initiatives']] },
   { label: 'Impact', href: '#impact' },
   { label: 'Get Involved', items: [['Volunteer with us', LINKS.volunteer], ['Partner with us (CSR)', LINKS.partner], ['Donate', '#give-hope']] },
   { label: 'Media', items: [...(STORY_VIDEO ? [['Watch our story', STORY_VIDEO] as [string, string]] : []), ...SOCIAL.map(([n, h]) => [n, h] as [string, string])] },
@@ -211,39 +212,180 @@ function Hero() {
   )
 }
 
-/* ---------------- initiatives ---------------- */
+/* ---------------- initiatives: a slowly turning 3D ring ---------------- */
+const N_INIT = INITIATIVES.length
+const STEP = 360 / N_INIT
+const SPIN = 360 / 70000        // degrees per millisecond: one full turn every 70 seconds
+const wrap = (a: number) => ((a % 360) + 540) % 360 - 180   // any angle → -180…180
+
 function Initiatives({ query, clear }: { query: string; clear: () => void }) {
+  const stageRef = useRef<HTMLDivElement>(null)
+  const ringRef = useRef<HTMLUListElement>(null)
+  const tiles = useRef<(HTMLLIElement | null)[]>([])
+  const st = useRef({ angle: 0, target: null as number | null, hover: false, focus: false, drag: false, moved: 0, lastX: 0, vel: 0, radius: 600 })
+  const [front, setFront] = useState(0)
+
   const q = query.trim().toLowerCase()
   const hit = (x: Initiative) => !q || (x.name + ' ' + x.sub).toLowerCase().includes(q)
-  const list = INITIATIVES.filter(hit)
+  const matches = INITIATIVES.filter(hit)
+
+  /** turn the ring so tile k comes to the front, the short way round */
+  const bringToFront = (k: number) => {
+    const s = st.current
+    s.target = s.angle + wrap(-k * STEP - s.angle)
+  }
+
+  // size: tile width follows the stage width; radius fits all tiles around the ring
+  useEffect(() => {
+    const stage = stageRef.current
+    if (!stage) return
+    const size = () => {
+      const w = stage.clientWidth
+      const tw = Math.round(Math.max(150, Math.min(230, w * 0.16)))
+      const th = Math.round(tw * 1.3)
+      const r = Math.round((N_INIT * (tw + (w < 760 ? 14 : 22))) / (2 * Math.PI))
+      st.current.radius = r
+      stage.style.setProperty('--tw', `${tw}px`)
+      stage.style.setProperty('--th', `${th}px`)
+      stage.style.setProperty('--r', `${r}px`)
+    }
+    size()
+    const ro = new ResizeObserver(size)
+    ro.observe(stage)
+    return () => ro.disconnect()
+  }, [])
+
+  // animation loop: spin, ease to a target, drag inertia, and shade each tile by how far round it is
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const s = st.current
+    let raf = 0, last = performance.now(), visible = true, shownFront = -1
+    const frame = (now: number) => {
+      const dt = Math.min(64, now - last); last = now
+      if (s.target !== null) {
+        const d = s.target - s.angle
+        s.angle += reduced ? d : d * Math.min(1, dt * 0.006)
+        if (Math.abs(d) < 0.05) { s.angle = s.target; s.target = null }
+      } else if (!s.drag) {
+        if (Math.abs(s.vel) > 0.002) { s.angle += s.vel * dt; s.vel *= Math.pow(0.94, dt / 16) }
+        else if (!reduced && !s.hover && !s.focus) s.angle -= SPIN * dt
+      }
+      const ring = ringRef.current
+      if (ring) {
+        ring.style.transform = `translateZ(calc(var(--r) * -1)) rotateX(-7deg) rotateY(${s.angle.toFixed(3)}deg)`
+        tiles.current.forEach((el, k) => {
+          if (!el) return
+          const rel = wrap(k * STEP + s.angle)
+          el.style.setProperty('--f', ((Math.cos((rel * Math.PI) / 180) + 1) / 2).toFixed(3))
+        })
+        const f = ((Math.round(-s.angle / STEP) % N_INIT) + N_INIT) % N_INIT
+        if (f !== shownFront) { shownFront = f; setFront(f) }
+      }
+      if (visible) raf = requestAnimationFrame(frame)
+    }
+    raf = requestAnimationFrame(frame)
+    // pause while the section is off screen
+    const io = new IntersectionObserver(([en]) => {
+      visible = en.isIntersecting
+      if (visible) { cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(frame) }
+    })
+    if (stageRef.current) io.observe(stageRef.current)
+    return () => { cancelAnimationFrame(raf); io.disconnect() }
+  }, [])
+
+  // searching from the header brings the first match to the front
+  useEffect(() => {
+    if (!q) return
+    const k = INITIATIVES.findIndex(hit)
+    if (k >= 0) bringToFront(k)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q])
+
+  // drag / swipe to spin
+  const onDown = (e: React.PointerEvent) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return
+    const s = st.current
+    s.drag = true; s.moved = 0; s.lastX = e.clientX; s.vel = 0; s.target = null
+  }
+  const onMove = (e: React.PointerEvent) => {
+    const s = st.current
+    if (!s.drag) return
+    const dx = e.clientX - s.lastX
+    if (Math.abs(dx) > 2 && !stageRef.current?.hasPointerCapture(e.pointerId)) stageRef.current?.setPointerCapture(e.pointerId)
+    s.lastX = e.clientX
+    s.moved += Math.abs(dx)
+    const da = (dx / s.radius) * (180 / Math.PI) * 0.9
+    s.angle += da
+    s.vel = da / 16
+  }
+  const onUp = () => { st.current.drag = false }
+
+  // tilt the tile under the mouse toward the pointer
+  const tilt = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return
+    const el = e.currentTarget, r = el.getBoundingClientRect()
+    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5
+    el.style.setProperty('--ry', `${(x * 18).toFixed(2)}deg`)
+    el.style.setProperty('--rx', `${(-y * 14).toFixed(2)}deg`)
+    el.style.setProperty('--gx', `${((x + 0.5) * 100).toFixed(1)}%`)
+    el.style.setProperty('--gy', `${((y + 0.5) * 100).toFixed(1)}%`)
+  }
+  const untilt = (e: React.PointerEvent<HTMLDivElement>) => {
+    const el = e.currentTarget
+    el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg')
+  }
+
   return (
     <section className="h2-init" id="initiatives" aria-labelledby="init-title">
       <div className="h2-wrap">
         <div className="h2-title reveal">
           <h2 id="init-title">Our Initiatives</h2>
-          <p>Focused programs for lasting social impact.</p>
+          <p>Focused programmes for lasting social impact.</p>
         </div>
         {q && (
           <p className="h2-filter" role="status">
-            {list.length ? `${list.length} initiative${list.length > 1 ? 's' : ''} match “${query}”` : `No initiative matches “${query}”`}
+            {matches.length ? `${matches.length} initiative${matches.length > 1 ? 's' : ''} match “${query}”` : `No initiative matches “${query}”`}
             <button type="button" onClick={clear}>Show all</button>
           </p>
         )}
-        <ul className="h2-tiles">
-          {/* tiles that don't match the search are hidden, not removed, so their reveal state is kept */}
+      </div>
+
+      <div ref={stageRef} className="ring-stage reveal"
+        onMouseEnter={() => { st.current.hover = true }} onMouseLeave={() => { st.current.hover = false; st.current.drag = false }}
+        onFocus={() => { st.current.focus = true }} onBlur={() => { st.current.focus = false }}
+        onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
+        <span className="ring-floor" aria-hidden="true" />
+        <ul ref={ringRef} className="ring" aria-label={`${N_INIT} initiatives`}>
           {INITIATIVES.map((x, k) => (
-            <li key={x.name} hidden={!hit(x)} className={`h2-tile reveal${x.photo ? '' : ' no-photo'}`} style={{ transitionDelay: `${(k % 6) * 50}ms` }}>
-              {x.photo
-                ? <img src={img(x.photo)} alt="" loading="lazy" style={x.pos ? { objectPosition: x.pos } : undefined} />
-                : <span className="h2-ghost" aria-hidden="true"><I n={x.icon} size={150} stroke={1} /></span>}
-              <div className="h2-tile-txt">
-                <span className="h2-tile-ic"><I n={x.icon} size={24} /></span>
-                <div><h3>{x.name}</h3><p>{x.sub}</p></div>
+            <li key={x.name} ref={el => { tiles.current[k] = el }}
+              className={`ring-tile${k === front ? ' front' : ''}${q && !hit(x) ? ' dim' : ''}${x.photo ? '' : ' no-photo'}`}
+              style={{ transform: `rotateY(${(k * STEP).toFixed(3)}deg) translateZ(var(--r))` }}>
+              <div className="ring-card" tabIndex={0} role="button" aria-label={`${x.name}: ${x.sub}`}
+                onFocus={() => { if (!st.current.drag) bringToFront(k) }} onClick={() => { if (st.current.moved < 6) bringToFront(k) }}
+                onKeyDown={e => { if (e.key === 'ArrowRight') { e.preventDefault(); bringToFront((k + 1) % N_INIT); (e.currentTarget.closest('ul')?.children[(k + 1) % N_INIT]?.firstElementChild as HTMLElement | null)?.focus() } if (e.key === 'ArrowLeft') { e.preventDefault(); const j = (k - 1 + N_INIT) % N_INIT; bringToFront(j); (e.currentTarget.closest('ul')?.children[j]?.firstElementChild as HTMLElement | null)?.focus() } }}
+                onPointerMove={tilt} onPointerLeave={untilt}>
+                {x.photo
+                  ? <img src={img(x.photo)} alt="" loading="lazy" draggable={false} style={x.pos ? { objectPosition: x.pos } : undefined} />
+                  : <span className="h2-ghost" aria-hidden="true"><I n={x.icon} size={150} stroke={1} /></span>}
+                <span className="ring-shine" aria-hidden="true" />
+                <div className="h2-tile-txt">
+                  <span className="h2-tile-ic"><I n={x.icon} size={22} /></span>
+                  <div><h3>{x.name}</h3><p>{x.sub}</p></div>
+                </div>
+                <span className="ring-fog" aria-hidden="true" />
               </div>
+              <div className="ring-back" aria-hidden="true"><I n={x.icon} size={40} stroke={1.3} /><b>{x.name}</b></div>
             </li>
           ))}
         </ul>
       </div>
+
+      <div className="h2-wrap ring-ctl">
+        <button type="button" className="ring-btn" aria-label="Previous initiative" onClick={() => bringToFront((front - 1 + N_INIT) % N_INIT)}><I n="left" size={20} /></button>
+        <p aria-live="polite"><b>{INITIATIVES[front].name}</b><span>{String(front + 1).padStart(2, '0')} / {N_INIT}</span></p>
+        <button type="button" className="ring-btn" aria-label="Next initiative" onClick={() => bringToFront((front + 1) % N_INIT)}><I n="right" size={20} /></button>
+      </div>
+      <p className="ring-hint" aria-hidden="true">Drag to spin · click a programme to bring it forward</p>
     </section>
   )
 }

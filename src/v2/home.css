@@ -121,31 +121,59 @@ main > section,.site-foot{filter:grayscale(1);transition:filter .7s ease}
 .h2-title h2::after{content:"";position:absolute;left:4%;right:4%;bottom:0;height:5px;background:var(--ink);border-radius:4px;transform:skewX(-20deg)}
 .h2-title p{font-size:18px;color:var(--mute);border-left:2px solid var(--ink);padding-left:22px}
 
-/* ---------- initiatives ---------- */
-.h2-init{padding:46px 0 70px}
+/* ---------- initiatives: 3D ring ---------- */
+.h2-init{padding:46px 0 40px;overflow:hidden}
 .h2-filter{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:22px;font-weight:600}
 .h2-filter button{border:1.5px solid var(--ink);background:none;border-radius:999px;padding:6px 14px;font-weight:700}
-.h2-tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:38px}
-.h2-tile{position:relative;aspect-ratio:4/3.4;border-radius:14px;overflow:hidden;background:var(--ink);color:#fff;isolation:isolate;
-  box-shadow:0 14px 30px -22px rgba(0,0,0,.6)}
-.h2-tile[hidden]{display:none}
-.h2-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s ease}
-.h2-tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.35) 50%,rgba(0,0,0,.05) 100%)}
-.h2-tile.no-photo{background:repeating-linear-gradient(135deg,#151515 0 14px,#1c1c1c 14px 28px)}
-.h2-tile.no-photo::after{background:linear-gradient(0deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,0) 60%)}
-.h2-ghost{position:absolute;right:-24px;top:-18px;z-index:-1;color:rgba(255,255,255,.16);transition:transform .8s ease}
-.h2-tile-txt{position:absolute;left:0;right:0;bottom:0;padding:14px;display:flex;align-items:flex-end;gap:10px}
-.h2-tile-ic{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.8);
+.ring-stage{--tw:210px;--th:273px;--r:640px;position:relative;height:calc(var(--th) * 1.62);margin-top:18px;perspective:1700px;
+  perspective-origin:50% 40%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.ring-stage:active{cursor:grabbing}
+.ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.ring-floor{position:absolute;left:50%;top:calc(50% + var(--th) * .62);width:min(1100px,96%);height:120px;transform:translateX(-50%);
+  background:radial-gradient(closest-side,rgba(0,0,0,.28),rgba(0,0,0,.08) 60%,transparent);filter:blur(6px);pointer-events:none}
+.ring-tile{--f:1;position:absolute;left:calc(var(--tw) / -2);top:calc(var(--th) / -2);width:var(--tw);height:var(--th);transform-style:preserve-3d}
+.ring-card,.ring-back{position:absolute;inset:0;border-radius:16px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ring-card{--rx:0deg;--ry:0deg;--gx:50%;--gy:30%;background:var(--ink);color:#fff;isolation:isolate;outline:none;
+  transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;
+  box-shadow:0 30px 40px -26px rgba(0,0,0,.75),0 2px 0 rgba(255,255,255,.06) inset}
+.ring-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none;transition:transform .8s ease}
+.ring-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.35) 48%,rgba(0,0,0,.04) 100%)}
+.no-photo .ring-card{background:repeating-linear-gradient(135deg,#151515 0 14px,#1d1d1d 14px 28px)}
+.ring-card .h2-ghost{position:absolute;right:-24px;top:-18px;z-index:-1;color:rgba(255,255,255,.16)}
+.ring-shine{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(circle at var(--gx) var(--gy),rgba(255,255,255,.28),transparent 55%)}
+/* tiles further round the ring fade into grey fog */
+.ring-fog{position:absolute;inset:0;z-index:2;pointer-events:none;background:#e9e9e7;opacity:calc((1 - var(--f)) * .78)}
+.h2-tile-txt{position:absolute;left:0;right:0;bottom:0;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.h2-tile-ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.8);
   background:rgba(0,0,0,.3);transition:background .3s,color .3s}
-.h2-tile h3{font-family:var(--display);font-weight:400;font-size:21px;line-height:1.05;text-transform:uppercase;letter-spacing:.02em}
-.h2-tile p{font-size:12.5px;line-height:1.3;color:rgba(255,255,255,.82);margin-top:3px}
-.h2-tile.reveal{transform:translateY(22px) scale(.98)}
-.h2-tile.reveal.in{transform:none}
+.ring-card h3{font-family:var(--display);font-weight:400;font-size:clamp(19px,1.6vw,25px);line-height:1;text-transform:uppercase;letter-spacing:.02em}
+.ring-card p{font-size:12.5px;line-height:1.3;color:rgba(255,255,255,.82);margin-top:5px}
+.ring-back{transform:rotateY(180deg);background:#d9d9d6;color:#7a7a77;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  font-family:var(--display);font-size:18px;text-transform:uppercase;letter-spacing:.04em;text-align:center;padding:12px}
+.ring-tile.front .ring-card{box-shadow:0 40px 50px -24px rgba(0,0,0,.85),0 0 0 2px #fff,0 0 0 4px var(--ink)}
+.ring-tile.dim .ring-card{opacity:.25}
+.ring-card:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
 @media (hover:hover){
-  .h2-tile.in:hover{transform:translateY(-6px);transition:transform .4s,box-shadow .4s;box-shadow:0 24px 40px -22px rgba(0,0,0,.75)}
-  .h2-tile:hover img{transform:scale(1.08)}
-  .h2-tile:hover .h2-ghost{transform:rotate(-8deg) scale(1.08)}
-  .h2-tile:hover .h2-tile-ic{background:#fff;color:var(--ink)}
+  .ring-card:hover{box-shadow:0 46px 60px -26px rgba(0,0,0,.9)}
+  .ring-card:hover .ring-shine{opacity:1}
+  .ring-card:hover img{transform:scale(1.06)}
+  .ring-card:hover .h2-tile-ic{background:#fff;color:var(--ink)}
+}
+.ring-ctl{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:4px}
+.ring-ctl p{display:flex;flex-direction:column;align-items:center;min-width:190px;text-align:center}
+.ring-ctl b{font-family:var(--display);font-weight:400;font-size:26px;text-transform:uppercase;letter-spacing:.02em;line-height:1.1}
+.ring-ctl span{font-size:13px;color:var(--mute);letter-spacing:.12em;margin-top:2px}
+.ring-btn{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--ink);background:#fff;transition:background .2s,color .2s}
+.ring-btn:hover{background:var(--ink);color:#fff}
+.ring-hint{text-align:center;font-size:13px;color:var(--mute);margin-top:12px}
+@media (max-width:760px){
+  .ring-stage{perspective:1100px;height:calc(var(--th) * 1.8)}
+  .ring-card p{font-size:11.5px}
+  .h2-tile-txt{padding:11px}
+  .h2-tile-ic{width:34px;height:34px}
+  .ring-ctl b{font-size:22px}
+  .ring-ctl p{min-width:150px}
 }
 
 /* ---------- founder · impact · give hope ---------- */
@@ -209,7 +237,6 @@ main > section,.site-foot{filter:grayscale(1);transition:filter .7s ease}
   .h2-search.on input{width:150px}
 }
 @media (max-width:1200px){
-  .h2-tiles{grid-template-columns:repeat(4,1fr)}
   .h2-band-grid{grid-template-columns:1fr 1fr}
   .h2-founder{grid-column:1/-1;border-bottom:1px solid #cfcfcf}
   .h2-band-grid>.h2-impact{border-left:0}
@@ -247,11 +274,6 @@ main > section,.site-foot{filter:grayscale(1);transition:filter .7s ease}
   .h2-stats b{font-size:18px}
   .h2-title{gap:10px}
   .h2-title p{border:0;padding:0;font-size:16px;width:100%}
-  .h2-tiles{grid-template-columns:repeat(2,1fr);gap:10px}
-  .h2-tile{aspect-ratio:4/4.3}
-  .h2-tile-txt{flex-direction:column;align-items:flex-start;gap:8px;padding:12px}
-  .h2-tile-ic{width:36px;height:36px}
-  .h2-tile h3{font-size:19px}
   .h2-band-grid{grid-template-columns:1fr}
   .h2-band-grid>*{padding:30px 0 0;border-left:0 !important}
   .h2-band-grid>*+*{border-top:1px solid #cfcfcf}
