@@ -92,7 +92,7 @@ export function Counter({ to, suffix = '' }: { to: number; suffix?: string }) {
       io.disconnect()
       const start = performance.now()
       const tick = (t: number) => {
-        const p = Math.min(1, (t - start) / 1400)
+        const p = Math.min(1, Math.max(0, (t - start) / 1400)) // rAF time can be a little before start
         setVal(Math.round(to * (1 - Math.pow(1 - p, 3))))
         if (p < 1) requestAnimationFrame(tick)
       }
