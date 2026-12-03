@@ -161,7 +161,7 @@ function Hero() {
       <div className="h2-slides">
         {SLIDES.map((s, k) => (
           <img key={s.src} src={s.src} alt={k === i ? s.alt : ''} aria-hidden={k !== i}
-            className={k === i ? 'on' : ''} style={{ objectPosition: s.pos }} fetchPriority={k === 0 ? 'high' : 'low'} />
+            className={k === i ? 'on' : ''} style={{ objectPosition: s.pos }} loading={k === 0 ? 'eager' : 'lazy'} />
         ))}
       </div>
       <div className="h2-shade" aria-hidden="true" />
