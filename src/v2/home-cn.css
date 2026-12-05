@@ -1,0 +1,108 @@
+/* ============================================================
+   Change NGO — the colours of the main Change NGO home page.
+   Loaded last (after home-f-bw.css). White and warm off-white
+   sections, black panels, black headings, grey body text and the
+   yellow Donate buttons. Photos and the hero film are black &
+   white until you point at their section, then show in colour.
+   Give Hope keeps its own red.
+   To go back to black & white with gold, remove the import of
+   this file in src/main.tsx.
+   ============================================================ */
+:root{
+  --f-paper:#EFECE7; --f-paper2:#D7D3CB; --f-line:#D7D3CB;
+  --f-red:#000; --f-red-d:#222;
+  --f-ink:#000; --f-body:#757277; --f-mute:#6b686d; --f-dark:#000; --f-soft:#757277;
+  --cn-yellow:#F6D469; --cn-yellow-d:#E9C24A; --cn-cream:#FFFAEA;
+  /* the gold tokens from home-f-bw.css now mean the yellow */
+  --g:var(--cn-yellow); --g-lt:#FFE6A0; --g-dk:var(--cn-yellow-d);
+  --g-text:#000; --g-small:#000;
+  --g-grad:linear-gradient(100deg,#F6D469 0%,#FFE6A0 45%,#F6D469 70%,#E9C24A 100%);
+}
+::selection{background:var(--cn-yellow);color:#000}
+:focus-visible{outline-color:#000}
+
+/* ---------- photos and film: black & white until you point at their section ----------
+   Mouse: the section under the pointer shows in colour.
+   Phones: the section in the middle of the screen (useTouchColour in shared.tsx). */
+.fx-main > section img,.fx-main > section video{filter:grayscale(1) contrast(1.04) !important}
+@media (hover:hover){
+  .fx-main > section:hover img,.fx-main > section:hover video,
+  .fx-main > section:has(:focus-visible) img,.fx-main > section:has(:focus-visible) video{filter:none !important}
+}
+@media (hover:none){ .fx-main > section.in-focus img,.fx-main > section.in-focus video{filter:none !important} }
+.fx-hero-film video,.fx-hero-film img,.fx-founder-ph img{transition:transform 2.8s var(--ease),opacity .9s ease,filter .7s ease}
+.fx-founder-ph img{transition:transform 2.2s var(--ease),filter .7s ease}
+/* the logo keeps its colours */
+.h2-logo img,.fx-foot img{filter:none !important}
+
+/* ---------- section backgrounds: white, off-white, black ---------- */
+.fx-hero,.fx-numbers,.fx-pano,.fx-certs{background:#fff}
+.fx-init,.fx-stories{background:var(--f-paper)}
+.fx-band,.fx-cta,.fx-cta-panel{background:#000}
+
+/* ---------- highlighted words ---------- */
+/* on white and off-white: black words over a yellow marker stroke */
+.fx-hero h1 em,.fx-init-head h2 em,.fx-head h2 em,.fx-certs-head h2 em{color:#000}
+.fx-split em .w>span{background:linear-gradient(var(--cn-yellow),var(--cn-yellow)) 0 88%/100% 34% no-repeat}
+.fx-split em{color:#000}
+/* founder: white panel with black words; the highlighted words get the yellow marker stroke */
+.fx-founder{background:#fff;color:#000;border-top:1px solid var(--f-line);border-bottom:1px solid var(--f-line)}
+.fx-founder :focus-visible{outline-color:#000}
+.fx-founder .big{color:#000}
+.fx-founder .big em{color:#000}
+.fx-founder .big em .lw{-webkit-background-clip:border-box;background-clip:border-box;color:#000;
+  background:linear-gradient(transparent 60%,var(--cn-yellow) 60%,var(--cn-yellow) 92%,transparent 92%)}
+.fx-founder .rest{color:var(--f-body)}
+.fx-founder-ph .frame{background:var(--cn-yellow)}
+.fx-founder-ph figcaption,.fx-founder .fx-label.light,.fx-sign .sig,.fx-founder .who b{color:#000}
+.fx-founder .fx-label.light i{background:var(--cn-yellow)}
+.fx-founder .who span{color:var(--f-body)}
+.fx-sign{border-top-color:var(--f-line)}
+.fx-founder .fx-link.light{color:#000}
+.fx-founder .fx-link.light svg{color:#000}
+.fx-founder-mark{-webkit-text-stroke-color:rgba(0,0,0,.07)}
+/* the band on black: yellow words */
+.fx-band{color:var(--cn-yellow)}
+.fx-band i{color:#fff}
+
+/* small labels and tags on light backgrounds stay black */
+.fx-story .tg,.fx-found button{color:#000}
+
+/* ---------- lines ---------- */
+.fx-label i,.fx-rule,.fx-big>span i,.fx-hero .fx-rule{background:var(--cn-yellow)}
+.fx-certs ul::before{background:#000}
+.fx-progress{background:var(--cn-yellow)}
+.fx-cue i::after{background:#000}
+.fx-small{border-left-color:var(--f-line)}
+@media (max-width:900px){ .fx-small{border-top-color:var(--f-line)} }
+
+/* ---------- buttons ---------- */
+/* Donate: yellow with black text, as on the main site */
+.h2-head .h2-donate{background:var(--cn-yellow);border-color:var(--cn-yellow);color:#000}
+.h2-head .h2-donate:hover{background:#000;border-color:#000;color:#fff;background-position:0 0}
+/* the main red button: yellow, sweeps to black */
+.fx-btn.red{background:var(--cn-yellow);border-color:var(--cn-yellow);color:#000}
+.fx-btn.red svg{color:#000}
+.fx-btn.red::before{background:#000}
+.fx-btn.red:hover{background:var(--cn-yellow);border-color:#000;color:#fff}
+.fx-btn.red:hover svg{color:#fff}
+.fx-link svg{color:#000}
+.fx-link.light svg{color:var(--cn-yellow)}
+.fx-arrows button:hover{background:var(--cn-yellow);border-color:var(--cn-yellow);color:#000}
+.fx-pause:hover{background:var(--cn-yellow);border-color:var(--cn-yellow);color:#000}
+.fx-watch .disc{box-shadow:inset 0 0 0 2px var(--cn-yellow)}
+html.mo .fx-watch .disc::after{border-color:var(--cn-yellow)}
+.fx-count .bar i{background:var(--cn-yellow)}
+
+/* ---------- header, cursor, footer, phone tab bar ---------- */
+.h2-nav>ul>li>a:hover,.h2-nav>ul>li:hover>button,.h2-dd a:hover{color:#000}
+.h2-nav>ul>li>a::after,.h2-nav>ul>li>button::after{background:var(--cn-yellow)}
+.h2-dd{border-top-color:var(--cn-yellow)}
+.fx-cursor.label span{background:var(--cn-yellow);border-color:var(--cn-yellow)}
+.fx-cursor.label b{color:#000}
+.fx-foot .soc a:hover{background:var(--cn-yellow);color:#000}
+@media (max-width:760px){
+  .h2-tab.on,.h2-tab.donate{color:#000}
+  .h2-tab.on::before{background:var(--cn-yellow)}
+  .h2-tab .disc{background:var(--cn-yellow);color:#000}
+}

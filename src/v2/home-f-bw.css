@@ -1,0 +1,151 @@
+/* ============================================================
+   Change NGO — black & white shades for the editorial home page.
+   Loaded after home-f.css. Same layout; the cream paper becomes
+   light grey, brand red becomes black, and every photo, the hero
+   film and the logo are shown in black & white.
+   To go back to the red and cream version, remove the import of
+   this file in src/main.tsx.
+   ============================================================ */
+:root{
+  --f-paper:#F3F3F3; --f-paper2:#E7E7E7; --f-line:#D8D8D8;
+  --f-red:#111; --f-red-d:#3a3a3a;          /* the accent is now black */
+  --f-ink:#111; --f-body:#3b3b3b; --f-mute:#6a6a6a; --f-dark:#111;
+  --f-soft:#6f6f6f;                         /* grey for the italic words */
+}
+
+/* photos, film and logo in black & white */
+.fx-main > section img,.fx-foot img,.h2-logo img,.fx-hero-film video,.fx-hero-film img{filter:grayscale(1) contrast(1.04)}
+.fx-pano img{filter:grayscale(1) contrast(1.08)}
+
+/* the italic words: mid grey, so they still stand out from the black */
+.fx-hero h1 em,.fx-init-head h2 em,.fx-head h2 em,.fx-certs-head h2 em{color:var(--f-soft)}
+
+/* warm lines become neutral */
+.fx-small{border-left-color:#C9C9C9}
+.fx-foot-row>*{border-left-color:#C9C9C9}
+@media (max-width:900px){ .fx-small{border-top-color:#C9C9C9} }
+
+/* black band: keep a little air between it and the black founder and Give Hope panels */
+.fx-band{background:#111}
+
+/* initiative cards are dark: their marks turn white */
+.fx-slant-icon{color:#d6d6d6}
+.fx-slant-txt::after{background:#fff}
+
+
+/* Give Hope: a black panel with a white button */
+.fx-cta,.fx-cta-panel{background:#111}
+.fx-cta .fx-btn.white svg{color:#111}
+.fx-cta .fx-btn.ghost:hover{background:#fff;color:#111}
+
+/* header and buttons */
+.h2-head .h2-donate:hover{background:#111;color:#fff}
+.fx-pause:hover{background:#fff;border-color:#fff;color:#111}
+.fx-foot .soc a:hover{background:#111;color:#fff}
+@media (max-width:760px){
+  .h2-tab .disc{box-shadow:0 8px 20px -6px rgba(0,0,0,.45)}
+}
+
+/* ============================================================
+   Gold accents on the black & white. Bright gold on black,
+   a deeper gold for words on the light grey paper (so they stay
+   readable). Photos stay black & white and warm to a gold tint
+   when you point at them.
+   ============================================================ */
+:root{
+  --g:#d4af5a; --g-lt:#f1d79a; --g-dk:#a8812f;
+  --g-text:#8a6a22;                          /* gold for big words on paper */
+  --g-small:#7a5c1a;                         /* gold for small words on paper */
+  --g-grad:linear-gradient(100deg,#a8812f 0%,#f1d79a 42%,#d4af5a 68%,#a8812f 100%);
+}
+::selection{background:var(--g);color:#111}
+:focus-visible{outline-color:var(--g-dk)}
+
+/* italic words and small labels */
+.fx-hero h1 em,.fx-init-head h2 em,.fx-head h2 em,.fx-certs-head h2 em{color:var(--g-text)}
+.fx-story .tg,.fx-found button{color:var(--g-small)}
+
+/* lines and rules */
+.fx-label i,.fx-rule,.fx-big>span i,.fx-hero .fx-rule{background:var(--g)}
+.fx-hero .fx-rule{opacity:1}
+.fx-certs ul::before{background:var(--g-grad)}
+.fx-progress{background:var(--g-grad)}
+.fx-cue i::after{background:var(--g-dk)}
+.fx-slant-txt::after{background:var(--g)}
+.fx-track{scrollbar-color:var(--g-dk) transparent}
+.fx-track::-webkit-scrollbar-thumb{background:var(--g-dk)}
+
+/* arrows and icons */
+.fx-btn.red svg{color:var(--g)}
+.fx-link svg{color:var(--g-dk)}
+.fx-btn.red:hover svg{color:var(--g-dk)}
+.fx-slant-icon{color:var(--g)}
+html.mo .fx-watch .disc::after{border-color:var(--g)}
+.fx-watch .disc{box-shadow:inset 0 0 0 2px var(--g)}
+
+/* header: gold underline, gold Donate button */
+.h2-nav>ul>li>a:hover,.h2-nav>ul>li:hover>button{color:var(--g-small)}
+.h2-nav>ul>li>a::after,.h2-nav>ul>li>button::after{background:var(--g)}
+.h2-dd{border-top-color:var(--g)}
+.h2-dd a:hover{color:var(--g-small)}
+.h2-head .h2-donate{background:var(--g-grad);background-size:170% 100%;border-color:transparent;color:#111;transition:background-position .5s var(--ease)}
+.h2-head .h2-donate:hover{background:var(--g-grad);background-size:170% 100%;background-position:100% 0;color:#111}
+
+/* the band: gold words on black */
+.fx-band{color:var(--g)}
+.fx-band i{color:var(--g-lt)}
+
+/* founder: gold block behind the portrait, gold words, gold signature */
+.fx-founder-ph .frame{background:var(--g-grad)}
+.fx-founder-ph figcaption,.fx-founder .fx-label.light,.fx-sign .sig{color:var(--g)}
+.fx-founder-mark{-webkit-text-stroke-color:rgba(212,175,90,.16)}
+.fx-founder .big em{color:var(--g)}
+.fx-founder .big em .lw{background:var(--g-grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.fx-founder .who span{color:var(--g-lt)}
+.fx-link.light svg{color:var(--g)}
+.fx-count .bar i{background:var(--g-grad)}
+
+/* give hope: gold Donate button */
+.fx-cta .fx-label.light{color:var(--g-lt)}
+.fx-cta .fx-btn.white{background:var(--g-grad);background-size:170% 100%;color:#111}
+.fx-cta .fx-btn.white::before{background:#fff}
+.fx-cta .fx-btn.white:hover,.fx-cta .fx-btn.white:hover svg{color:#111}
+
+/* buttons on paper: black, sweep to gold */
+.fx-btn.red::before{background:var(--g-grad)}
+.fx-btn.red:hover{color:#111;border-color:var(--g)}
+.fx-btn.red:hover svg{color:#111}
+.fx-arrows button:hover{background:var(--g);border-color:var(--g);color:#111}
+.fx-pause:hover{background:var(--g);border-color:var(--g);color:#111}
+
+/* cursor */
+.fx-cursor.label span{background:var(--g);border-color:var(--g)}
+.fx-cursor.label b{color:#111}
+
+/* footer + phone tab bar */
+.fx-foot-row a:hover,.fx-foot-base a:hover{color:var(--g-small)}
+.fx-foot .soc a:hover{background:var(--g);color:#111}
+@media (max-width:760px){
+  .h2-tab.on,.h2-tab.donate{color:var(--g-small)}
+  .h2-tab.on::before{background:var(--g)}
+  .h2-tab .disc{background:var(--g-grad);color:#111}
+}
+
+/* photos ease into colour when you point at their section (rule in home.css) */
+.fx-slant img,.fx-story .im img,.fx-gal-item img{transition:transform .7s var(--ease),filter .7s ease}
+.fx-pano img,.fx-cta-ph img{transition:filter .7s ease}
+
+/* ============================================================
+   Give Hope in its own red (the Give Hope site's colour):
+   its label, heading and Donate button. A brighter red for
+   words on the black panel so they stay readable.
+   ============================================================ */
+:root{ --gh-red:#D7262E; --gh-red-text:#EA3A41; --gh-red-d:#B51D24 }
+.fx-cta .fx-label.light{color:var(--gh-red-text)}
+.fx-cta .fx-label.light i{background:var(--gh-red)}
+.fx-cta h2{color:var(--gh-red-text)}
+.fx-cta .fx-btn.white{background:var(--gh-red);color:#fff}
+.fx-cta .fx-btn.white svg{color:#fff}
+.fx-cta .fx-btn.white::before{background:#fff}
+.fx-cta .fx-btn.white:hover,.fx-cta .fx-btn.white:hover svg{color:var(--gh-red)}
+.fx-cta .fx-btn.ghost:hover{color:var(--gh-red)}

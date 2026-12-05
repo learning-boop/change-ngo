@@ -1,90 +1,52 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { ABOUT_PAGE, Counter, LINKS, SOCIAL, STORY_VIDEO, img, useReveal, useTouchColour } from '../shared'
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+import { ABOUT_PAGE, Counter, LINKS, SOCIAL, STORY_VIDEO, img, inr, useReveal, useTouchColour } from '../shared'
 import { I } from './icons'
+import { useFilmLoop } from './FilmHero'
+import { CAUSES, INITS } from './data'
+import { Cursor, LitWords, Words, useDragScroll, useMotion } from './motion'
 
 /* ============================================================
-   Change NGO — version 2 home page (black & white).
-   Layout follows the client's mockup: hero slider with stats,
-   the 18 initiatives, founder's message, impact, Give Hope, footer.
+   Change NGO — home page, editorial style (client mockup 3).
+   Cream paper, brand red and black, heavy capitals, an italic
+   serif for "lives." and the founder's words, photos cut on a
+   slant. Order: hero (our film in a slanted frame), red band,
+   numbers, panorama, the 19 initiatives as slanted cards,
+   founder, stories + gallery, certifications, Give Hope, footer.
+   The earlier designs: HomeE.tsx (model E), FilmHero.tsx.
    ============================================================ */
+
+/** The hero film (10 s, no sound) and its first frame / a still for reduced motion. */
+const HERO_FILM = '/video/hero-community.mp4'
 
 /** Give Hope crowdfunding link. Put the real address here when the client confirms it. */
 const GIVEHOPE_URL = ''
 
-/** Hero slides: photo + which part of it to keep in view. */
-const SLIDES: { src: string; pos: string; alt: string }[] = [
-  { src: img('campaign-girl'), pos: '72% 30%', alt: 'A smiling girl peeking out from behind a wooden post' },
-  { src: img('child-health'), pos: '70% 35%', alt: 'A doctor checking a smiling schoolgirl at a health camp' },
-  { src: img('guiding-children'), pos: '40% 60%', alt: 'Children standing together, looking out over the hills at sunrise' },
-]
-
-const HERO_STATS: [string, number | string, string, string][] = [
-  ['people', 50000, '+', 'Lives Touched'],
-  ['layers', 19, '+', 'Initiatives'],
-  ['pin', 'Vijayawada', '', '& Beyond'],
-  ['handheart', 500, '+', 'Volunteers'],
-  ['school', 100, '+', 'Schools Engaged'],
-  ['people', 10, '+', 'Communities'],
-]
-
-/** The initiatives. `photo` is null where the client still needs to send a photo — those show an icon tile. */
-type Initiative = { name: string; sub: string; icon: string; photo: string | null; pos?: string }
-const INITIATIVES: Initiative[] = [
-  { name: 'Vidya', sub: 'Support My School', icon: 'book', photo: 'news-aser', pos: '55% 50%' },
-  { name: 'Ankur', sub: 'Child development · autism, Down syndrome, speech', icon: 'hand', photo: 'ananya', pos: '40% 30%' },
-  { name: 'Aashraya', sub: 'Elder · women · child care village', icon: 'house', photo: 'swachh-band', pos: '50% 35%' },
-  { name: 'The WTR', sub: 'Clean drinking water for all', icon: 'drop', photo: null },
-  { name: 'Aarogya', sub: 'Health for all', icon: 'pulse', photo: 'child-health', pos: '75% 40%' },
-  { name: 'Haritha', sub: 'Green India', icon: 'sprout', photo: 'news-green-andhra', pos: '50% 40%' },
-  { name: 'Jeeva', sub: 'For animals', icon: 'paw', photo: null },
-  { name: 'Annapurna', sub: 'Food for the needy', icon: 'bowl', photo: 'food-distribution' },
-  { name: 'Suraksha', sub: 'Safe child & women', icon: 'shield', photo: 'suraksha', pos: '68% 40%' },
-  { name: 'Sahaya', sub: 'Livelihood initiative', icon: 'people', photo: 'news-stem', pos: '50% 35%' },
-  { name: 'Yuva', sub: 'Youth empowerment', icon: 'cap', photo: 'sewing-machine', pos: '40% 40%' },
-  { name: 'Vikas', sub: 'Village development', icon: 'huts', photo: 'guiding-children', pos: '45% 60%' },
-  { name: 'Life Changer', sub: 'Honouring change makers', icon: 'star', photo: 'events-4', pos: '35% 40%' },
-  { name: 'Life Saver', sub: 'CPR & emergency action', icon: 'pulse', photo: 'hero-help', pos: '62% 50%' },
-  { name: 'Swachh Maan', sub: 'Clean · caring · conscious citizens', icon: 'broom', photo: 'swachh-kids', pos: '50% 40%' },
-  { name: 'Human Library', sub: 'Share time, share knowledge', icon: 'library', photo: 'master-sai', pos: '45% 40%' },
-  { name: 'Social Passport', sub: 'Access to identity, rights & welfare', icon: 'passport', photo: 'smiling-child', pos: '62% 40%' },
-  { name: 'Second Life', sub: 'Reuse · recycle · recreate', icon: 'recycle', photo: null },
-  { name: 'Change Lab', sub: 'Social innovation laboratory', icon: 'flask', photo: 'digital-classroom', pos: '50% 40%' },
-]
-
-const IMPACT: [string, number, string][] = [
-  ['people', 50000, 'Lives Touched'],
-  ['target', 25, 'Ongoing Projects'],
-  ['school', 100, 'Schools Engaged'],
-  ['pin', 10, 'Communities'],
-]
+const slug = (s: string) => 'i-' + s.toLowerCase().replace(/[^a-z]+/g, '-')
+const ext = (h: string) => (h.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})
 
 type Menu = { label: string; href?: string; items?: [string, string][] }
 const MENU: Menu[] = [
-  { label: 'Home', href: '#top' },
-  { label: 'About', items: [['Who we are', `${ABOUT_PAGE}#who`], ['Our founders', `${ABOUT_PAGE}#founders`], ['Transparency', `${ABOUT_PAGE}#transparency`], ['FAQ', `${ABOUT_PAGE}#faq`]] },
-  { label: 'Our Initiatives', items: [['All 19 initiatives', '#initiatives'], ['Vidya · education', '#initiatives'], ['Aarogya · health', '#initiatives'], ['Annapurna · food', '#initiatives'], ['Suraksha · safety', '#initiatives']] },
+  { label: 'Our Story', items: [['Who we are', `${ABOUT_PAGE}#who`], ['Our founders', `${ABOUT_PAGE}#founders`], ['Transparency', `${ABOUT_PAGE}#transparency`], ['FAQ', `${ABOUT_PAGE}#faq`]] },
+  { label: 'Initiatives', items: [['All 19 initiatives', '#initiatives'], ...['Vidya', 'Ankur', 'Aarogya', 'Annapurna', 'Suraksha', 'Haritha'].map(n => [n, '#' + slug(n)] as [string, string])] },
   { label: 'Impact', href: '#impact' },
-  { label: 'Get Involved', items: [['Volunteer with us', LINKS.volunteer], ['Partner with us (CSR)', LINKS.partner], ['Donate', '#give-hope']] },
-  { label: 'Media', items: [...(STORY_VIDEO ? [['Watch our story', STORY_VIDEO] as [string, string]] : []), ...SOCIAL.map(([n, h]) => [n, h] as [string, string])] },
+  { label: 'Stories', href: '#stories' },
+  { label: 'Get Involved', items: [['Volunteer with us', LINKS.volunteer], ['Partner with us (CSR)', LINKS.partner], ['Donate on Give Hope', '#give-hope'], ['Certifications', '#certifications']] },
   { label: 'Contact', href: '#contact' },
 ]
-
-/** A rough, torn-paper edge (fixed shape, so it never changes between visits). */
-function tornPath() {
-  let seed = 7
-  const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280 }
-  let d = 'M0 40 '
-  for (let x = 0; x <= 1440; x += 12 + rnd() * 18) d += `L${x.toFixed(0)} ${(14 + rnd() * 22 + (rnd() < 0.12 ? 10 : 0)).toFixed(1)} `
-  return d + 'L1440 30 L1440 60 L0 60 Z'
-}
 
 /* ---------------- header ---------------- */
 function Header({ open, setOpen, query, setQuery }: { open: boolean; setOpen: (v: boolean) => void; query: string; setQuery: (v: string) => void }) {
   const [scrolled, setScrolled] = useState(false)
+  const [hidden, setHidden] = useState(false)
   const [searching, setSearching] = useState(false)
   const searchRef = useRef<HTMLInputElement>(null)
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 10)
+    let last = window.scrollY
+    const on = () => {
+      const y = window.scrollY
+      setScrolled(y > 10)
+      if (Math.abs(y - last) > 6) { setHidden(y > last && y > 520); last = y }
+    }
     on(); window.addEventListener('scroll', on, { passive: true })
     return () => window.removeEventListener('scroll', on)
   }, [])
@@ -97,10 +59,10 @@ function Header({ open, setOpen, query, setQuery }: { open: boolean; setOpen: (v
   }, [open, setOpen])
 
   return (
-    <header className={`h2-head${scrolled ? ' scrolled' : ''}${open ? ' open' : ''}`}>
+    <header className={`h2-head${scrolled ? ' scrolled' : ''}${open ? ' open' : ''}${hidden && !open && !searching ? ' hide' : ''}`}>
       <div className="h2-wrap h2-bar">
         <a className="h2-logo" href="#top" aria-label="Change NGO — home">
-          <img src={img('logo')} alt="Change NGO" width={512} height={160} />
+          <img src="/images/logo.png" alt="Change NGO" width={512} height={160} />
           <span className="h2-tag" aria-hidden="true">People<br />Programs<br />Impact</span>
         </a>
 
@@ -110,15 +72,15 @@ function Header({ open, setOpen, query, setQuery }: { open: boolean; setOpen: (v
               <li key={m.label} className={m.items ? 'has-dd' : ''}>
                 {m.items ? (
                   <>
-                    <button type="button" aria-haspopup="true">{m.label} <I n="down" size={14} stroke={2} /></button>
+                    <button type="button" aria-haspopup="true">{m.label} <I n="down" size={14} stroke={2.4} /></button>
                     <ul className="h2-dd">
                       {m.items.map(([l, h]) => (
-                        <li key={l}><a href={h} onClick={() => setOpen(false)} {...(h.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{l}</a></li>
+                        <li key={l}><a href={h} onClick={() => setOpen(false)} {...ext(h)}>{l}</a></li>
                       ))}
                     </ul>
                   </>
                 ) : (
-                  <a href={m.href} className={m.label === 'Home' ? 'active' : ''} onClick={() => setOpen(false)}>{m.label}</a>
+                  <a href={m.href} onClick={() => setOpen(false)}>{m.label}</a>
                 )}
               </li>
             ))}
@@ -131,335 +93,407 @@ function Header({ open, setOpen, query, setQuery }: { open: boolean; setOpen: (v
             onKeyDown={e => { if (e.key === 'Enter') { document.getElementById('initiatives')?.scrollIntoView({ behavior: 'smooth' }) } }} />
           <button type="button" className="h2-icon-btn" aria-label={searching ? 'Close search' : 'Search initiatives'}
             onClick={() => { if (searching) setQuery(''); setSearching(!searching) }}>
-            <I n={searching ? 'close' : 'search'} size={22} />
+            <I n={searching ? 'close' : 'search'} size={21} stroke={2} />
           </button>
         </div>
 
-        <a className="h2-btn h2-donate" href="#give-hope">Donate Now <I n="heart" size={18} /></a>
+        <a className="h2-btn h2-donate" data-magnet="" href="#give-hope">Donate Now <I n="heart" size={18} stroke={2.2} /></a>
         <button type="button" className="h2-icon-btn h2-menu" aria-expanded={open} aria-controls="h2-nav" aria-label="Menu" onClick={() => setOpen(!open)}>
-          <I n={open ? 'close' : 'menu'} size={24} />
+          <I n={open ? 'close' : 'menu'} size={24} stroke={2} />
         </button>
       </div>
     </header>
   )
 }
 
-/* ---------------- hero ---------------- */
-function Hero() {
-  const [i, setI] = useState(0)
-  const [paused, setPaused] = useState(false)
-  const n = SLIDES.length
+/* ---------------- hero: words on paper, our film in a slanted frame ---------------- */
+function Hero({ watch }: { watch: () => void }) {
+  const { vid, reduced, dark, paused, togglePause } = useFilmLoop()
+  // the words and the film come in once the page has painted. The class is added directly (not through
+  // React state) so React never rewrites the className and drops the phone colour class `in-focus`.
+  const hero = useRef<HTMLElement>(null)
   useEffect(() => {
-    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const t = window.setTimeout(() => setI(v => (v + 1) % n), 6500)
-    return () => window.clearTimeout(t)
-  }, [i, paused, n])
-  const torn = useMemo(tornPath, [])
-
-  return (
-    <section className="h2-hero" id="top" aria-roledescription="carousel" aria-label="Welcome to Change NGO"
-      onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <div className="h2-slides">
-        {SLIDES.map((s, k) => (
-          <img key={s.src} src={s.src} alt={k === i ? s.alt : ''} aria-hidden={k !== i}
-            className={k === i ? 'on' : ''} style={{ objectPosition: s.pos }} loading={k === 0 ? 'eager' : 'lazy'} />
-        ))}
-      </div>
-      <div className="h2-shade" aria-hidden="true" />
-
-      <div className="h2-wrap h2-hero-in">
-        <div className="h2-copy">
-          <h1>
-            <span className="l1">We don’t just</span>
-            <span className="l2"><mark>Change lives.</mark></span>
-            <span className="l3">We change the systems</span>
-            <span className="l4">that shape them.</span>
-          </h1>
-          <p className="h2-lede">A people-first movement for a healthier, safer, more inclusive and compassionate society.</p>
-          <div className="h2-ctas">
-            <a className="h2-btn light" href="#give-hope">Support a Cause <I n="arrow" size={18} /></a>
-            <a className="h2-btn ghost" href={LINKS.volunteer}>Volunteer With Us <I n="userplus" size={18} /></a>
-          </div>
-        </div>
-        <p className="h2-script" aria-hidden="true">
-          People<br />Programs<br /><span>Real Change.</span>
-          <svg viewBox="0 0 300 30" preserveAspectRatio="none"><path d="M6 22 C 90 8, 200 4, 294 12" /></svg>
-        </p>
-      </div>
-
-      <div className="h2-wrap h2-statrow">
-        <ul className="h2-stats">
-          {HERO_STATS.map(([ic, v, suf, label]) => (
-            <li key={label}>
-              <I n={ic} size={30} stroke={1.5} />
-              <span><b>{typeof v === 'number' ? <Counter to={v} suffix={suf} /> : v}</b>{label}</span>
-            </li>
-          ))}
-        </ul>
-        <div className="h2-slider-ctl">
-          <button type="button" className="h2-arrow" aria-label="Previous photo" onClick={() => setI((i - 1 + n) % n)}><I n="left" size={20} /></button>
-          <div className="h2-dots" role="tablist" aria-label="Choose photo">
-            {SLIDES.map((s, k) => (
-              <button key={s.src} type="button" role="tab" aria-selected={k === i} aria-label={`Photo ${k + 1} of ${n}`} onClick={() => setI(k)} />
-            ))}
-          </div>
-          <button type="button" className="h2-arrow" aria-label="Next photo" onClick={() => setI((i + 1) % n)}><I n="right" size={20} /></button>
-        </div>
-      </div>
-
-      <svg className="h2-torn" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d={torn} /></svg>
-    </section>
-  )
-}
-
-/* ---------------- initiatives: a slowly turning 3D ring ---------------- */
-const N_INIT = INITIATIVES.length
-const STEP = 360 / N_INIT
-const SPIN = 360 / 70000        // degrees per millisecond: one full turn every 70 seconds
-const wrap = (a: number) => ((a % 360) + 540) % 360 - 180   // any angle → -180…180
-
-function Initiatives({ query, clear }: { query: string; clear: () => void }) {
-  const stageRef = useRef<HTMLDivElement>(null)
-  const ringRef = useRef<HTMLUListElement>(null)
-  const tiles = useRef<(HTMLLIElement | null)[]>([])
-  const st = useRef({ angle: 0, target: null as number | null, hover: false, focus: false, drag: false, moved: 0, lastX: 0, vel: 0, radius: 600 })
-  const [front, setFront] = useState(0)
-
-  const q = query.trim().toLowerCase()
-  const hit = (x: Initiative) => !q || (x.name + ' ' + x.sub).toLowerCase().includes(q)
-  const matches = INITIATIVES.filter(hit)
-
-  /** turn the ring so tile k comes to the front, the short way round */
-  const bringToFront = (k: number) => {
-    const s = st.current
-    s.target = s.angle + wrap(-k * STEP - s.angle)
-  }
-
-  // size: tile width follows the stage width; radius fits all tiles around the ring
-  useEffect(() => {
-    const stage = stageRef.current
-    if (!stage) return
-    const size = () => {
-      const w = stage.clientWidth
-      const tw = Math.round(Math.max(150, Math.min(230, w * 0.16)))
-      const th = Math.round(tw * 1.3)
-      const r = Math.round((N_INIT * (tw + (w < 760 ? 14 : 22))) / (2 * Math.PI))
-      st.current.radius = r
-      stage.style.setProperty('--tw', `${tw}px`)
-      stage.style.setProperty('--th', `${th}px`)
-      stage.style.setProperty('--r', `${r}px`)
-    }
-    size()
-    const ro = new ResizeObserver(size)
-    ro.observe(stage)
-    return () => ro.disconnect()
+    let r = requestAnimationFrame(() => { r = requestAnimationFrame(() => hero.current?.classList.add('in')) })
+    return () => cancelAnimationFrame(r)
   }, [])
-
-  // animation loop: spin, ease to a target, drag inertia, and shade each tile by how far round it is
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const s = st.current
-    let raf = 0, last = performance.now(), visible = true, shownFront = -1
-    const frame = (now: number) => {
-      const dt = Math.min(64, now - last); last = now
-      if (s.target !== null) {
-        const d = s.target - s.angle
-        s.angle += reduced ? d : d * Math.min(1, dt * 0.006)
-        if (Math.abs(d) < 0.05) { s.angle = s.target; s.target = null }
-      } else if (!s.drag) {
-        if (Math.abs(s.vel) > 0.002) { s.angle += s.vel * dt; s.vel *= Math.pow(0.94, dt / 16) }
-        else if (!reduced && !s.hover && !s.focus) s.angle -= SPIN * dt
-      }
-      const ring = ringRef.current
-      if (ring) {
-        ring.style.transform = `translateZ(calc(var(--r) * -1)) rotateX(-7deg) rotateY(${s.angle.toFixed(3)}deg)`
-        tiles.current.forEach((el, k) => {
-          if (!el) return
-          const rel = wrap(k * STEP + s.angle)
-          el.style.setProperty('--f', ((Math.cos((rel * Math.PI) / 180) + 1) / 2).toFixed(3))
-        })
-        const f = ((Math.round(-s.angle / STEP) % N_INIT) + N_INIT) % N_INIT
-        if (f !== shownFront) { shownFront = f; setFront(f) }
-      }
-      if (visible) raf = requestAnimationFrame(frame)
-    }
-    raf = requestAnimationFrame(frame)
-    // pause while the section is off screen
-    const io = new IntersectionObserver(([en]) => {
-      visible = en.isIntersecting
-      if (visible) { cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(frame) }
-    })
-    if (stageRef.current) io.observe(stageRef.current)
-    return () => { cancelAnimationFrame(raf); io.disconnect() }
-  }, [])
-
-  // searching from the header brings the first match to the front
-  useEffect(() => {
-    if (!q) return
-    const k = INITIATIVES.findIndex(hit)
-    if (k >= 0) bringToFront(k)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q])
-
-  // drag / swipe to spin
-  const onDown = (e: React.PointerEvent) => {
-    if (e.pointerType === 'mouse' && e.button !== 0) return
-    const s = st.current
-    s.drag = true; s.moved = 0; s.lastX = e.clientX; s.vel = 0; s.target = null
-  }
-  const onMove = (e: React.PointerEvent) => {
-    const s = st.current
-    if (!s.drag) return
-    const dx = e.clientX - s.lastX
-    if (Math.abs(dx) > 2 && !stageRef.current?.hasPointerCapture(e.pointerId)) stageRef.current?.setPointerCapture(e.pointerId)
-    s.lastX = e.clientX
-    s.moved += Math.abs(dx)
-    const da = (dx / s.radius) * (180 / Math.PI) * 0.9
-    s.angle += da
-    s.vel = da / 16
-  }
-  const onUp = () => { st.current.drag = false }
-
-  // tilt the tile under the mouse toward the pointer
-  const tilt = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== 'mouse') return
-    const el = e.currentTarget, r = el.getBoundingClientRect()
-    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5
-    el.style.setProperty('--ry', `${(x * 18).toFixed(2)}deg`)
-    el.style.setProperty('--rx', `${(-y * 14).toFixed(2)}deg`)
-    el.style.setProperty('--gx', `${((x + 0.5) * 100).toFixed(1)}%`)
-    el.style.setProperty('--gy', `${((y + 0.5) * 100).toFixed(1)}%`)
-  }
-  const untilt = (e: React.PointerEvent<HTMLDivElement>) => {
-    const el = e.currentTarget
-    el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg')
-  }
-
   return (
-    <section className="h2-init" id="initiatives" aria-labelledby="init-title">
-      <div className="h2-wrap">
-        <div className="h2-title reveal">
-          <h2 id="init-title">Our Initiatives</h2>
-          <p>Focused programmes for lasting social impact.</p>
+    <section ref={hero} className="fx-hero" id="top" aria-labelledby="fx-title">
+      <div className="fx-hero-copy">
+        <p className="fx-label"><b>01</b><i aria-hidden="true" />People first</p>
+        <h1 id="fx-title" className="fx-split"><Words t="A small step changes lots of" /><em><Words t="lives." start={6} /></em></h1>
+        <span className="fx-rule" aria-hidden="true" />
+        <p className="fx-lede">A people-first movement for a healthier, safer, more inclusive and compassionate society.</p>
+        <div className="fx-hero-ctas">
+          {STORY_VIDEO && (
+            <button type="button" className="fx-watch" onClick={watch}>
+              <span className="disc"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z" fill="currentColor" /></svg></span>
+              Watch our story
+            </button>
+          )}
+          <a className="fx-btn red" data-magnet="" href="#initiatives">Explore our work <I n="arrow" size={18} stroke={2.2} /></a>
         </div>
-        {q && (
-          <p className="h2-filter" role="status">
-            {matches.length ? `${matches.length} initiative${matches.length > 1 ? 's' : ''} match “${query}”` : `No initiative matches “${query}”`}
-            <button type="button" onClick={clear}>Show all</button>
-          </p>
+      </div>
+      <a className="fx-cue" href="#impact"><i aria-hidden="true" />Scroll</a>
+      <div className={`fx-hero-film${dark ? ' dark' : ''}`}>
+        {reduced
+          ? <img src={img('hero-community-still')} alt="" />
+          : <video ref={vid} src={HERO_FILM} poster={img('hero-community-first')} autoPlay muted playsInline preload="auto" aria-hidden="true" />}
+        {!reduced && (
+          <button type="button" className="fx-pause" onClick={togglePause} aria-pressed={paused} aria-label={paused ? 'Play the background film' : 'Pause the background film'}>
+            {paused
+              ? <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z" fill="currentColor" /></svg>
+              : <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" /></svg>}
+          </button>
         )}
       </div>
-
-      <div ref={stageRef} className="ring-stage reveal"
-        onMouseEnter={() => { st.current.hover = true }} onMouseLeave={() => { st.current.hover = false; st.current.drag = false }}
-        onFocus={() => { st.current.focus = true }} onBlur={() => { st.current.focus = false }}
-        onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
-        <span className="ring-floor" aria-hidden="true" />
-        <ul ref={ringRef} className="ring" aria-label={`${N_INIT} initiatives`}>
-          {INITIATIVES.map((x, k) => (
-            <li key={x.name} ref={el => { tiles.current[k] = el }}
-              className={`ring-tile${k === front ? ' front' : ''}${q && !hit(x) ? ' dim' : ''}${x.photo ? '' : ' no-photo'}`}
-              style={{ transform: `rotateY(${(k * STEP).toFixed(3)}deg) translateZ(var(--r))` }}>
-              <div className="ring-card" tabIndex={0} role="button" aria-label={`${x.name}: ${x.sub}`}
-                onFocus={() => { if (!st.current.drag) bringToFront(k) }} onClick={() => { if (st.current.moved < 6) bringToFront(k) }}
-                onKeyDown={e => { if (e.key === 'ArrowRight') { e.preventDefault(); bringToFront((k + 1) % N_INIT); (e.currentTarget.closest('ul')?.children[(k + 1) % N_INIT]?.firstElementChild as HTMLElement | null)?.focus() } if (e.key === 'ArrowLeft') { e.preventDefault(); const j = (k - 1 + N_INIT) % N_INIT; bringToFront(j); (e.currentTarget.closest('ul')?.children[j]?.firstElementChild as HTMLElement | null)?.focus() } }}
-                onPointerMove={tilt} onPointerLeave={untilt}>
-                {x.photo
-                  ? <img src={img(x.photo)} alt="" loading="lazy" draggable={false} style={x.pos ? { objectPosition: x.pos } : undefined} />
-                  : <span className="h2-ghost" aria-hidden="true"><I n={x.icon} size={150} stroke={1} /></span>}
-                <span className="ring-shine" aria-hidden="true" />
-                <div className="h2-tile-txt">
-                  <span className="h2-tile-ic"><I n={x.icon} size={22} /></span>
-                  <div><h3>{x.name}</h3><p>{x.sub}</p></div>
-                </div>
-                <span className="ring-fog" aria-hidden="true" />
-              </div>
-              <div className="ring-back" aria-hidden="true"><I n={x.icon} size={40} stroke={1.3} /><b>{x.name}</b></div>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="h2-wrap ring-ctl">
-        <button type="button" className="ring-btn" aria-label="Previous initiative" onClick={() => bringToFront((front - 1 + N_INIT) % N_INIT)}><I n="left" size={20} /></button>
-        <p aria-live="polite"><b>{INITIATIVES[front].name}</b><span>{String(front + 1).padStart(2, '0')} / {N_INIT}</span></p>
-        <button type="button" className="ring-btn" aria-label="Next initiative" onClick={() => bringToFront((front + 1) % N_INIT)}><I n="right" size={20} /></button>
-      </div>
-      <p className="ring-hint" aria-hidden="true">Drag to spin · click a programme to bring it forward</p>
     </section>
   )
 }
 
-/* ---------------- founder · impact · give hope ---------------- */
-function Band() {
+/* ---------------- red band + numbers + panorama ---------------- */
+const SMALL: [number, string][] = [[500, 'Volunteers'], [100, 'Schools engaged'], [25, 'Ongoing projects'], [10, 'Communities']]
+function Numbers() {
   return (
-    <section className="h2-band" id="impact" aria-label="Founder’s message, our impact and Give Hope">
-      <div className="h2-wrap h2-band-grid">
-        <article className="h2-founder reveal" id="founder">
-          <img className="h2-founder-ph" src={img('founder')} alt="M. Sri Hari Krishna, Founder of Change NGO" loading="lazy" />
-          <div className="h2-founder-txt">
-            <p className="h2-label">Founder’s Message</p>
-            <blockquote>
-              <p>Change is not a single act, but a collective journey. At Change NGO, we work with people,
-                communities and systems to create a more inclusive, healthy and humane society.</p>
-            </blockquote>
-            <p className="h2-sign"><b>M. Sri Hari Krishna</b><span>Founder, Change NGO</span></p>
-            <p className="h2-sig" aria-hidden="true">M.S. Hari</p>
-          </div>
-        </article>
+    <section className="fx-numbers" id="impact" aria-labelledby="nu-title">
+      <p className="fx-band" aria-hidden="true"><span>People</span><i>/</i><span>Programmes</span><i>/</i><span>Impact</span></p>
+      <h2 id="nu-title" className="fx-sr">Our impact</h2>
+      <div className="h2-wrap fx-num-in">
+        <div className="fx-big reveal">
+          <b><Counter to={50000} suffix="+" /></b>
+          <span><i aria-hidden="true" />Lives touched</span>
+        </div>
+        <ul className="fx-small">
+          {SMALL.map(([v, l], k) => (
+            <li key={l} className="reveal" style={{ transitionDelay: `${k * 0.08}s` }}><b><Counter to={v} suffix="+" /></b><span>{l}</span></li>
+          ))}
+        </ul>
+      </div>
+      <figure className="fx-pano" data-par=""><img src={img('vijayawada-barrage')} alt="The Prakasam Barrage across the Krishna river at Vijayawada" loading="lazy" /></figure>
+    </section>
+  )
+}
 
-        <div className="h2-impact reveal">
-          <h2>Our Impact</h2>
-          <ul>
-            {IMPACT.map(([ic, v, label]) => (
-              <li key={label}><I n={ic} size={34} stroke={1.5} /><b><Counter to={v} suffix="+" /></b><span>{label}</span></li>
-            ))}
+/* ---------------- the 19 initiatives as slanted cards ---------------- */
+function Initiatives({ query, setQuery }: { query: string; setQuery: (v: string) => void }) {
+  const track = useRef<HTMLUListElement>(null)
+  const q = query.trim().toLowerCase()
+  const list = INITS.filter(it => !q || `${it.name} ${it.sub}`.toLowerCase().includes(q))
+  const grid = !!q            // a search shows its matches together; otherwise one sliding row
+  useDragScroll(track, !grid)
+  // which card is first in view, and how far along the row we are
+  const [pos, setPos] = useState({ cur: 1, prog: 0 })
+  useEffect(() => {
+    const t = track.current
+    if (!t || grid) return
+    let raf = 0
+    const on = () => {
+      if (raf) return
+      raf = requestAnimationFrame(() => {
+        raf = 0
+        const max = t.scrollWidth - t.clientWidth
+        const left = t.getBoundingClientRect().left + 30
+        const items = [...t.children] as HTMLElement[]
+        const k = items.findIndex(li => li.getBoundingClientRect().right > left + li.offsetWidth * 0.5)
+        setPos({ cur: Math.max(1, k + 1), prog: max > 0 ? t.scrollLeft / max : 0 })
+      })
+    }
+    on()
+    t.addEventListener('scroll', on, { passive: true })
+    window.addEventListener('resize', on)
+    return () => { t.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf) }
+  }, [grid])
+  const step = (d: number) => {
+    const t = track.current
+    if (!t) return
+    const card = t.querySelector('li')
+    t.scrollBy({ left: d * ((card?.getBoundingClientRect().width ?? 300) * 0.86) * 2, behavior: 'smooth' })
+  }
+  return (
+    <section className="fx-init" id="initiatives" aria-labelledby="in-title">
+      <div className="fx-init-in">
+        <div className="fx-init-head reveal">
+          <span className="fx-rule" aria-hidden="true" />
+          <h2 id="in-title" className="fx-split fx-in"><Words t="19 ways to create" /><em><Words t="change" start={4} /></em></h2>
+          <p>Focused programmes across education, health, safety, livelihoods, environment and community development.</p>
+          <span className="fx-rule" aria-hidden="true" />
+          {!grid && (
+            <div className="fx-arrows">
+              <button type="button" onClick={() => step(-1)} aria-label="Previous initiatives"><I n="left" size={20} stroke={2.2} /></button>
+              <button type="button" onClick={() => step(1)} aria-label="Next initiatives"><I n="right" size={20} stroke={2.2} /></button>
+            </div>
+          )}
+        </div>
+        <div className="fx-init-body">
+          {q && <p className="fx-found" role="status">{list.length ? `${list.length} initiative${list.length > 1 ? 's' : ''} for “${query.trim()}”` : `Nothing found for “${query.trim()}”.`} <button type="button" onClick={() => setQuery('')}>Show all</button></p>}
+          <ul ref={track} className={`fx-track fx-in${grid ? ' grid' : ''}`} data-cursor={grid ? undefined : 'Drag'}>
+            {list.map((it, k) => {
+              const n = String(INITS.indexOf(it) + 1).padStart(2, '0')
+              return (
+                <li key={it.name} id={slug(it.name)} className={`fx-slant${it.photo ? '' : ' plain'}`} style={{ '--i': Math.min(k, 7) } as CSSProperties}>
+                  <div className="fx-slant-in">
+                    {it.photo
+                      ? <img className={it.crop ? 'crop' : undefined} src={img(it.photo)} alt="" loading="lazy" style={it.pos ? { objectPosition: it.pos } : undefined} />
+                      : <span className="fx-slant-icon" aria-hidden="true"><I n={it.icon} size={64} stroke={1.3} /></span>}
+                    <div className="fx-slant-txt">
+                      <span className="no">{n}</span>
+                      <h3>{it.name}</h3>
+                      <p>{it.sub}</p>
+                    </div>
+                  </div>
+                </li>
+              )
+            })}
           </ul>
+          {!grid && (
+            <div className="fx-count" aria-hidden="true">
+              <span className="n"><b>{String(pos.cur).padStart(2, '0')}</b> / {String(INITS.length).padStart(2, '0')}</span>
+              <span className="bar"><i style={{ transform: `scaleX(${Math.max(0.04, pos.prog)})` }} /></span>
+              <span className="hint"><span className="m">Drag or use the arrows</span><span className="t">Swipe to explore</span></span>
+            </div>
+          )}
         </div>
+      </div>
+    </section>
+  )
+}
 
-        <div className="h2-give reveal" id="give-hope">
-          <div className="h2-give-txt">
-            <h2><I n="handheart" size={40} stroke={1.5} /> <span>Give Hope<small>A crowdfunding platform by Change NGO</small></span></h2>
-            <p>Support real people. Real needs. Real change.</p>
-            <a className="h2-btn" href={GIVEHOPE_URL || '#contact'} {...(GIVEHOPE_URL ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-              Donate on GiveHope.in <I n="arrow" size={18} />
-            </a>
-            <p className="h2-note">Donations are eligible for 80G tax benefits.</p>
+/* ---------------- founder ---------------- */
+function Founder() {
+  return (
+    <section className="fx-founder" id="founder" aria-labelledby="fd-title" data-par="">
+      <span className="fx-founder-mark" aria-hidden="true">“</span>
+      <div className="h2-wrap fx-founder-in">
+        <figure className="fx-founder-ph fx-in">
+          <span className="frame" aria-hidden="true" />
+          <div className="pic"><img src={img('founder')} alt="M. Sri Hari Krishna, Founder of Change NGO" loading="lazy" /></div>
+          <figcaption aria-hidden="true">Founder · Change NGO</figcaption>
+        </figure>
+        <div className="fx-founder-txt reveal">
+          <p className="fx-label light"><b>02</b><i aria-hidden="true" />A word from our founder</p>
+          <h2 id="fd-title" className="fx-sr">Founder’s message</h2>
+          <blockquote>
+            <p className="big fx-lit"><LitWords t="Change is not a single act," /><em><LitWords t="but a collective journey." /></em></p>
+            <p className="rest">At Change NGO, we work with people, communities and systems to create a more inclusive, healthy and humane society.</p>
+          </blockquote>
+          <div className="fx-sign fx-in">
+            <span className="sig" aria-hidden="true">Sri Hari Krishna</span>
+            <p className="who"><b>M. Sri Hari Krishna</b><span>Founder, Change NGO</span></p>
           </div>
-          <img className="h2-give-ph" src={img('news-green-andhra')} alt="The Change NGO team with volunteers and local officials" loading="lazy" />
+          <a className="fx-link light" href={`${ABOUT_PAGE}#founders`}>Read our story <I n="arrow" size={18} stroke={2.2} /></a>
         </div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------------- stories from the field + gallery ---------------- */
+const STORIES = [
+  { tag: 'The WTR', photo: 'news-aser', crop: false, title: 'Donated a water plant to Vijay Mary School for the Blind', dt: 'Clean drinking water' },
+  { tag: 'Life Saver', photo: 'hero-help', crop: false, title: 'CPR training in schools', dt: 'Emergency action' },
+  { tag: 'Annapurna', photo: 'master-sai', crop: false, title: 'Food distribution drive', dt: 'Food for the needy' },
+]
+const GAL: [string, string, string?][] = [
+  ['campaign-girl', 'A girl smiling behind a tree', '58% 40%'],
+  ['suraksha', 'A woman, a girl, a grandmother and a policewoman embracing', '65% 40%'],
+  ['child-health', 'A doctor checking a schoolgirl at a health camp', '70% 40%'],
+  ['news-green-andhra', 'Volunteers and officials at a Haritha planting drive'],
+  ['swachh-kids', 'School children picking up litter'],
+  ['news-stem', 'A volunteer handing a saree to a woman'],
+]
+function Stories() {
+  return (
+    <section className="fx-stories" id="stories" aria-labelledby="st-title">
+      <div className="h2-wrap">
+        <div className="fx-head reveal">
+          <p className="fx-label"><b>03</b><i aria-hidden="true" />Fresh from the field</p>
+          <h2 id="st-title" className="fx-split fx-in"><Words t="Stories of" /><em><Words t="change" start={2} /></em></h2>
+        </div>
+        <ul className="fx-story-grid">
+          {STORIES.map((s, k) => (
+            <li key={s.title} className="fx-story reveal" style={{ transitionDelay: `${k * 0.1}s` }}>
+              <div className="im"><img className={s.crop ? 'crop' : undefined} src={img(s.photo)} alt="" loading="lazy" /></div>
+              <div className="bd">
+                <span className="tg">{s.tag}</span>
+                <h3><span>{s.title}</span></h3>
+                <p>{s.dt}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="fx-gal" id="gallery" aria-label="Gallery">
+        <ul>
+          {[0, 1].map(copy => GAL.map(([p, alt, pos]) => (
+            <li key={`${copy}-${p}`} className={`fx-gal-item${copy ? ' dup' : ''}`} aria-hidden={copy ? true : undefined}>
+              <img src={img(p)} alt={copy ? '' : alt} loading="lazy" style={pos ? { objectPosition: pos } : undefined} />
+            </li>
+          )))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+/* ---------------- certifications ---------------- */
+const CERTS: [string, string][] = [['12A', 'Registered · Income Tax'], ['80G', 'Donation tax exemption'], ['NITI Aayog', 'DARPAN registered'], ['CSR', 'Implementation partner'], ['ISO 9001:2015', 'Organisation management']]
+function Certifications() {
+  return (
+    <section className="fx-certs" id="certifications" aria-labelledby="ce-title">
+      <div className="h2-wrap fx-certs-in">
+        <div className="fx-certs-head">
+          <p className="fx-label"><b>04</b><i aria-hidden="true" />Trusted &amp; transparent</p>
+          <h2 id="ce-title" className="fx-split fx-in"><Words t="Certified to" /><em><Words t="serve" start={2} /></em></h2>
+          <a className="fx-link" href={LINKS.certificates}>View details <I n="arrow" size={18} stroke={2.2} /></a>
+        </div>
+        <ul className="fx-in">
+          {CERTS.map(([b, s], k) => <li key={b} className="reveal" style={{ transitionDelay: `${k * 0.06}s` }}><b>{b}</b><span>{s}</span></li>)}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+/* ---------------- give hope ---------------- */
+function GiveHope() {
+  return (
+    <section className="fx-cta fx-in" id="give-hope" aria-labelledby="gh-title">
+      <figure className="fx-cta-ph" data-par=""><img src={img('campaign-girl')} alt="A girl smiling behind a tree" loading="lazy" /></figure>
+      <div className="fx-cta-panel">
+        <div className="fx-cta-in reveal">
+          <p className="fx-label light"><b>05</b><i aria-hidden="true" />Give Hope · a crowdfunding platform by Change NGO</p>
+          <h2 id="gh-title" className="fx-split fx-in"><Words t="The next chapter starts with us." /></h2>
+          <p className="fx-cta-line">Support real people. Real needs. Real change.</p>
+          <div className="fx-cta-btns">
+            <a className="fx-btn white" data-magnet="" href={GIVEHOPE_URL || '#contact'} {...ext(GIVEHOPE_URL)}>Donate on Give Hope <I n="arrow" size={20} stroke={2.2} /></a>
+            <a className="fx-btn ghost" data-magnet="" href={LINKS.volunteer}>Volunteer with us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------------- donation cards: causes you can give to today ---------------- */
+function Causes() {
+  return (
+    <section className="fx-causes" id="donate" aria-labelledby="ca-title">
+      <div className="h2-wrap">
+        <div className="fx-causes-head">
+          <div>
+            <p className="fx-label"><b>06</b><i aria-hidden="true" />Help &amp; donate</p>
+            <h2 id="ca-title" className="fx-split fx-in"><Words t="Find a cause." /><em><Words t="Change a life." start={3} /></em></h2>
+          </div>
+          <p className="fx-causes-lede">Pick a need that speaks to you. Every gift goes straight to the people and programmes behind it.</p>
+        </div>
+        <ul className="fx-causes-grid fx-in">
+          {CAUSES.map((c, k) => {
+            const pct = Math.round((c.raised / c.goal) * 100)
+            return (
+              <li key={c.title} className="fx-dc" style={{ '--i': k, '--pct': `${pct}%` } as CSSProperties}>
+                <div className="im">
+                  <img src={img(c.photo)} alt="" loading="lazy" style={c.pos ? { objectPosition: c.pos } : undefined} />
+                  <span className="tag"><I n={c.icon} size={15} stroke={2.2} />{c.tag}</span>
+                </div>
+                <div className="bd">
+                  <h3><span>{c.title}</span></h3>
+                  <div className="bar" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={`${pct}% funded`}>
+                    <i /><b>{pct}%</b>
+                  </div>
+                  <p className="nums">
+                    <span><small>Raised</small><b>₹<Counter to={c.raised} /></b></span>
+                    <span><small>Goal</small><b>{inr(c.goal)}</b></span>
+                  </p>
+                  <a className="fx-dc-btn" data-magnet="" href={GIVEHOPE_URL || '#contact'} {...ext(GIVEHOPE_URL)} aria-label={`Donate: ${c.title}`}>
+                    <span>Donate now</span><I n="arrow" size={18} stroke={2.2} />
+                  </a>
+                </div>
+              </li>
+            )
+          })}
+        </ul>
       </div>
     </section>
   )
 }
 
 /* ---------------- footer ---------------- */
+const QUICK: [string, string][] = [['Our story', ABOUT_PAGE], ['Initiatives', '#initiatives'], ['Impact', '#impact'], ['Stories', '#stories'], ['Certifications', '#certifications']]
+const INVOLVED: [string, string][] = [['Donate to a cause', '#donate'], ['Give Hope', '#give-hope'], ['Volunteer with us', LINKS.volunteer], ['Partner with us (CSR)', LINKS.partner], ['Nominate a hero', LINKS.nominate]]
 function Footer() {
   return (
-    <footer className="h2-foot site-foot" id="contact">
-      <div className="h2-wrap h2-foot-row">
-        <div className="h2-foot-brand">
-          <img src={img('logo')} alt="Change NGO" width={512} height={160} loading="lazy" />
-          <p>A people-first NGO working for a healthier, safer, more inclusive and compassionate society.</p>
+    <footer className="fx-foot site-foot" id="contact">
+      <div className="h2-wrap">
+        <div className="fx-foot-cta">
+          <p className="fx-foot-big fx-split fx-in"><Words t="A small step" /><em><Words t="changes lots of lives." start={3} /></em></p>
+          <div className="fx-foot-btns">
+            <a className="fx-dc-btn" data-magnet="" href="#donate"><span>Donate now</span><I n="heart" size={18} stroke={2.2} /></a>
+            <a className="fx-dc-btn ghost" data-magnet="" href={LINKS.volunteer}><span>Volunteer</span><I n="arrow" size={18} stroke={2.2} /></a>
+          </div>
         </div>
-        <ul className="h2-foot-contact">
-          <li><I n="pin" size={22} /><span>30-20-31/A, Nehru Street, Sitaramapuram,<br />Vijayawada – 520004, Andhra Pradesh</span></li>
-          <li><I n="phone" size={22} /><a href="tel:08666666660">0866 666 6660</a></li>
-          <li><I n="mail" size={22} /><a href="mailto:info@change.ngo">info@change.ngo</a></li>
-        </ul>
-        <ul className="h2-social">
-          {SOCIAL.map(([n, href, icon]) => (
-            <li key={n}><a href={href} target="_blank" rel="noopener noreferrer" aria-label={`Change NGO on ${n}`}>
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">{icon}</svg>
-            </a></li>
-          ))}
-        </ul>
-      </div>
-      <div className="h2-wrap h2-foot-base">
-        <p>© 2026 Change NGO · All rights reserved.</p>
-        <p>80G · 12A · NITI Aayog · CSR · ISO</p>
+        <div className="fx-foot-grid">
+          <div className="fx-foot-brand">
+            <img className="logo" src="/images/logo.png" alt="Change NGO" width={512} height={160} loading="lazy" />
+            <p>A people-first movement in Vijayawada for a healthier, safer, more inclusive and compassionate society.</p>
+            <ul className="soc">
+              {SOCIAL.map(([n, href, icon]) => (
+                <li key={n}><a href={href} target="_blank" rel="noopener noreferrer" aria-label={`Change NGO on ${n}`}>
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">{icon}</svg>
+                </a></li>
+              ))}
+            </ul>
+          </div>
+          <nav aria-label="Explore">
+            <h2>Explore</h2>
+            <ul>{QUICK.map(([l, h]) => <li key={l}><a href={h}>{l}</a></li>)}</ul>
+          </nav>
+          <nav aria-label="Get involved">
+            <h2>Get involved</h2>
+            <ul>{INVOLVED.map(([l, h]) => <li key={l}><a href={h}>{l}</a></li>)}</ul>
+          </nav>
+          <div className="fx-foot-contact">
+            <h2>Contact</h2>
+            <address><I n="pin" size={20} stroke={1.8} /><span>30-20-31/A, Nehru Street, Sitaramapuram,<br />Vijayawada – 520004, Andhra Pradesh</span></address>
+            <a href="mailto:info@change.ngo"><I n="mail" size={20} stroke={1.8} /><span>info@change.ngo</span></a>
+            <a href="tel:08666666660"><I n="phone" size={20} stroke={1.8} /><span>0866 666 6660</span></a>
+          </div>
+        </div>
+        <div className="fx-foot-base">
+          <p>© {new Date().getFullYear()} Change NGO. All rights reserved.</p>
+          <p className="certs">80G · 12A · NITI Aayog · CSR · ISO 9001:2015</p>
+          <p className="tag">People · Programs · Impact</p>
+        </div>
       </div>
     </footer>
+  )
+}
+
+/* ---------------- back to top, with a ring that fills as you scroll ---------------- */
+function ToTop() {
+  return (
+    <a className="fx-top" href="#top" aria-label="Back to top">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" /><circle className="p" cx="24" cy="24" r="22" pathLength={1} /></svg>
+      <I n="arrow" size={18} stroke={2.4} />
+    </a>
+  )
+}
+
+/* ---------------- story video in a pop-up ---------------- */
+function StoryModal({ open, close }: { open: boolean; close: () => void }) {
+  const btn = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (!open) return
+    btn.current?.focus()
+    document.body.style.overflow = 'hidden'
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') close() }
+    window.addEventListener('keydown', esc)
+    return () => { window.removeEventListener('keydown', esc); document.body.style.overflow = '' }
+  }, [open, close])
+  if (!open) return null
+  return (
+    <div className="cn-modal" role="dialog" aria-modal="true" aria-label="Our story" onClick={close}>
+      <button ref={btn} type="button" className="cn-modal-x" aria-label="Close video" onClick={close}><I n="close" size={26} /></button>
+      <video src={STORY_VIDEO} controls autoPlay playsInline onClick={e => e.stopPropagation()} />
+    </div>
   )
 }
 
@@ -476,9 +510,9 @@ function TabBar({ openMenu }: { openMenu: () => void }) {
   return (
     <div className="h2-tabbar" role="navigation" aria-label="Quick links">
       {TABS.map(([id, label, ic]) => id === 'give-hope' ? (
-        <a key={id} href={`#${id}`} className="h2-tab donate"><span className="disc"><I n={ic} size={26} /></span>{label}</a>
+        <a key={id} href={`#${id}`} className="h2-tab donate"><span className="disc"><I n={ic} size={26} stroke={2} /></span>{label}</a>
       ) : (
-        <a key={id} href={`#${id}`} className={`h2-tab${active === id ? ' on' : ''}`} aria-current={active === id ? 'true' : undefined}><I n={ic} size={22} />{label}</a>
+        <a key={id} href={`#${id}`} className={`h2-tab${active === id ? ' on' : ''}`} aria-current={active === id ? 'true' : undefined}><I n={ic} size={22} stroke={2} />{label}</a>
       ))}
       <button type="button" className="h2-tab" onClick={openMenu}><I n="dots" size={22} stroke={3} />More</button>
     </div>
@@ -488,19 +522,31 @@ function TabBar({ openMenu }: { openMenu: () => void }) {
 export default function Home() {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
+  const [story, setStory] = useState(false)
+  const closeStory = useCallback(() => setStory(false), [])
   useReveal()
-  useTouchColour()
+  useTouchColour()   // phones: the section in the middle of the screen shows in colour
+  useMotion()
   return (
     <>
-      <a className="h2-skip" href="#initiatives">Skip to content</a>
+      <div className="fx-progress" aria-hidden="true" />
+      <Cursor />
+      <a className="h2-skip" href="#main">Skip to content</a>
       <Header open={open} setOpen={setOpen} query={query} setQuery={setQuery} />
-      <main>
-        <Hero />
-        <Initiatives query={query} clear={() => setQuery('')} />
-        <Band />
+      <main id="main" className="fx-main">
+        <Hero watch={() => setStory(true)} />
+        <Numbers />
+        <Initiatives query={query} setQuery={setQuery} />
+        <Founder />
+        <Stories />
+        <Certifications />
+        <GiveHope />
+        <Causes />
       </main>
       <Footer />
+      <ToTop />
       <TabBar openMenu={() => setOpen(true)} />
+      <StoryModal open={story} close={closeStory} />
     </>
   )
 }

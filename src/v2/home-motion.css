@@ -1,0 +1,171 @@
+/* ============================================================
+   Change NGO — motion and finishing touches for the editorial
+   home page (logic: src/v2/motion.tsx). Works with the red and
+   cream colours and with the black & white shades.
+   Every "start hidden" state hangs off html.mo, which is only
+   set when the visitor has not asked for reduced motion.
+   ============================================================ */
+@keyframes fx-marq{to{transform:translate3d(-50%,0,0)}}
+@keyframes fx-drip{0%{transform:translateY(-100%)}100%{transform:translateY(260%)}}
+@keyframes fx-pulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.75);opacity:0}}
+
+/* ---------- reading progress + header that steps aside ---------- */
+.fx-progress{position:fixed;left:0;top:0;z-index:60;width:100%;height:3px;background:var(--f-ink);transform:scaleX(var(--p,0));transform-origin:left;pointer-events:none}
+html:not(.mo) .fx-progress{display:none}
+.h2-head{transition:transform .5s var(--ease),background .4s,border-color .4s,box-shadow .4s}
+.h2-head.hide{transform:translateY(-101%)}
+.h2-head.hide:focus-within{transform:none}
+
+/* ---------- cursor (mouse only) ---------- */
+.fx-cursor{position:fixed;left:0;top:0;z-index:300;pointer-events:none;opacity:0;mix-blend-mode:difference;transition:opacity .3s}
+.fx-cursor.on{opacity:1}
+.fx-cursor span{position:absolute;left:-16px;top:-16px;width:32px;height:32px;border-radius:50%;border:1.5px solid #fff;display:grid;place-items:center;
+  transition:transform .45s var(--ease),background .3s,border-color .3s}
+.fx-cursor.hot span{transform:scale(1.65);background:#fff}
+.fx-cursor.label{mix-blend-mode:normal}
+.fx-cursor.label span{transform:scale(2.6);background:var(--f-ink);border-color:var(--f-ink)}
+.fx-cursor b{font:800 5px/1 var(--f-sans);letter-spacing:.16em;text-transform:uppercase;color:#fff}
+
+/* ---------- words that rise out of a mask ---------- */
+.fx-split .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .08em .14em 0;margin:0 -.08em -.14em 0}
+.fx-split .w>span{display:inline-block}
+html.mo .fx-split .w>span{transform:translate3d(0,112%,0);transition:transform 1.05s var(--ease);transition-delay:calc(var(--i,0) * 70ms + var(--d,0ms))}
+html.mo .fx-split.in .w>span,html.mo .fx-hero.in .fx-split .w>span{transform:none}
+.fx-hero .fx-split{--d:220ms}
+
+/* ---------- buttons: a fill sweeps across ---------- */
+.fx-btn{position:relative;overflow:hidden;isolation:isolate}
+.fx-btn::before{content:"";position:absolute;inset:-2px;z-index:-1;transform:scaleX(0);transform-origin:right;transition:transform .55s var(--ease)}
+.fx-btn:hover::before{transform:scaleX(1);transform-origin:left}
+.fx-btn.red::before{background:#fff}
+.fx-btn.red:hover{background:var(--f-red);color:var(--f-red);border-color:var(--f-red)}
+.fx-btn.white::before{background:var(--f-ink)}
+.fx-btn.white:hover,.fx-btn.white:hover svg{color:#fff}
+.fx-btn.ghost::before{background:#fff}
+.fx-btn.ghost:hover,.fx-cta .fx-btn.ghost:hover{background:transparent;border-color:#fff;color:var(--f-ink)}
+.fx-watch .disc{position:relative}
+html.mo .fx-watch .disc::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--f-red);animation:fx-pulse 2.4s ease-out infinite}
+
+/* ---------- hero: words rise, the film wipes in and settles ---------- */
+html.mo .fx-hero .fx-label,html.mo .fx-hero .fx-lede,html.mo .fx-hero-ctas,html.mo .fx-cue{opacity:0;transform:translateY(18px)}
+html.mo .fx-hero.in .fx-label,html.mo .fx-hero.in .fx-lede,html.mo .fx-hero.in .fx-hero-ctas,html.mo .fx-hero.in .fx-cue{opacity:1;transform:none;transition:opacity .9s ease,transform 1s var(--ease)}
+html.mo .fx-hero.in .fx-label{transition-delay:.05s}
+html.mo .fx-hero.in .fx-lede{transition-delay:.95s}
+html.mo .fx-hero.in .fx-hero-ctas{transition-delay:1.1s}
+html.mo .fx-hero.in .fx-cue{transition-delay:1.6s}
+html.mo .fx-hero .fx-label i,html.mo .fx-hero .fx-rule{transform:scaleX(0);transform-origin:left}
+html.mo .fx-hero.in .fx-label i{transform:none;transition:transform .8s var(--ease) .3s}
+html.mo .fx-hero.in .fx-rule{transform:none;transition:transform .9s var(--ease) .85s}
+html.mo .fx-hero-film{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}
+html.mo .fx-hero.in .fx-hero-film{clip-path:polygon(24% 0,100% 0,100% 100%,0 100%);transition:clip-path 1.5s var(--ease) .1s}
+html.mo .fx-hero-film video,html.mo .fx-hero-film img{transform:scale(1.15)}
+html.mo .fx-hero.in .fx-hero-film video,html.mo .fx-hero.in .fx-hero-film img{transform:none;transition:transform 2.8s var(--ease) .1s,opacity .9s ease}
+.fx-cue{position:absolute;left:var(--f-edge);bottom:24px;z-index:3;display:flex;align-items:center;gap:12px;font-size:11px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--f-ink);text-decoration:none}
+.fx-cue i{position:relative;width:1.5px;height:40px;background:rgba(0,0,0,.14);overflow:hidden}
+.fx-cue i::after{content:"";position:absolute;left:0;top:0;width:100%;height:40%;background:var(--f-ink)}
+html.mo .fx-cue i::after{animation:fx-drip 1.9s var(--ease) infinite}
+@media (max-height:720px),(max-width:900px){ .fx-cue{display:none} }
+
+/* ---------- numbers + the barrage drifting sideways ---------- */
+html.mo .fx-big>span i{transform:scaleX(0);transform-origin:left}
+html.mo .fx-big.in>span i{transform:none;transition:transform 1s var(--ease) .45s}
+html.mo .fx-pano img{width:112%;max-width:none;margin-left:-6%;transform:translate3d(calc(var(--par,0) * 5%),0,0);will-change:transform}
+
+/* ---------- initiatives: cards slide in, drag the row, livelier hover ---------- */
+html.mo .fx-track .fx-slant{opacity:0;transform:translate3d(90px,0,0)}
+html.mo .fx-track.in .fx-slant{opacity:1;transform:none;transition:opacity .8s ease,transform 1.1s var(--ease);transition-delay:calc(var(--i,0) * 80ms)}
+.fx-track:not(.grid){cursor:grab}
+.fx-track.dragging{cursor:grabbing;scroll-snap-type:none;-webkit-user-select:none;user-select:none}
+.fx-track.dragging .fx-slant{pointer-events:none}
+.fx-slant-txt{transition:transform .55s var(--ease)}
+.fx-slant:hover .fx-slant-txt{transform:translateY(-8px)}
+.fx-slant-txt::after{transition:width .55s var(--ease)}
+.fx-slant:hover .fx-slant-txt::after{width:72px}
+.fx-slant-txt .no{transition:letter-spacing .55s var(--ease)}
+.fx-slant:hover .fx-slant-txt .no{letter-spacing:.3em}
+.fx-slant-in::after{transition:opacity .5s}
+.fx-slant:hover .fx-slant-in::after{opacity:.75}
+.fx-slant-icon svg{transition:transform .7s var(--ease)}
+.fx-slant:hover .fx-slant-icon svg{transform:rotate(-8deg) scale(1.12)}
+
+/* ---------- founder: the portrait rises in its frame, the signature writes itself ---------- */
+html.mo .fx-founder-ph .pic{clip-path:polygon(0 100%,88% 100%,88% 100%,0 100%)}
+html.mo .fx-founder-ph.in .pic{clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);transition:clip-path 1.4s var(--ease)}
+html.mo .fx-founder-ph img{transform:scale(1.18)}
+html.mo .fx-founder-ph.in img{transform:none;transition:transform 2.2s var(--ease)}
+html.mo .fx-founder-ph .frame{transform:none;opacity:0}
+html.mo .fx-founder-ph.in .frame{transform:translate(26px,26px);opacity:1;transition:transform 1.2s var(--ease) .55s,opacity .6s ease .55s}
+html.mo .fx-founder-ph figcaption{opacity:0}
+html.mo .fx-founder-ph.in figcaption{opacity:1;transition:opacity .8s ease 1s}
+html.mo .fx-founder-mark{transform:translate3d(0,calc(var(--par,0) * 70px),0)}
+html.mo .fx-sign .sig{clip-path:inset(-30% 100% -30% -10%)}
+html.mo .fx-sign.in .sig{clip-path:inset(-30% -10% -30% -10%);transition:clip-path 1.8s cubic-bezier(.6,.1,.3,1) .4s}
+@media (max-width:900px){ html.mo .fx-founder-ph.in .frame{transform:translate(16px,16px)} }
+html.mo .fx-lit .lw{opacity:.16;transition:opacity .4s ease}
+html.mo .fx-lit .lw.on{opacity:1}
+
+/* ---------- stories: photos wipe down, titles underline on hover ---------- */
+html.mo .fx-story .im{clip-path:polygon(0 0,100% 0,100% 0,0 0)}
+html.mo .fx-story.in .im{clip-path:polygon(0 0,100% 0,100% 84%,0 100%);transition:clip-path 1.3s var(--ease);transition-delay:inherit}
+.fx-story h3 span{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .6s var(--ease)}
+.fx-story:hover h3 span{background-size:100% 1.5px}
+
+/* ---------- gallery: a slow endless strip that stops under the mouse ---------- */
+.fx-gal-item.dup{display:none}
+html.mo .fx-gal{overflow:hidden}
+html.mo .fx-gal ul{width:max-content;margin:0;padding:0;animation:fx-marq 70s linear infinite}
+html.mo .fx-gal:hover ul{animation-play-state:paused}
+html.mo .fx-gal-item,html.mo .fx-gal-item:last-child{display:block;flex:none;width:clamp(200px,19vw,300px);height:clamp(150px,15vw,230px);margin-right:-26px}
+
+/* ---------- certifications: the rule draws across ---------- */
+.fx-certs ul{position:relative;border-top:0;padding-top:2px}
+.fx-certs ul::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--f-ink);transform-origin:left}
+html.mo .fx-certs ul::before{transform:scaleX(0)}
+html.mo .fx-certs ul.in::before{transform:none;transition:transform 1.4s var(--ease)}
+.fx-certs b{transition:transform .45s var(--ease)}
+.fx-certs li:hover b{transform:translateX(6px)}
+
+/* ---------- give hope: the photo wipes in and drifts ---------- */
+html.mo .fx-cta-ph{clip-path:inset(0 100% 0 0)}
+html.mo .fx-cta.in .fx-cta-ph{clip-path:inset(0 0 0 0);transition:clip-path 1.4s var(--ease)}
+html.mo .fx-cta-ph img{transform:translate3d(0,calc(var(--par,0) * -40px),0) scale(1.14);will-change:transform}
+
+/* ---------- phones ---------- */
+@media (max-width:900px){
+  html.mo .fx-hero-film{clip-path:polygon(0 0,0 0,0 100%,0 100%)}
+  html.mo .fx-hero.in .fx-hero-film{clip-path:polygon(0 0,100% 0,100% 86%,0 100%)}
+  html.mo .fx-story.in .im{clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
+}
+
+/* ---------- donation cards: rise in one after another, the bars fill, the amounts count up ---------- */
+@keyframes fx-shine{0%{transform:translateX(-120%)}60%,100%{transform:translateX(320%)}}
+@keyframes fx-tagpop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
+html.mo .fx-causes-grid .fx-dc{opacity:0;transform:translate3d(0,70px,0)}
+html.mo .fx-causes-grid.in .fx-dc{opacity:1;transform:none;transition:opacity .8s ease,transform 1.1s var(--ease),box-shadow .6s var(--ease),border-color .4s;transition-delay:calc(var(--i,0) * 120ms),calc(var(--i,0) * 120ms),0s,0s}
+html.mo .fx-causes-grid.in .fx-dc:hover{transform:translateY(-10px);transition-delay:0s}
+html.mo .fx-causes-grid .fx-dc .im{clip-path:inset(0 0 100% 0)}
+html.mo .fx-causes-grid.in .fx-dc .im{clip-path:inset(0 0 0 0);transition:clip-path 1.2s var(--ease);transition-delay:calc(var(--i,0) * 120ms + 150ms)}
+html.mo .fx-causes-grid .fx-dc .tag{opacity:0}
+html.mo .fx-causes-grid.in .fx-dc .tag{animation:fx-tagpop .6s var(--ease) both;animation-delay:calc(var(--i,0) * 120ms + 900ms)}
+html.mo .fx-causes-grid .fx-dc .bar i{width:0}
+html.mo .fx-causes-grid .fx-dc .bar b{left:0;opacity:0}
+html.mo .fx-causes-grid.in .fx-dc .bar i{width:var(--pct);transition:width 1.8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 120ms + 500ms)}
+html.mo .fx-causes-grid.in .fx-dc .bar b{left:var(--pct);opacity:1;transition:left 1.8s cubic-bezier(.2,.7,.2,1),opacity .4s ease;transition-delay:calc(var(--i,0) * 120ms + 500ms)}
+/* a soft light keeps running along each filled bar */
+html.mo .fx-dc .bar i::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,rgba(246,212,105,.9),transparent);animation:fx-shine 2.8s ease-in-out infinite;animation-delay:calc(var(--i,0) * 300ms + 2.4s)}
+@media (max-width:560px){ html.mo .fx-causes-grid.in .fx-dc:hover{transform:none} }
+
+/* ---------- magnetic buttons (mouse only; the pull comes from motion.tsx) ---------- */
+@media (hover:hover) and (pointer:fine){
+  html.mo [data-magnet]{translate:var(--mx,0px) var(--my,0px);transition-property:translate,color,background,border-color,box-shadow;transition-duration:.35s;transition-timing-function:var(--ease)}
+}
+
+/* ---------- the yellow marker draws itself under the highlighted words ---------- */
+html.mo .fx-split em .w>span{background-size:0% 34%;
+  transition:transform 1.05s var(--ease),background-size .8s var(--ease);
+  transition-delay:calc(var(--i,0) * 70ms + var(--d,0ms)),calc(var(--i,0) * 70ms + var(--d,0ms) + 650ms)}
+html.mo .fx-split.in em .w>span,html.mo .fx-hero.in .fx-split em .w>span{background-size:100% 34%}
+
+/* ---------- footer ---------- */
+html.mo .fx-foot-btns{opacity:0;transform:translateY(20px);transition:opacity .8s ease .5s,transform 1s var(--ease) .5s}
+html.mo .fx-foot-cta:has(.fx-foot-big.in) .fx-foot-btns{opacity:1;transform:none}

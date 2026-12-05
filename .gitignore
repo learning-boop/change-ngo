@@ -3,3 +3,6 @@ dist
 *.tsbuildinfo
 .env*
 .claude/settings.local.json
+
+# design screenshots made while building (not part of the site)
+concepts/

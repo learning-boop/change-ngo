@@ -1,0 +1,154 @@
+/* ============================================================
+   Change NGO — black & white theme for the model E home page.
+   Loaded after home-e.css. Same layout and rounded shapes, but
+   the colours follow the film hero: black, white, grey and a
+   single gold accent. Photos are black & white and take their
+   colour when you point at them (phones: the section in view).
+   To go back to the colour version, remove the import of this
+   file in src/main.tsx.
+   ============================================================ */
+:root{
+  --e-cream:#0a0a0a; --e-cream2:#1c1c1c; --e-line:rgba(255,255,255,.11);
+  --e-ink:#f1f0ec; --e-body:rgba(241,240,236,.74); --e-muted:#9a9a95;
+  --e-redt:#161616; --e-sat:#161616; --e-tealt:#161616; --e-pinkt:#161616; --e-viot:#161616; --e-peach:#161616;
+  --k-card:#151515; --k-raise:#222; --k-white:#fff; --k-black:#0a0a0a;
+  --e-shadow:0 14px 30px -20px rgba(0,0,0,.9);
+}
+html,body{background:var(--k-black)}
+body{color:var(--e-body)}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.e-vband :focus-visible,.e-hope :focus-visible,.e-card.cta :focus-visible{outline-color:#000}
+::selection{background:var(--gold);color:#140f04}
+
+/* photos: black & white until pointed at */
+.e-main > section:not(.fh) img{filter:grayscale(1);transition:filter .7s ease,transform .6s var(--ease)}
+@media (hover:hover){
+  .e-card:hover img,.e-act:hover img,.e-gal li:hover img,.e-vphoto:hover img,.e-founder:hover img,.e-hope:hover img{filter:none}
+}
+@media (hover:none){ .e-main > section.in-focus img{filter:none} }
+
+/* gold accents */
+.e-kick,.e-founder .e-kick{color:var(--gold)}
+.e-squig-line,.e-founder-spark,.e-cta-sq,.e-hope-sq,.e-vband-sq{color:var(--gold)}
+.e-link,.e-found button{color:var(--gold)}
+.e-btn.saffron{background:var(--gold-grad);background-size:160% 100%;color:#140f04;box-shadow:0 10px 24px -12px rgba(212,175,90,.55)}
+.e-btn.saffron:hover{background-position:100% 0}
+.e-btn.white{background:var(--k-black);color:#fff}
+.e-btn.white svg{color:#fff}
+
+/* ---------- header and phone bars: dark, as over the hero ---------- */
+.h2-head{background:transparent;color:var(--fg);box-shadow:none;border-bottom:1px solid transparent}
+.h2-head.scrolled{background:rgba(10,10,10,.84);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:var(--line);box-shadow:none}
+.h2-head.open{background:var(--k-black);border-color:var(--line);box-shadow:none}
+.h2-logo img{filter:invert(1) grayscale(1) brightness(1.7)}
+.h2-tag{border-left-color:rgba(255,255,255,.35);color:var(--mute)}
+.h2-nav>ul>li>a,.h2-nav>ul>li>button{color:rgba(241,240,236,.84)}
+.h2-nav>ul>li>a:hover,.h2-nav>ul>li>a.active,.h2-nav>ul>li:hover>button{color:#fff}
+.h2-nav>ul>li>a::after,.h2-nav>ul>li>button::after{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 8'%3E%3Cpath d='M2 5 Q15 1 30 4 T58 3' stroke='%23d4af5a' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+.h2-dd{background:rgba(18,18,18,.97);border:1px solid var(--line);box-shadow:0 30px 60px -20px #000}
+.h2-dd a{color:rgba(241,240,236,.85)}
+.h2-dd a:hover{background:#fff;color:var(--k-black)}
+.h2-search input{border-bottom:1px solid rgba(255,255,255,.6);color:var(--fg)}
+.h2-search input::placeholder{color:var(--mute)}
+.h2-icon-btn{background:rgba(255,255,255,.08);color:var(--fg)}
+.h2-icon-btn:hover{background:rgba(255,255,255,.16)}
+.h2-head .h2-donate{background:var(--gold-grad);background-size:160% 100%;color:#140f04;box-shadow:none}
+.h2-head .h2-donate:hover{background:var(--gold-grad);background-position:100% 0;color:#140f04}
+@media (max-width:1080px){
+  .h2-nav{background:var(--k-black)}
+  .h2-nav>ul>li{border-bottom:1px solid var(--line)}
+  .h2-nav>ul>li>a,.h2-nav>ul>li>button{color:#fff}
+  .h2-dd a{color:var(--mute)}
+}
+@media (max-width:760px){
+  .h2-tabbar{background:rgba(18,18,18,.95);border-top:1px solid var(--line);color:#fff;box-shadow:0 -10px 30px -10px rgba(0,0,0,.6)}
+  .h2-tab{color:rgba(255,255,255,.62)}
+  .h2-tab.on,.h2-tab.donate{color:#fff}
+  .h2-tab.on::before{background:var(--gold)}
+  .h2-tab .disc{background:var(--gold-grad);color:#140f04;border-color:#121212;box-shadow:0 8px 20px -6px rgba(0,0,0,.6)}
+}
+
+/* ---------- stats ---------- */
+.e-stats{border-top:1px solid var(--line)}
+.e-stat{background:var(--k-card);border:1px solid var(--line)}
+.e-stat i{background:var(--k-raise)}
+.e-stat.t-red i,.e-stat.t-saf i,.e-stat.t-teal i,.e-stat.t-pink i,.e-stat.t-vio i,.e-stat.t-peach i{color:var(--gold)}
+
+/* ---------- initiatives ---------- */
+.e-chip{background:var(--k-card);border:1px solid var(--line);color:var(--fg)}
+.e-chip:hover{border-color:rgba(255,255,255,.3)}
+.e-chip em{background:var(--k-raise);color:var(--e-muted)}
+.e-chip.c-edu .dot,.e-chip.c-hea .dot,.e-chip.c-env .dot,.e-chip.c-com .dot,.e-chip.c-inn .dot{background:rgba(255,255,255,.55)}
+.e-chip.on{background:#fff;border-color:#fff;color:var(--k-black);box-shadow:none}
+.e-chip.on em{background:var(--k-black);color:#fff}
+.e-chip.on .dot{background:var(--k-black);box-shadow:none}
+.e-card,.e-card.c-edu,.e-card.c-hea,.e-card.c-env,.e-card.c-com,.e-card.c-inn{background:var(--k-card);border:1px solid var(--line)}
+.e-card:hover{border-color:rgba(212,175,90,.55);box-shadow:0 18px 34px -20px #000}
+.c-edu .icn,.c-hea .icn,.c-env .icn,.c-com .icn,.c-inn .icn{background:#fff;color:var(--k-black)}
+.c-edu .tile,.c-hea .tile,.c-env .tile,.c-com .tile,.c-inn .tile{background:var(--k-raise);color:#fff}
+.c-edu .cat,.c-hea .cat,.c-env .cat,.c-com .cat,.c-inn .cat{background:transparent;color:var(--gold);box-shadow:inset 0 0 0 1px rgba(212,175,90,.45)}
+.e-card.cta{background:#fff;color:var(--k-black)}
+.e-card.cta h3{color:var(--k-black)}
+.e-card.cta .e-script{color:var(--gold-dk)}
+.e-card.cta .e-cta-sq{color:var(--gold)}
+
+/* ---------- volunteers: a white panel ---------- */
+.e-vband{background:#fff;color:#3a3a3a}
+.e-vband::before{background:#f1f1f1}
+.e-vband .e-kick{color:var(--gold-dk)}
+.e-vband h2{color:var(--k-black)}
+.e-vband .lead{color:#3a3a3a}
+.e-vphoto .ring{border-color:var(--gold)}
+.e-vphoto .pic{border-color:var(--k-black)}
+.e-vphoto .sticker{background:var(--k-black);color:#fff}
+.e-vphoto .sticker b{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.e-roles li{background:#f3f3f3;border-color:#e4e4e4;color:#111}
+.e-roles i{background:var(--k-black);color:#fff}
+.e-vband .e-btn.saffron{background:var(--k-black);color:#fff;box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
+.e-vband .e-btn.ghost{border-color:var(--k-black);color:var(--k-black)}
+.e-vband .e-btn.ghost:hover{background:#f1f1f1}
+
+/* ---------- founder ---------- */
+.e-founder{background:var(--k-card);border:1px solid var(--line)}
+.e-founder .e-blob{background:#1d1d1d}
+.e-founder .fphoto{border-color:#fff;box-shadow:0 0 0 3px var(--gold),0 26px 40px -20px #000}
+.e-founder .qm,.e-founder .sig{color:var(--gold)}
+.e-founder .who b{color:#fff}
+.e-founder .who small{color:var(--e-muted)}
+
+/* ---------- impact + give hope ---------- */
+.e-impact li{background:var(--k-card);border:1px solid var(--line)}
+.e-impact .n-red,.e-impact .n-saf,.e-impact .n-teal,.e-impact .n-pink{--c:var(--gold)}
+.e-impact b{color:#fff}
+.e-hope{background:#fff;color:var(--k-black)}
+.e-hope .e-blob{background:#f1f1f1}
+.e-hope .hp{border-color:var(--k-black)}
+.e-hope .heart{background:var(--k-black);color:#fff}
+.e-hope .heart svg{fill:#fff}
+.e-hope h2{color:var(--k-black)}
+.e-hope .tagl{color:var(--gold-dk)}
+.e-hope p{color:#222}
+
+/* ---------- activities ---------- */
+.e-act{background:var(--k-card);border:1px solid var(--line);box-shadow:var(--e-shadow)}
+.e-act .tg-red,.e-act .tg-teal,.e-act .tg-saf{background:#fff;color:var(--k-black)}
+
+/* ---------- certifications ---------- */
+.e-cert{background:var(--k-card);border:1px solid var(--line)}
+.e-cert i{background:var(--k-raise);color:var(--gold);box-shadow:none}
+.e-cert.t-red i,.e-cert.t-saf i,.e-cert.t-teal i,.e-cert.t-pink i,.e-cert.t-vio i{color:var(--gold)}
+.e-cert.t-red span,.e-cert.t-saf span,.e-cert.t-teal span,.e-cert.t-pink span,.e-cert.t-vio span{color:var(--e-muted)}
+
+/* ---------- footer ---------- */
+.e-foot{background:#141414;color:rgba(241,240,236,.72)}
+.e-foot .wave{color:#141414}
+.e-foot h3{color:#fff}
+.e-foot h3::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 8'%3E%3Cpath d='M2 5 Q10 1 20 4 T38 3' stroke='%23d4af5a' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+.e-foot .soc a{background:var(--k-raise);color:#fff}
+.e-foot .soc a:hover{background:var(--gold);color:#140f04}
+.e-foot .contact i{background:var(--k-raise);color:var(--gold)}
+.e-foot .fcta{background:var(--k-black);border:1px solid var(--line)}
+.e-foot .fcta .e-script,.e-foot .fbot .e-script{color:var(--gold)}
+.e-foot .fcta .e-btn{color:#140f04}
+.e-foot .fbot{border-top-color:var(--line);color:var(--e-muted)}

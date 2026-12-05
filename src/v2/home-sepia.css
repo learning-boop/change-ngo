@@ -1,0 +1,179 @@
+/* ============================================================
+   Change NGO — "poster" theme for the model E home page.
+   Colours taken from the CHANGE tree poster ("We are all on the
+   same tree"): warm charcoal, stone grey, parchment cream and
+   sepia browns, with a pale sun-gold for accents. Photos are
+   sepia; the section you point at lights up like the sun through
+   the clouds in the poster and shows its photos in full colour
+   (phones: the section in the middle of the screen).
+   Loaded after home-e.css instead of home-bw.css (see main.tsx).
+   ============================================================ */
+:root{
+  /* poster palette */
+  --p-night:#161412; --p-earth:#1f1c19; --p-bark:#2b2723; --p-stone:#5c554c; --p-mist:#9b9284;
+  --p-parch:#ebe3d3; --p-cream:#ece5d6; --p-sepia:#8c6f52; --p-sun:#d9c49b; --p-ink:#1d1915;
+  /* the hero and shared parts read these */
+  --bg:var(--p-night); --fg:var(--p-cream); --mute:var(--p-mist); --line:rgba(236,229,214,.13);
+  --gold:var(--p-sun); --gold-lt:#efe2c4; --gold-dk:#7a5f45;
+  --gold-grad:linear-gradient(100deg,#8c6f52 0%,#efe2c4 42%,#d9c49b 68%,#8c6f52 100%);
+  /* model E tokens */
+  --e-cream:var(--p-night); --e-cream2:#28241f; --e-line:rgba(236,229,214,.12);
+  --e-ink:var(--p-cream); --e-body:rgba(236,229,214,.74); --e-muted:var(--p-mist);
+  --e-redt:var(--p-earth); --e-sat:var(--p-earth); --e-tealt:var(--p-earth); --e-pinkt:var(--p-earth); --e-viot:var(--p-earth); --e-peach:var(--p-earth);
+  --k-card:var(--p-earth); --k-raise:var(--p-bark); --k-white:var(--p-parch); --k-black:var(--p-night);
+  --e-shadow:0 14px 30px -20px rgba(0,0,0,.9);
+}
+html,body{background:var(--k-black)}
+body{color:var(--e-body)}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.e-vband :focus-visible,.e-hope :focus-visible,.e-card.cta :focus-visible{outline-color:#000}
+::selection{background:var(--gold);color:#1d1610}
+
+/* gold accents */
+.e-kick,.e-founder .e-kick{color:var(--gold)}
+.e-squig-line,.e-founder-spark,.e-cta-sq,.e-hope-sq,.e-vband-sq{color:var(--gold)}
+.e-link,.e-found button{color:var(--gold)}
+.e-btn.saffron{background:var(--gold-grad);background-size:160% 100%;color:#1d1610;box-shadow:0 10px 24px -12px rgba(212,175,90,.55)}
+.e-btn.saffron:hover{background-position:100% 0}
+.e-btn.white{background:var(--k-black);color:var(--fg)}
+.e-btn.white svg{color:var(--fg)}
+
+/* ---------- header and phone bars: dark, as over the hero ---------- */
+.h2-head{background:transparent;color:var(--fg);box-shadow:none;border-bottom:1px solid transparent}
+.h2-head.scrolled{background:rgba(22,20,18,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:var(--line);box-shadow:none}
+.h2-head.open{background:var(--k-black);border-color:var(--line);box-shadow:none}
+.h2-logo img{filter:invert(1) grayscale(1) brightness(1.7)}
+.h2-tag{border-left-color:rgba(236,229,214,.35);color:var(--mute)}
+.h2-nav>ul>li>a,.h2-nav>ul>li>button{color:rgba(241,240,236,.84)}
+.h2-nav>ul>li>a:hover,.h2-nav>ul>li>a.active,.h2-nav>ul>li:hover>button{color:var(--fg)}
+.h2-nav>ul>li>a::after,.h2-nav>ul>li>button::after{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 8'%3E%3Cpath d='M2 5 Q15 1 30 4 T58 3' stroke='%23d4af5a' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+.h2-dd{background:rgba(30,27,24,.97);border:1px solid var(--line);box-shadow:0 30px 60px -20px #000}
+.h2-dd a{color:rgba(241,240,236,.85)}
+.h2-dd a:hover{background:var(--k-white);color:var(--k-black)}
+.h2-search input{border-bottom:1px solid rgba(236,229,214,.6);color:var(--fg)}
+.h2-search input::placeholder{color:var(--mute)}
+.h2-icon-btn{background:rgba(236,229,214,.08);color:var(--fg)}
+.h2-icon-btn:hover{background:rgba(236,229,214,.16)}
+.h2-head .h2-donate{background:var(--gold-grad);background-size:160% 100%;color:#1d1610;box-shadow:none}
+.h2-head .h2-donate:hover{background:var(--gold-grad);background-position:100% 0;color:#1d1610}
+@media (max-width:1080px){
+  .h2-nav{background:var(--k-black)}
+  .h2-nav>ul>li{border-bottom:1px solid var(--line)}
+  .h2-nav>ul>li>a,.h2-nav>ul>li>button{color:var(--fg)}
+  .h2-dd a{color:var(--mute)}
+}
+@media (max-width:760px){
+  .h2-tabbar{background:rgba(30,27,24,.95);border-top:1px solid var(--line);color:var(--fg);box-shadow:0 -10px 30px -10px rgba(0,0,0,.6)}
+  .h2-tab{color:rgba(236,229,214,.62)}
+  .h2-tab.on,.h2-tab.donate{color:var(--fg)}
+  .h2-tab.on::before{background:var(--gold)}
+  .h2-tab .disc{background:var(--gold-grad);color:#1d1610;border-color:#1c1915;box-shadow:0 8px 20px -6px rgba(0,0,0,.6)}
+}
+
+/* ---------- stats ---------- */
+.e-stats{border-top:1px solid var(--line)}
+.e-stat{background:var(--k-card);border:1px solid var(--line)}
+.e-stat i{background:var(--k-raise)}
+.e-stat.t-red i,.e-stat.t-saf i,.e-stat.t-teal i,.e-stat.t-pink i,.e-stat.t-vio i,.e-stat.t-peach i{color:var(--gold)}
+
+/* ---------- initiatives ---------- */
+.e-chip{background:var(--k-card);border:1px solid var(--line);color:var(--fg)}
+.e-chip:hover{border-color:rgba(236,229,214,.3)}
+.e-chip em{background:var(--k-raise);color:var(--e-muted)}
+.e-chip.c-edu .dot,.e-chip.c-hea .dot,.e-chip.c-env .dot,.e-chip.c-com .dot,.e-chip.c-inn .dot{background:rgba(236,229,214,.55)}
+.e-chip.on{background:var(--k-white);border-color:var(--fg);color:var(--k-black);box-shadow:none}
+.e-chip.on em{background:var(--k-black);color:var(--fg)}
+.e-chip.on .dot{background:var(--k-black);box-shadow:none}
+.e-card,.e-card.c-edu,.e-card.c-hea,.e-card.c-env,.e-card.c-com,.e-card.c-inn{background:var(--k-card);border:1px solid var(--line)}
+.e-card:hover{border-color:rgba(217,196,155,.6);box-shadow:0 18px 34px -20px #000}
+.c-edu .icn,.c-hea .icn,.c-env .icn,.c-com .icn,.c-inn .icn{background:var(--k-white);color:var(--k-black)}
+.c-edu .tile,.c-hea .tile,.c-env .tile,.c-com .tile,.c-inn .tile{background:var(--k-raise);color:var(--fg)}
+.c-edu .cat,.c-hea .cat,.c-env .cat,.c-com .cat,.c-inn .cat{background:transparent;color:var(--gold);box-shadow:inset 0 0 0 1px rgba(212,175,90,.45)}
+.e-card.cta{background:var(--k-white);color:var(--k-black)}
+.e-card.cta h3{color:var(--k-black)}
+.e-card.cta .e-script{color:var(--gold-dk)}
+.e-card.cta .e-cta-sq{color:var(--gold)}
+
+/* ---------- volunteers: a white panel ---------- */
+.e-vband{background:var(--k-white);color:#4a4036}
+.e-vband::before{background:#e0d6c2}
+.e-vband .e-kick{color:var(--gold-dk)}
+.e-vband h2{color:var(--k-black)}
+.e-vband .lead{color:#4a4036}
+.e-vphoto .ring{border-color:var(--gold)}
+.e-vphoto .pic{border-color:var(--k-black)}
+.e-vphoto .sticker{background:var(--k-black);color:var(--fg)}
+.e-vphoto .sticker b{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.e-roles li{background:#e3d9c6;border-color:#d3c6ae;color:#1d1915}
+.e-roles i{background:var(--k-black);color:var(--fg)}
+.e-vband .e-btn.saffron{background:var(--k-black);color:var(--fg);box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
+.e-vband .e-btn.ghost{border-color:var(--k-black);color:var(--k-black)}
+.e-vband .e-btn.ghost:hover{background:#e0d6c2}
+
+/* ---------- founder ---------- */
+.e-founder{background:var(--k-card);border:1px solid var(--line)}
+.e-founder .e-blob{background:#28241f}
+.e-founder .fphoto{border-color:var(--fg);box-shadow:0 0 0 3px var(--gold),0 26px 40px -20px #000}
+.e-founder .qm,.e-founder .sig{color:var(--gold)}
+.e-founder .who b{color:var(--fg)}
+.e-founder .who small{color:var(--e-muted)}
+
+/* ---------- impact + give hope ---------- */
+.e-impact li{background:var(--k-card);border:1px solid var(--line)}
+.e-impact .n-red,.e-impact .n-saf,.e-impact .n-teal,.e-impact .n-pink{--c:var(--gold)}
+.e-impact b{color:var(--fg)}
+.e-hope{background:var(--k-white);color:var(--k-black)}
+.e-hope .e-blob{background:#e0d6c2}
+.e-hope .hp{border-color:var(--k-black)}
+.e-hope .heart{background:var(--k-black);color:var(--fg)}
+.e-hope .heart svg{fill:var(--fg)}
+.e-hope h2{color:var(--k-black)}
+.e-hope .tagl{color:var(--gold-dk)}
+.e-hope p{color:#2b2520}
+
+/* ---------- activities ---------- */
+.e-act{background:var(--k-card);border:1px solid var(--line);box-shadow:var(--e-shadow)}
+.e-act .tg-red,.e-act .tg-teal,.e-act .tg-saf{background:var(--k-white);color:var(--k-black)}
+
+/* ---------- certifications ---------- */
+.e-cert{background:var(--k-card);border:1px solid var(--line)}
+.e-cert i{background:var(--k-raise);color:var(--gold);box-shadow:none}
+.e-cert.t-red i,.e-cert.t-saf i,.e-cert.t-teal i,.e-cert.t-pink i,.e-cert.t-vio i{color:var(--gold)}
+.e-cert.t-red span,.e-cert.t-saf span,.e-cert.t-teal span,.e-cert.t-pink span,.e-cert.t-vio span{color:var(--e-muted)}
+
+/* ---------- footer ---------- */
+.e-foot{background:#12100e;color:rgba(241,240,236,.72)}
+.e-foot .wave{color:#12100e}
+.e-foot h3{color:var(--fg)}
+.e-foot h3::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 8'%3E%3Cpath d='M2 5 Q10 1 20 4 T38 3' stroke='%23d4af5a' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+.e-foot .soc a{background:var(--k-raise);color:var(--fg)}
+.e-foot .soc a:hover{background:var(--gold);color:#1d1610}
+.e-foot .contact i{background:var(--k-raise);color:var(--gold)}
+.e-foot .fcta{background:var(--k-black);border:1px solid var(--line)}
+.e-foot .fcta .e-script,.e-foot .fbot .e-script{color:var(--gold)}
+.e-foot .fcta .e-btn{color:#1d1610}
+.e-foot .fbot{border-top-color:var(--line);color:var(--e-muted)}
+
+/* ---------- photos: sepia, like the poster ---------- */
+.e-main > section:not(.fh) img{filter:grayscale(1) sepia(.42) contrast(1.04) brightness(.94);transition:filter .8s ease,transform .6s var(--ease)}
+
+/* ---------- the section you point at lights up ---------- */
+.e-main > section:not(.fh),.e-foot{isolation:isolate;transition:background-color .6s ease}
+.e-main > section:not(.fh)::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .8s ease;
+  background:radial-gradient(70% 90% at 50% 0%,rgba(217,196,155,.22),rgba(217,196,155,.07) 45%,transparent 75%)}
+.e-main > section.e-vband::after{background:radial-gradient(70% 90% at 50% 0%,rgba(255,250,238,.9),rgba(255,250,238,.35) 50%,transparent 80%)}
+.e-card,.e-act,.e-stat,.e-cert,.e-impact li,.e-founder{transition:border-color .5s ease,box-shadow .5s ease,transform .3s var(--ease)}
+@media (hover:hover){
+  .e-main > section:not(.fh):hover::after{opacity:1}
+  .e-main > section:not(.fh):hover img{filter:none}
+  .e-main > section:not(.fh):hover :is(.e-card,.e-act,.e-stat,.e-cert,.e-impact li,.e-founder){border-color:rgba(217,196,155,.38)}
+  .e-main > section:not(.fh):hover .e-kick{color:var(--gold-lt)}
+}
+@media (hover:none){
+  .e-main > section.in-focus::after{opacity:1}
+  .e-main > section.in-focus img{filter:none}
+  .e-main > section.in-focus :is(.e-card,.e-act,.e-stat,.e-cert,.e-impact li,.e-founder){border-color:rgba(217,196,155,.38)}
+}
+@media (prefers-reduced-motion:reduce){ .e-main > section::after{transition:none} }
+.e-main > section:not(.fh) .e-card:hover{border-color:rgba(217,196,155,.8)}
