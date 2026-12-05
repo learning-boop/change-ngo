@@ -36,6 +36,9 @@ const P: Record<string, ReactNode> = {
   down: <path d="m6 9.5 6 6 6-6" />,
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,
+  plus: <path d="M12 5v14M5 12h14" />,
+  /* chat bubble with a phone: the WhatsApp mark, drawn as a line icon */
+  whatsapp: <><path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z" /><path d="M9.2 8.6c.2-.4.5-.5.8-.5h.5l.9 2.1-.6.8c.5 1 1.3 1.8 2.3 2.3l.8-.6 2.1.9v.5c0 .4-.2.7-.5.8-.6.3-1.5.4-2.6-.1a7.3 7.3 0 0 1-3.6-3.6c-.5-1.1-.4-2-.1-2.6Z" /></>,
   home: <path d="M4 11 12 4.5l8 6.5v9h-5.5v-6h-5v6H4Z" />,
   grid: <path d="M4 4h6.5v6.5H4Zm9.5 0H20v6.5h-6.5ZM4 13.5h6.5V20H4Zm9.5 0H20V20h-6.5Z" />,
   chart: <path d="M4 20h16M7 16v-5m5 5V7m5 9v-8" />,

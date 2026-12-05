@@ -2,8 +2,9 @@
    Change NGO — the colours of the main Change NGO home page.
    Loaded last (after home-f-bw.css). White and warm off-white
    sections, black panels, black headings, grey body text and the
-   yellow Donate buttons. Photos and the hero film are black &
-   white until you point at their section, then show in colour.
+   yellow Donate buttons. Photos are black & white until you point
+   at their section, then show in colour; the hero film is always
+   in colour.
    Give Hope keeps its own red.
    To go back to black & white with gold, remove the import of
    this file in src/main.tsx.
@@ -32,6 +33,8 @@
 @media (hover:none){ .fx-main > section.in-focus img,.fx-main > section.in-focus video{filter:none !important} }
 .fx-hero-film video,.fx-hero-film img,.fx-founder-ph img{transition:transform 2.8s var(--ease),opacity .9s ease,filter .7s ease}
 .fx-founder-ph img{transition:transform 2.2s var(--ease),filter .7s ease}
+/* the hero film always plays in colour */
+.fx-main > section .fx-hero-film video,.fx-main > section .fx-hero-film img{filter:none !important}
 /* the logo keeps its colours */
 .h2-logo img,.fx-foot img{filter:none !important}
 

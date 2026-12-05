@@ -27,6 +27,33 @@ export const INITS: Init[] = [
   { name: 'Change Lab', sub: 'Social Innovation Laboratory', icon: 'flask', cat: 'inn', photo: 'digital-classroom' },
 ]
 
+/* ---------- what each initiative does (shown when a card is opened) ----------
+   Short lines in our own words. Vidya, Aarogya, Annapurna,
+   Suraksha, Swachh Maan and Life Saver follow Change NGO's own descriptions;
+   the others are written from the initiative's subtitle and should be checked
+   with Change NGO. */
+export const INIT_DESC: Record<string, string> = {
+  'Vidya': 'Keeps children from low-income families in school, with scholarships, school supplies, learning materials and skill training, so that money never decides who gets to learn.',
+  'Ankur': 'Early support for children with autism, Down syndrome and speech delays, and guidance for the families who care for them.',
+  'Aashraya': 'A care village where elders, women and children who have nowhere else to turn find a safe home and everyday care.',
+  'The WTR': 'Bringing clean, safe drinking water to the communities that still go without it.',
+  'Aarogya': 'Affordable medical help for families, children and elders in need: health camps, awareness drives, preventive care, essential medicines and support in an emergency.',
+  'Haritha': 'Planting trees and caring for green spaces, one neighbourhood at a time, for a greener India.',
+  'Jeeva': 'Care and compassion for animals in need, and a kinder bond between people and the animals around them.',
+  'Annapurna': 'Fighting hunger: meals and groceries for families in need, homeless people, elders and children, through food drives and community kitchens.',
+  'Suraksha': 'Keeping children and women safe, and protecting every child’s right to an education.',
+  'Sahaya': 'Helping people build skills and steady livelihoods, so families can stand on their own feet.',
+  'Yuva': 'Giving young people the confidence, skills and chances to lead change in their own communities.',
+  'Vikas': 'Working side by side with villages to improve everyday life for the people who live there.',
+  'Life Changer': 'Honouring the everyday change makers whose work quietly improves the lives of others.',
+  'Life Saver': 'Training people in CPR and emergency action, and running health check-ups and awareness for children, so more hands are ready when every second counts.',
+  'Swachh Maan': 'A clean India begins with a clean mind and a caring heart. More than a cleanliness drive: a movement for responsible citizenship, inspired by Mahatma Gandhi.',
+  'Human Library': 'People share their time, their stories and what they know with others who can learn from them.',
+  'Social Passport': 'A digital record of every volunteer’s hours and the difference they made.',
+  'Second Life': 'Giving used things a second life through reuse, recycling and creative remaking.',
+  'Change Lab': 'A laboratory for social innovation, where new ideas to solve old problems are tried, tested and grown.',
+}
+
 
 /* ---------- donation cards (under Give Hope) ----------
    SAMPLE FIGURES: the raised and goal amounts are placeholders until Change NGO

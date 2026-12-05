@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from 're
 import { ABOUT_PAGE, Counter, LINKS, SOCIAL, STORY_VIDEO, img, inr, useReveal, useTouchColour } from '../shared'
 import { I } from './icons'
 import { useFilmLoop } from './FilmHero'
-import { CAUSES, INITS } from './data'
+import { CATS, CAUSES, INITS, INIT_DESC } from './data'
 import { Cursor, LitWords, Words, useDragScroll, useMotion } from './motion'
 
 /* ============================================================
@@ -20,6 +20,14 @@ const HERO_FILM = '/video/hero-community.mp4'
 
 /** Give Hope crowdfunding link. Put the real address here when the client confirms it. */
 const GIVEHOPE_URL = ''
+
+/** WhatsApp number for the chat button, digits only with the country code.
+    CHECK WITH THE CLIENT: taken from the client's mockup (+91 98859 33339). */
+const WHATSAPP = '919885933339'
+const WA_TEXT = 'Hello Change NGO, I would like to know more about your work.'
+
+/** The tax line shown next to the Donate buttons (Change NGO holds 80G registration). */
+const TAX_LINE = 'Donations to Change NGO are eligible for tax benefit under Section 80G of the Income Tax Act.'
 
 const slug = (s: string) => 'i-' + s.toLowerCase().replace(/[^a-z]+/g, '-')
 const ext = (h: string) => (h.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})
@@ -174,7 +182,7 @@ function Numbers() {
 }
 
 /* ---------------- the 19 initiatives as slanted cards ---------------- */
-function Initiatives({ query, setQuery }: { query: string; setQuery: (v: string) => void }) {
+function Initiatives({ query, setQuery, openInit }: { query: string; setQuery: (v: string) => void; openInit: (k: number) => void }) {
   const track = useRef<HTMLUListElement>(null)
   const q = query.trim().toLowerCase()
   const list = INITS.filter(it => !q || `${it.name} ${it.sub}`.toLowerCase().includes(q))
@@ -239,6 +247,9 @@ function Initiatives({ query, setQuery }: { query: string; setQuery: (v: string)
                       <h3>{it.name}</h3>
                       <p>{it.sub}</p>
                     </div>
+                    <span className="fx-slant-more" aria-hidden="true"><I n="plus" size={20} stroke={2.2} /></span>
+                    <button type="button" className="fx-slant-open" aria-haspopup="dialog" aria-label={`${it.name}: ${it.sub}. Read more`}
+                      onClick={() => { if (!track.current?.dataset.dragged) openInit(INITS.indexOf(it)) }} />
                   </div>
                 </li>
               )
@@ -367,6 +378,7 @@ function GiveHope() {
             <a className="fx-btn white" data-magnet="" href={GIVEHOPE_URL || '#contact'} {...ext(GIVEHOPE_URL)}>Donate on Give Hope <I n="arrow" size={20} stroke={2.2} /></a>
             <a className="fx-btn ghost" data-magnet="" href={LINKS.volunteer}>Volunteer with us</a>
           </div>
+          <p className="fx-80g light"><I n="badge" size={18} stroke={2} />{TAX_LINE}</p>
         </div>
       </div>
     </section>
@@ -411,8 +423,70 @@ function Causes() {
             )
           })}
         </ul>
+        <p className="fx-80g"><I n="badge" size={18} stroke={2} />{TAX_LINE}</p>
       </div>
     </section>
+  )
+}
+
+/* ---------------- one initiative, opened from its card ---------------- */
+function InitModal({ k, setK }: { k: number | null; setK: (k: number | null) => void }) {
+  const dlg = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    const d = dlg.current
+    if (!d) return
+    if (k !== null && !d.open) d.showModal()
+    if (k === null && d.open) d.close()
+  }, [k])
+  const it = k === null ? null : INITS[k]
+  const go = (d: number) => { if (k !== null) setK((k + d + INITS.length) % INITS.length) }
+  const shut = () => dlg.current?.close()
+  const n = k === null ? '' : String(k + 1).padStart(2, '0')
+  const cat = it ? CATS.find(c => c[0] === it.cat)?.[1] : ''
+  const prev = k === null ? null : INITS[(k - 1 + INITS.length) % INITS.length]
+  const next = k === null ? null : INITS[(k + 1) % INITS.length]
+  return (
+    <dialog ref={dlg} className="fx-im" aria-labelledby="im-title" onClose={() => setK(null)}
+      onClick={e => { if (e.target === e.currentTarget) shut() }}
+      onKeyDown={e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1) }}>
+      {it && (
+        <div className="fx-im-in" key={k}>
+          <button type="button" className="fx-im-x" onClick={shut} aria-label="Close"><I n="close" size={24} stroke={2} /></button>
+          <figure className={`fx-im-ph${it.photo ? '' : ' plain'}`}>
+            {it.photo
+              ? <img src={img(it.photo)} alt="" style={it.pos ? { objectPosition: it.pos } : undefined} />
+              : <span className="fx-slant-icon" aria-hidden="true"><I n={it.icon} size={96} stroke={1.2} /></span>}
+            <span className="no" aria-hidden="true">{n}</span>
+          </figure>
+          <div className="fx-im-bd">
+            <p className="fx-label"><i aria-hidden="true" />{cat} · {n} / {INITS.length}</p>
+            <h2 id="im-title">{it.name}</h2>
+            <p className="sub">{it.sub}</p>
+            <p className="desc">{INIT_DESC[it.name]}</p>
+            <div className="btns">
+              <a className="fx-dc-btn" href={GIVEHOPE_URL || '#donate'} {...ext(GIVEHOPE_URL)} onClick={GIVEHOPE_URL ? undefined : shut}>
+                <span>Donate to {it.name}</span><I n="arrow" size={18} stroke={2.2} />
+              </a>
+              <a className="fx-dc-btn ghost" href={LINKS.volunteer}><span>Volunteer</span></a>
+            </div>
+            <p className="fx-80g"><I n="badge" size={18} stroke={2} />{TAX_LINE}</p>
+            <div className="fx-im-nav">
+              <button type="button" onClick={() => go(-1)}><I n="left" size={18} stroke={2.2} /><span><small>Previous</small>{prev?.name}</span></button>
+              <button type="button" onClick={() => go(1)}><span><small>Next</small>{next?.name}</span><I n="right" size={18} stroke={2.2} /></button>
+            </div>
+          </div>
+        </div>
+      )}
+    </dialog>
+  )
+}
+
+/* ---------------- WhatsApp: chat with the team ---------------- */
+function WhatsApp() {
+  return (
+    <a className="fx-wa" href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(WA_TEXT)}`} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+      <I n="whatsapp" size={28} stroke={1.8} /><span>Chat with us</span>
+    </a>
   )
 }
 
@@ -523,6 +597,7 @@ export default function Home() {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [story, setStory] = useState(false)
+  const [initK, setInitK] = useState<number | null>(null)
   const closeStory = useCallback(() => setStory(false), [])
   useReveal()
   useTouchColour()   // phones: the section in the middle of the screen shows in colour
@@ -536,7 +611,7 @@ export default function Home() {
       <main id="main" className="fx-main">
         <Hero watch={() => setStory(true)} />
         <Numbers />
-        <Initiatives query={query} setQuery={setQuery} />
+        <Initiatives query={query} setQuery={setQuery} openInit={setInitK} />
         <Founder />
         <Stories />
         <Certifications />
@@ -545,8 +620,10 @@ export default function Home() {
       </main>
       <Footer />
       <ToTop />
+      <WhatsApp />
       <TabBar openMenu={() => setOpen(true)} />
       <StoryModal open={story} close={closeStory} />
+      <InitModal k={initK} setK={setInitK} />
     </>
   )
 }

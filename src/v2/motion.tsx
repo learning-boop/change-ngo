@@ -108,7 +108,11 @@ export function useDragScroll(ref: RefObject<HTMLElement>, enabled: boolean) {
     const up = (e: PointerEvent) => {
       if (!down) return
       down = false
-      if (moved) { el.classList.remove('dragging'); try { el.releasePointerCapture(e.pointerId) } catch { /* already released */ } }
+      if (moved) {
+        el.classList.remove('dragging'); try { el.releasePointerCapture(e.pointerId) } catch { /* already released */ }
+        el.dataset.dragged = '1'   // the click that ends a drag should not open a card
+        setTimeout(() => { delete el.dataset.dragged }, 0)
+      }
     }
     const noDrag = (e: Event) => e.preventDefault()
     el.addEventListener('pointerdown', dn); el.addEventListener('pointermove', mv)

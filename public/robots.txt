@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://change-ngo.vercel.app/sitemap.xml
