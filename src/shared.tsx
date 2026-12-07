@@ -1,6 +1,19 @@
 /* Shared building blocks for every Change NGO page: data, helpers, header, footer, donate bar, video modal. */
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
+import './logo.css'
+
+/** The logo, with the globe inside the "C" turning slowly (styles: logo.css).
+    `className` goes on the logo picture itself, so existing logo sizes still apply. */
+export function Logo({ className, width = 512, height = 160, lazy }: { className?: string; width?: number | string; height?: number | string; lazy?: boolean }) {
+  return (
+    <span className="logo-mark">
+      <img className={`logo-base${className ? ' ' + className : ''}`} src="/images/logo-base.webp" alt="Change NGO" width={width} height={height} loading={lazy ? 'lazy' : undefined} />
+      <img className="logo-globe" src="/images/logo-globe.webp" alt="" aria-hidden="true" width="55" height="55" />
+    </span>
+  )
+}
+
 /** Local, optimised photos in public/images (saved in colour; CSS shows them black & white). */
 export const img = (name: string) => `/images/${name}.webp`
 
@@ -157,7 +170,8 @@ export function Icon({ name, size = 22 }: { name: string; size?: number }) {
 }
 export const Arrow = () => <span className="arw" aria-hidden="true">→</span>
 
-/* Change NGO's social profiles (the old site's YouTube link went only to youtube.com, so it's left out). */
+/* Change NGO's social profiles. YouTube: the @changengo channel (videos such as "Food Distribution in
+   Ongole by changengo"); CHECK WITH THE CLIENT that this is their channel. */
 export const SOCIAL: [string, string, ReactNode][] = [
   ['Facebook', 'https://www.facebook.com/changengoindia',
     <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9Z" />],
@@ -165,6 +179,8 @@ export const SOCIAL: [string, string, ReactNode][] = [
     <path d="M17.8 3h3l-6.6 7.6L22 21h-6.1l-4.8-6.3L5.6 21h-3l7.1-8.1L2.2 3h6.2l4.3 5.7L17.8 3Zm-1 16.2h1.7L7.3 4.7H5.5l11.3 14.5Z" />],
   ['Instagram', 'https://www.instagram.com/indiachangengo/',
     <path d="M12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6Zm0 7.9a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2Zm6.1-8.1a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21.4 8c-.1-1.5-.4-2.8-1.5-3.9S17.5 2.7 16 2.6c-1.5-.1-6.5-.1-8 0-1.5.1-2.8.4-3.9 1.5S2.7 6.5 2.6 8c-.1 1.5-.1 6.5 0 8 .1 1.5.4 2.8 1.5 3.9s2.4 1.4 3.9 1.5c1.5.1 6.5.1 8 0 1.5-.1 2.8-.4 3.9-1.5s1.4-2.4 1.5-3.9c.1-1.5.1-6.5 0-8Zm-2 9.7a3.2 3.2 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.6.4s-4.4.1-5.6-.4a3.2 3.2 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.6a3.2 3.2 0 0 1 1.8-1.8c1.3-.5 4.3-.4 5.6-.4s4.4-.1 5.6.4a3.2 3.2 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.6s.1 4.4-.4 5.7Z" />],
+  ['YouTube', 'https://www.youtube.com/@changengo',
+    <path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z" fillRule="evenodd" />],
 ]
 
 /** App-style tab bar for phones: Home, Programs, a raised gold Donate button, Campaigns, More (opens the menu).
@@ -236,7 +252,7 @@ export function Header() {
     <header className={`${scrolled ? 'scrolled' : ''}${open ? ' open' : ''}${onHero ? ' on-hero' : ''}`}>
       <div className="bar wrap">
         <a className="logo" href={HOME} aria-label="Change NGO home">
-          <img src={img('logo')} alt="Change NGO" width="154" height="48" />
+          <Logo width="154" height="48" />
         </a>
         <nav aria-label="Main" id="mainnav">
           {NAV.map(item => item.items ? (
@@ -277,7 +293,7 @@ export function Footer() {
         </div>
         <div className="foot-grid">
           <div>
-            <img className="foot-logo" src={img('logo')} alt="Change NGO" width="160" height="50" />
+            <Logo className="foot-logo" width="160" height="50" lazy />
             <p>A non-profit organisation dedicated to building a better, safer and more equitable society, especially for those in need.</p>
             <ul className="social" aria-label="Social media">
               {SOCIAL.map(([n, href, icon]) => (

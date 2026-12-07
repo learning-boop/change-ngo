@@ -109,3 +109,17 @@ html.mo .fx-watch .disc::after{border-color:var(--cn-yellow)}
   .h2-tab.on::before{background:var(--cn-yellow)}
   .h2-tab .disc{background:var(--cn-yellow);color:#000}
 }
+
+
+/* ---------- footer: children walking toward the sunrise, softly behind it ----------
+   The photo sits low and fades into the cream paper toward the top, so the
+   slogan and every link stay easy to read. */
+.fx-foot{position:relative;isolation:isolate}
+.fx-foot::before,.fx-foot::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.fx-foot::before{background:url(/images/guiding-children.webp) 50% 78%/cover no-repeat}
+.fx-foot::after{background:linear-gradient(180deg,rgba(239,236,231,.97) 0%,rgba(239,236,231,.9) 42%,rgba(239,236,231,.62) 78%,rgba(239,236,231,.42) 100%)}
+@media (max-width:900px){
+  /* phones: the footer is tall, so the photo sits along the bottom instead of covering it all */
+  .fx-foot::before{background-size:260% auto;background-position:22% 100%}
+  .fx-foot::after{background:linear-gradient(180deg,#EFECE7 0%,#EFECE7 45%,rgba(239,236,231,.88) 70%,rgba(239,236,231,.5) 100%)}
+}

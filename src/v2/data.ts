@@ -27,6 +27,37 @@ export const INITS: Init[] = [
   { name: 'Change Lab', sub: 'Social Innovation Laboratory', icon: 'flask', cat: 'inn', photo: 'digital-classroom' },
 ]
 
+/* ---------- the 13 projects (the "Ways to create change" cards), in Change NGO's own order ----------
+   Rare, Smile, Naari and Nyaya have no write-up on Change NGO's site yet: their
+   subtitles, photos and lines below are ours and should be checked with Change NGO. */
+export const PROJECTS: Init[] = [
+  { name: 'Arogya', sub: 'Health for All', icon: 'pulse', cat: 'hea', photo: 'child-health', pos: '70% 40%' },
+  { name: 'Rare', sub: 'Rare Conditions', icon: 'heart', cat: 'hea', photo: 'hands-together', pos: '70% 50%' },
+  { name: 'Annapurna', sub: 'Food Distribution', icon: 'bowl', cat: 'com', photo: 'master-sai', pos: '38% 35%' },
+  { name: 'Suraksha', sub: 'Child Welfare', icon: 'shield', cat: 'com', photo: 'suraksha', pos: '65% 40%' },
+  { name: 'Smile', sub: 'Spreading Smiles', icon: 'star', cat: 'com', photo: 'campaign-girl', pos: '75% 35%' },
+  { name: 'Haritha', sub: 'Green India', icon: 'leaf', cat: 'env', photo: 'news-green-andhra' },
+  { name: 'Jeeva', sub: 'For Animals', icon: 'paw', cat: 'env', photo: 'jeeva', pos: '30% 45%' },
+  { name: 'Sahaya', sub: 'Livelihood Initiative', icon: 'brief', cat: 'com', photo: 'news-stem' },
+  { name: 'Vikas', sub: 'Village Development', icon: 'huts', cat: 'com', photo: 'vikas-grandmother', pos: '50% 30%' },
+  { name: 'Vidya', sub: 'Support My School', icon: 'book', cat: 'edu', photo: 'ananya' },
+  { name: 'Naari', sub: 'Women Empowerment', icon: 'star', cat: 'com', photo: 'aashraya', pos: '33% 35%' },
+  { name: 'Nyaya', sub: 'Justice for All', icon: 'shield', cat: 'com', photo: 'hero-reach', pos: '55% 50%' },
+  { name: 'Yuva', sub: 'Youth Empowerment', icon: 'star', cat: 'edu', photo: 'yuva-kids', pos: '40% 40%' },
+]
+
+/* ---------- the 6 programmes (their own section) ----------
+   WISH has no write-up on Change NGO's site yet: its subtitle and line are ours
+   and should be checked with Change NGO. */
+export const PROGRAMS: Init[] = [
+  { name: 'Swachh Maan', sub: 'Clean · Caring · Conscious', icon: 'broom', cat: 'env', photo: 'swachh-kids' },
+  { name: 'Life Saver', sub: 'CPR & Emergency Action', icon: 'heart', cat: 'hea', photo: 'hero-help', pos: '42% 50%' },
+  { name: 'Life Changer', sub: 'Honouring Change Makers', icon: 'award', cat: 'com', photo: 'hands-together', pos: '76% 50%' },
+  { name: 'The WTR', sub: 'Clean Drinking Water for All', icon: 'drop', cat: 'hea', photo: 'wtr-water', pos: '38% 45%' },
+  { name: 'Social Passport', sub: 'A Digital Record of Volunteering & Impact', icon: 'idcard', cat: 'inn', photo: 'passport-volunteer', pos: '64% 40%' },
+  { name: 'WISH', sub: 'Make a Wish Come True', icon: 'star', cat: 'com', photo: 'wish-gift', pos: '30% 40%' },
+]
+
 /* ---------- what each initiative does (shown when a card is opened) ----------
    Short lines in our own words. Vidya, Aarogya, Annapurna,
    Suraksha, Swachh Maan and Life Saver follow Change NGO's own descriptions;
@@ -45,7 +76,13 @@ export const INIT_DESC: Record<string, string> = {
   'Sahaya': 'Helping people build skills and steady livelihoods, so families can stand on their own feet.',
   'Yuva': 'Giving young people the confidence, skills and chances to lead change in their own communities.',
   'Vikas': 'Working side by side with villages to improve everyday life for the people who live there.',
-  'Life Changer': 'Honouring the everyday change makers whose work quietly improves the lives of others.',
+  'Life Changer': 'The Life Changer award, given every year, honours the everyday change makers whose work quietly improves the lives of others.',
+  'Arogya': 'Better healthcare for people who cannot easily reach it: medical camps, health awareness, basic medical help, essential medicines and support in an emergency.',
+  'Rare': 'Standing with children and families facing rare conditions, with help to find a diagnosis, treatment and everyday care.',
+  'Smile': 'Small acts of joy, care and celebration for children and elders who need them most.',
+  'Naari': 'Standing with women: skills, health, safety and the confidence to lead their families and communities.',
+  'Nyaya': 'Justice within reach: legal awareness and help for people who could not otherwise afford it.',
+  'WISH': 'Kind people make the small, personal wishes of children and elders in need come true.',
   'Life Saver': 'Training people in CPR and emergency action, and running health check-ups and awareness for children, so more hands are ready when every second counts.',
   'Swachh Maan': 'A clean India begins with a clean mind and a caring heart. More than a cleanliness drive: a movement for responsible citizenship, inspired by Mahatma Gandhi.',
   'Human Library': 'People share their time, their stories and what they know with others who can learn from them.',

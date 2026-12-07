@@ -1,0 +1,17 @@
+/* ============================================================
+   The Change NGO logo with its globe turning slowly inside the "C".
+   logo-base is the logo with the globe left out; logo-globe is the
+   globe on its own, laid back over the same spot and spun.
+   The numbers place the globe: in the 512 x 160 logo it is the
+   55 x 55 square starting at 46, 58.
+   ============================================================ */
+.logo-mark{position:relative;display:inline-block;line-height:0;vertical-align:middle;flex:none}
+.logo-mark > img.logo-base{display:block}
+.logo-mark > img.logo-globe{position:absolute;left:8.984%;top:36.25%;width:10.742%;height:auto;aspect-ratio:1;margin:0;
+  pointer-events:none;animation:logo-globe-turn 14s linear infinite;will-change:transform}
+@keyframes logo-globe-turn{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){ .logo-mark > img.logo-globe{animation:none} }
+/* the about page footer: its logo is shown light on dark */
+.logo-mark:has(> .foot-logo){margin-bottom:16px}
+.logo-mark > img.foot-logo{margin-bottom:0}
+.logo-mark:has(> .foot-logo) > img.logo-globe{filter:invert(1) grayscale(1) brightness(1.6)}
