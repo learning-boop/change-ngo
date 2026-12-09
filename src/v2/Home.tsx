@@ -327,7 +327,7 @@ function Founder() {
                 </div>
               ))}
             </div>
-            <figcaption aria-hidden="true">Founders · Change NGO</figcaption>
+            <figcaption aria-hidden="true">Change Makers · Change NGO</figcaption>
           </figure>
           <div className="fx-fd-dots" role="group" aria-label="Choose a founder">
             {FOUNDERS.map((x, n) => (
@@ -337,13 +337,13 @@ function Founder() {
           </div>
         </div>
         <div className="fx-founder-txt reveal">
-          <p className="fx-label light"><i aria-hidden="true" />A word from our founders</p>
-          <h2 id="fd-title" className="fx-sr">Our founders</h2>
+          <p className="fx-label light"><i aria-hidden="true" />Change Makers</p>
+          <h2 id="fd-title" className="fx-sr">Change Makers, the founders of Change NGO</h2>
           <blockquote>
             <p className="big fx-lit"><LitWords t="Change is not a single act," /><em><LitWords t="but a collective journey." /></em></p>
           </blockquote>
           <p className="who fx-fd-who" aria-live="polite"><b key={f.name}>{f.name}</b><span>{f.role}, Change NGO</span></p>
-          <a className="fx-link light" href={`${ABOUT_PAGE}#founders`}>Meet our founders <I n="arrow" size={18} stroke={2.2} /></a>
+          <a className="fx-link light" href={`${ABOUT_PAGE}#founders`}>Meet the Change Makers <I n="arrow" size={18} stroke={2.2} /></a>
         </div>
       </div>
     </section>
