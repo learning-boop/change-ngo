@@ -294,28 +294,56 @@ function Programmes({ open }: { open: (k: number) => void }) {
 }
 
 /* ---------------- founder ---------------- */
+/* The founders, each with their signature written across the bottom of their photo.
+   Which photo is which person was matched by eye against the old site's photos: check with the client. */
+const FOUNDERS = [
+  { photo: 'founder-m-tirumala', name: 'M. Tirumala', role: 'Founder', pos: '50% 22%' },
+  { photo: 'founder', name: 'M. Sri Hari Krishna', role: 'Founder & Chairman', pos: '50% 28%' },
+  { photo: 'founder-m-chandrasekhar', name: 'M. Chandra Sekhar', role: 'Founder', pos: '50% 22%' },
+]
+const FD_EVERY = 4500
 function Founder() {
+  const [k, setK] = useState(0)
+  const [hold, setHold] = useState(false)
+  useEffect(() => {
+    if (hold || !canMove()) return
+    const t = window.setTimeout(() => setK((v) => (v + 1) % FOUNDERS.length), FD_EVERY)
+    return () => window.clearTimeout(t)
+  }, [k, hold])
+  const f = FOUNDERS[k]
   return (
     <section className="fx-founder" id="founder" aria-labelledby="fd-title" data-par="">
       <span className="fx-founder-mark" aria-hidden="true">“</span>
       <div className="h2-wrap fx-founder-in">
-        <figure className="fx-founder-ph fx-in">
-          <span className="frame" aria-hidden="true" />
-          <div className="pic"><img src={img('founder')} alt="M. Sri Hari Krishna, Founder of Change NGO" loading="lazy" /></div>
-          <figcaption aria-hidden="true">Founder · Change NGO</figcaption>
-        </figure>
+        <div className="fx-fd-show" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}
+          onFocus={() => setHold(true)} onBlur={() => setHold(false)}>
+          <figure className="fx-founder-ph fx-in">
+            <span className="frame" aria-hidden="true" />
+            <div className="pic">
+              {FOUNDERS.map((x, n) => (
+                <div key={x.name} className={`fx-fd-slide${n === k ? ' on' : ''}`} aria-hidden={n !== k}>
+                  <img src={img(x.photo)} alt={`${x.name}, ${x.role} of Change NGO`} loading="lazy" style={{ objectPosition: x.pos }} />
+                  <span className="fx-fd-sig" aria-hidden="true">{x.name}</span>
+                </div>
+              ))}
+            </div>
+            <figcaption aria-hidden="true">Founders · Change NGO</figcaption>
+          </figure>
+          <div className="fx-fd-dots" role="group" aria-label="Choose a founder">
+            {FOUNDERS.map((x, n) => (
+              <button key={x.name} type="button" className={n === k ? 'on' : ''} aria-pressed={n === k} aria-label={x.name}
+                onClick={() => setK(n)} style={{ '--t': `${FD_EVERY}ms` } as CSSProperties}><i /></button>
+            ))}
+          </div>
+        </div>
         <div className="fx-founder-txt reveal">
-          <p className="fx-label light"><i aria-hidden="true" />A word from our founder</p>
-          <h2 id="fd-title" className="fx-sr">Founder’s message</h2>
+          <p className="fx-label light"><i aria-hidden="true" />A word from our founders</p>
+          <h2 id="fd-title" className="fx-sr">Our founders</h2>
           <blockquote>
             <p className="big fx-lit"><LitWords t="Change is not a single act," /><em><LitWords t="but a collective journey." /></em></p>
-            <p className="rest">At Change NGO, we work with people, communities and systems to create a more inclusive, healthy and humane society.</p>
           </blockquote>
-          <div className="fx-sign fx-in">
-            <span className="sig" aria-hidden="true">Sri Hari Krishna</span>
-            <p className="who"><b>M. Sri Hari Krishna</b><span>Founder, Change NGO</span></p>
-          </div>
-          <a className="fx-link light" href={`${ABOUT_PAGE}#founders`}>Read our story <I n="arrow" size={18} stroke={2.2} /></a>
+          <p className="who fx-fd-who" aria-live="polite"><b key={f.name}>{f.name}</b><span>{f.role}, Change NGO</span></p>
+          <a className="fx-link light" href={`${ABOUT_PAGE}#founders`}>Meet our founders <I n="arrow" size={18} stroke={2.2} /></a>
         </div>
       </div>
     </section>
