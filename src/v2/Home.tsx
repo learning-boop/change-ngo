@@ -297,11 +297,65 @@ function Programmes({ open }: { open: (k: number) => void }) {
 /* The founders, each with their signature written across the bottom of their photo.
    Which photo is which person was matched by eye against the old site's photos: check with the client. */
 const FOUNDERS = [
-  { photo: 'founder-m-tirumala', name: 'M. Tirumala', role: 'Founder', pos: '50% 22%' },
+  { photo: 'founder-m-tirumala', name: 'M. Tirumala Rao', role: 'Founder', pos: '50% 22%' },
   { photo: 'founder', name: 'M. Sri Hari Krishna', role: 'Founder & Chairman', pos: '50% 28%' },
   { photo: 'founder-m-chandrasekhar', name: 'M. Chandra Sekhar', role: 'Founder', pos: '50% 22%' },
 ]
 const FD_EVERY = 4500
+/* Change Makers: the people who carry the work forward. Their row keeps moving left and slides in behind the
+   founders' photo. These three are stand-in photos from our own library until the client sends the real
+   photos and names. */
+const CHANGE_MAKERS = [
+  { photo: 'passport-volunteer', pos: '22% 35%', name: 'Volunteer', role: 'Social Passport' },
+  { photo: 'ankur', pos: '62% 30%', name: 'Volunteer', role: 'Ankur' },
+  { photo: 'aashraya', pos: '70% 30%', name: 'Volunteer', role: 'Naari' },
+]
+const CM_COPIES = 4
+function ChangeMakers() {
+  const view = useRef<HTMLDivElement>(null)
+  const track = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const v = view.current, t = track.current
+    if (!v || !t || !canMove()) return
+    let x = 0, last = 0, lastY = 0, raf = 0, running = false, hover = false
+    const tick = (now: number) => {
+      const dt = Math.min(64, now - last); last = now
+      const dy = Math.abs(window.scrollY - lastY); lastY = window.scrollY
+      if (!hover) x += dt * 0.045 + Math.min(dy, 120) * 0.6 // a steady drift, faster while the page scrolls
+      const w = (t.firstElementChild as HTMLElement | null)?.offsetWidth ?? 0
+      if (w > 0) x %= w
+      t.style.transform = `translate3d(${-x}px,0,0)`
+      raf = requestAnimationFrame(tick)
+    }
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !running) { running = true; last = performance.now(); lastY = window.scrollY; raf = requestAnimationFrame(tick) }
+      else if (!e.isIntersecting && running) { running = false; cancelAnimationFrame(raf) }
+    })
+    io.observe(v)
+    const on = () => { hover = true }, off = () => { hover = false }
+    v.addEventListener('pointerenter', on); v.addEventListener('pointerleave', off)
+    return () => { io.disconnect(); cancelAnimationFrame(raf); v.removeEventListener('pointerenter', on); v.removeEventListener('pointerleave', off) }
+  }, [])
+  return (
+    <div className="fx-cm">
+      <p className="fx-label light" id="cm-title"><i aria-hidden="true" />Change Makers</p>
+      <div className="fx-cm-view" ref={view}>
+        <div className="fx-cm-track" ref={track}>
+          {Array.from({ length: CM_COPIES }, (_, c) => (
+            <ul key={c} className="fx-cm-grp" aria-labelledby={c === 0 ? 'cm-title' : undefined} aria-hidden={c > 0 || undefined}>
+              {CHANGE_MAKERS.map((m) => (
+                <li key={m.photo} className="fx-cm-card">
+                  <div className="ph"><img src={img(m.photo)} alt={c === 0 ? `${m.name}, ${m.role}` : ''} loading="lazy" style={{ objectPosition: m.pos }} /></div>
+                  <p><b>{m.name}</b><span>{m.role}</span></p>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
 function Founder() {
   const [k, setK] = useState(0)
   const [hold, setHold] = useState(false)
@@ -314,36 +368,35 @@ function Founder() {
   return (
     <section className="fx-founder" id="founder" aria-labelledby="fd-title" data-par="">
       <span className="fx-founder-mark" aria-hidden="true">“</span>
-      <div className="h2-wrap fx-founder-in">
-        <div className="fx-fd-show" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}
-          onFocus={() => setHold(true)} onBlur={() => setHold(false)}>
-          <figure className="fx-founder-ph fx-in">
-            <span className="frame" aria-hidden="true" />
-            <div className="pic">
+      <div className="h2-wrap">
+        <h2 id="fd-title" className="fx-sr">Our founders and Change Makers</h2>
+        <blockquote className="fx-fd-top reveal">
+          <p className="big fx-lit"><LitWords t="Change is not a single act," /><em><LitWords t="but a collective journey." /></em></p>
+        </blockquote>
+        <div className="fx-fd-stage">
+          <div className="fx-fd-show" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}
+            onFocus={() => setHold(true)} onBlur={() => setHold(false)}>
+            <figure className="fx-founder-ph fx-in">
+              <span className="frame" aria-hidden="true" />
+              <div className="pic">
+                {FOUNDERS.map((x, n) => (
+                  <div key={x.name} className={`fx-fd-slide${n === k ? ' on' : ''}`} aria-hidden={n !== k}>
+                    <img src={img(x.photo)} alt={`${x.name}, ${x.role} of Change NGO`} loading="lazy" style={{ objectPosition: x.pos }} />
+                    <span className="fx-fd-sig" aria-hidden="true">{x.name}</span>
+                  </div>
+                ))}
+              </div>
+            </figure>
+            <div className="fx-fd-dots" role="group" aria-label="Choose a founder">
               {FOUNDERS.map((x, n) => (
-                <div key={x.name} className={`fx-fd-slide${n === k ? ' on' : ''}`} aria-hidden={n !== k}>
-                  <img src={img(x.photo)} alt={`${x.name}, ${x.role} of Change NGO`} loading="lazy" style={{ objectPosition: x.pos }} />
-                  <span className="fx-fd-sig" aria-hidden="true">{x.name}</span>
-                </div>
+                <button key={x.name} type="button" className={n === k ? 'on' : ''} aria-pressed={n === k} aria-label={x.name}
+                  onClick={() => setK(n)} style={{ '--t': `${FD_EVERY}ms` } as CSSProperties}><i /></button>
               ))}
             </div>
-            <figcaption aria-hidden="true">Change Makers · Change NGO</figcaption>
-          </figure>
-          <div className="fx-fd-dots" role="group" aria-label="Choose a founder">
-            {FOUNDERS.map((x, n) => (
-              <button key={x.name} type="button" className={n === k ? 'on' : ''} aria-pressed={n === k} aria-label={x.name}
-                onClick={() => setK(n)} style={{ '--t': `${FD_EVERY}ms` } as CSSProperties}><i /></button>
-            ))}
+            <p className="who fx-fd-who" aria-live="polite"><b key={f.name}>{f.name}</b><span>{f.role}, Change NGO</span></p>
+            <a className="fx-link light" href={`${ABOUT_PAGE}#founders`}>Meet our founders <I n="arrow" size={18} stroke={2.2} /></a>
           </div>
-        </div>
-        <div className="fx-founder-txt reveal">
-          <p className="fx-label light"><i aria-hidden="true" />Change Makers</p>
-          <h2 id="fd-title" className="fx-sr">Change Makers, the founders of Change NGO</h2>
-          <blockquote>
-            <p className="big fx-lit"><LitWords t="Change is not a single act," /><em><LitWords t="but a collective journey." /></em></p>
-          </blockquote>
-          <p className="who fx-fd-who" aria-live="polite"><b key={f.name}>{f.name}</b><span>{f.role}, Change NGO</span></p>
-          <a className="fx-link light" href={`${ABOUT_PAGE}#founders`}>Meet the Change Makers <I n="arrow" size={18} stroke={2.2} /></a>
+          <ChangeMakers />
         </div>
       </div>
     </section>
