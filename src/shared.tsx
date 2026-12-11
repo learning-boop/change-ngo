@@ -21,7 +21,7 @@ export const img = (name: string) => `/images/${name}.webp`
 
 /** Pages built in this project. Nothing links to the old change.ngo website. */
 export const HOME = '/'
-export const ABOUT_PAGE = '/about.html'
+export const ABOUT_PAGE = '/about'
 
 /** Where each call to action goes. Pages that don't exist here yet point to a section or an email instead. */
 const mail = (subject: string) => `mailto:info@change.ngo?subject=${encodeURIComponent(subject)}`
