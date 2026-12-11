@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
-import { ABOUT_PAGE, Counter, LINKS, Logo, SOCIAL, STORY_VIDEO, img, inr, useReveal, useTouchColour } from '../shared'
+import { ABOUT_PAGE, Counter, HOME, LINKS, Logo, SOCIAL, STORY_VIDEO, img, inr, useReveal, useTouchColour } from '../shared'
 import { I } from './icons'
 import { useFilmLoop } from './FilmHero'
 import { CATS, CAUSES, INIT_DESC, PROGRAMS, PROJECTS, type Init } from './data'
@@ -30,6 +30,8 @@ const WA_TEXT = 'Hello Change NGO, I would like to know more about your work.'
 const TAX_LINE = 'Donations to Change NGO are eligible for tax benefit under Section 80G of the Income Tax Act.'
 
 const slug = (s: string) => 'i-' + s.toLowerCase().replace(/[^a-z]+/g, '-')
+/** Home-page anchors (#…) work from other pages too when given the home page's address as `base`. */
+export const at = (base: string, h: string) => (h.startsWith('#') ? base + h : h)
 const ext = (h: string) => (h.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})
 
 type Menu = { label: string; href?: string; items?: [string, string][] }
@@ -43,7 +45,7 @@ const MENU: Menu[] = [
 ]
 
 /* ---------------- header ---------------- */
-function Header({ open, setOpen, query, setQuery }: { open: boolean; setOpen: (v: boolean) => void; query: string; setQuery: (v: string) => void }) {
+export function Header({ open, setOpen, query, setQuery, base = '' }: { open: boolean; setOpen: (v: boolean) => void; query: string; setQuery: (v: string) => void; base?: string }) {
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
   const [searching, setSearching] = useState(false)
@@ -69,7 +71,7 @@ function Header({ open, setOpen, query, setQuery }: { open: boolean; setOpen: (v
   return (
     <header className={`h2-head${scrolled ? ' scrolled' : ''}${open ? ' open' : ''}${hidden && !open && !searching ? ' hide' : ''}`}>
       <div className="h2-wrap h2-bar">
-        <a className="h2-logo" href="#top" aria-label="Change NGO — home">
+        <a className="h2-logo" href={base ? HOME : '#top'} aria-label="Change NGO — home">
           <Logo />
           <span className="h2-tag" aria-hidden="true">People<br />Programs<br />Impact</span>
         </a>
@@ -83,19 +85,19 @@ function Header({ open, setOpen, query, setQuery }: { open: boolean; setOpen: (v
                     <button type="button" aria-haspopup="true">{m.label} <I n="down" size={14} stroke={2.4} /></button>
                     <ul className="h2-dd">
                       {m.items.map(([l, h]) => (
-                        <li key={l}><a href={h} onClick={() => setOpen(false)} {...ext(h)}>{l}</a></li>
+                        <li key={l}><a href={at(base, h)} onClick={() => setOpen(false)} {...ext(h)}>{l}</a></li>
                       ))}
                     </ul>
                   </>
                 ) : (
-                  <a href={m.href} onClick={() => setOpen(false)}>{m.label}</a>
+                  <a href={at(base, m.href!)} onClick={() => setOpen(false)}>{m.label}</a>
                 )}
               </li>
             ))}
           </ul>
         </nav>
 
-        <div className={`h2-search${searching ? ' on' : ''}`}>
+        {!base && <div className={`h2-search${searching ? ' on' : ''}`}>
           <input ref={searchRef} type="search" placeholder="Find an initiative…" aria-label="Find an initiative"
             value={query} onChange={e => setQuery(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter') { document.getElementById('initiatives')?.scrollIntoView({ behavior: 'smooth' }) } }} />
@@ -103,9 +105,9 @@ function Header({ open, setOpen, query, setQuery }: { open: boolean; setOpen: (v
             onClick={() => { if (searching) setQuery(''); setSearching(!searching) }}>
             <I n={searching ? 'close' : 'search'} size={21} stroke={2} />
           </button>
-        </div>
+        </div>}
 
-        <a className="h2-btn h2-donate" data-magnet="" href="#give-hope">Donate Now <I n="heart" size={18} stroke={2.2} /></a>
+        <a className="h2-btn h2-donate" data-magnet="" href={at(base, '#give-hope')}>Donate Now <I n="heart" size={18} stroke={2.2} /></a>
         <button type="button" className="h2-icon-btn h2-menu" aria-expanded={open} aria-controls="h2-nav" aria-label="Menu" onClick={() => setOpen(!open)}>
           <I n={open ? 'close' : 'menu'} size={24} stroke={2} />
         </button>
@@ -296,7 +298,7 @@ function Programmes({ open }: { open: (k: number) => void }) {
 /* ---------------- founder ---------------- */
 /* The founders, each with their signature written across the bottom of their photo.
    Which photo is which person was matched by eye against the old site's photos: check with the client. */
-const FOUNDERS = [
+export const FOUNDERS = [
   { photo: 'founder-m-tirumala', name: 'M. Tirumala Rao', role: 'Founder', pos: '50% 22%' },
   { photo: 'founder', name: 'M. Sri Hari Krishna', role: 'Founder & Chairman', pos: '50% 28%' },
   { photo: 'founder-m-chandrasekhar', name: 'M. Chandra Sekhar', role: 'Founder', pos: '50% 22%' },
@@ -305,7 +307,7 @@ const FD_EVERY = 4500
 /* Change Makers: the people who carry the work forward. Their row keeps moving left and slides in behind the
    founders' photo. These three are stand-in photos from our own library until the client sends the real
    photos and names. */
-const CHANGE_MAKERS = [
+export const CHANGE_MAKERS = [
   { photo: 'passport-volunteer', pos: '22% 35%', name: 'Volunteer', role: 'Social Passport' },
   { photo: 'ankur', pos: '62% 30%', name: 'Volunteer', role: 'Ankur' },
   { photo: 'aashraya', pos: '70% 30%', name: 'Volunteer', role: 'Naari' },
@@ -407,7 +409,7 @@ function Founder() {
    The idea comes from the client's demo (a 3 × 9 curved wall with a person watching). Scrolling first joins
    the 27 photos into one full-screen picture, then steps through the stories one by one. Our own scroll
    code, no extra library. Below it, the gallery strip keeps moving. */
-const WALL_STORIES = [
+export const WALL_STORIES = [
   { tag: 'The WTR', photo: 'wtr-water', pos: '40% 45%', title: 'A water plant for Vijay Mary School for the Blind', line: 'Clean, safe drinking water for every student, every day.' },
   { tag: 'Life Saver', photo: 'hero-help', pos: '42% 50%', title: 'CPR training in schools', line: 'Students and teachers learning what to do when every second counts.' },
   { tag: 'Annapurna', photo: 'master-sai', pos: '38% 35%', title: 'Food distribution drive', line: 'Meals and groceries for the families who need them most.' },
@@ -718,7 +720,7 @@ function InitModal({ items, kind, k, setK }: { items: Init[]; kind: string; k: n
 }
 
 /* ---------------- WhatsApp: chat with the team ---------------- */
-function WhatsApp() {
+export function WhatsApp() {
   return (
     <a className="fx-wa" href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(WA_TEXT)}`} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
       <I n="whatsapp" size={28} stroke={1.8} /><span>Chat with us</span>
@@ -729,14 +731,14 @@ function WhatsApp() {
 /* ---------------- footer ---------------- */
 const QUICK: [string, string][] = [['Our story', ABOUT_PAGE], ['Projects', '#initiatives'], ['Programmes', '#programmes'], ['Impact', '#impact'], ['Stories', '#stories'], ['Certifications', '#certifications']]
 const INVOLVED: [string, string][] = [['Donate to a cause', '#donate'], ['Give Hope', '#give-hope'], ['Volunteer with us', LINKS.volunteer], ['Partner with us (CSR)', LINKS.partner], ['Nominate a hero', LINKS.nominate]]
-function Footer() {
+export function Footer({ base = '' }: { base?: string }) {
   return (
     <footer className="fx-foot site-foot" id="contact">
       <div className="h2-wrap">
         <div className="fx-foot-cta">
           <p className="fx-foot-big fx-split fx-in"><Words t="A small step" /><em><Words t="changes lots of lives." start={3} /></em></p>
           <div className="fx-foot-btns">
-            <a className="fx-dc-btn" data-magnet="" href="#donate"><span>Donate now</span><I n="heart" size={18} stroke={2.2} /></a>
+            <a className="fx-dc-btn" data-magnet="" href={at(base, '#donate')}><span>Donate now</span><I n="heart" size={18} stroke={2.2} /></a>
             <a className="fx-dc-btn ghost" data-magnet="" href={LINKS.volunteer}><span>Volunteer</span><I n="arrow" size={18} stroke={2.2} /></a>
           </div>
         </div>
@@ -754,11 +756,11 @@ function Footer() {
           </div>
           <nav aria-label="Explore">
             <h2>Explore</h2>
-            <ul>{QUICK.map(([l, h]) => <li key={l}><a href={h}>{l}</a></li>)}</ul>
+            <ul>{QUICK.map(([l, h]) => <li key={l}><a href={at(base, h)}>{l}</a></li>)}</ul>
           </nav>
           <nav aria-label="Get involved">
             <h2>Get involved</h2>
-            <ul>{INVOLVED.map(([l, h]) => <li key={l}><a href={h}>{l}</a></li>)}</ul>
+            <ul>{INVOLVED.map(([l, h]) => <li key={l}><a href={at(base, h)}>{l}</a></li>)}</ul>
           </nav>
           <div className="fx-foot-contact">
             <h2>Contact</h2>
@@ -778,7 +780,7 @@ function Footer() {
 }
 
 /* ---------------- back to top, with a ring that fills as you scroll ---------------- */
-function ToTop() {
+export function ToTop() {
   return (
     <a className="fx-top" href="#top" aria-label="Back to top">
       <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" /><circle className="p" cx="24" cy="24" r="22" pathLength={1} /></svg>
@@ -839,7 +841,7 @@ function FilmModal({ film, close }: { film: Film | null; close: () => void }) {
 
 /* ---------------- phone tab bar ---------------- */
 const TABS: [string, string, string][] = [['top', 'Home', 'home'], ['initiatives', 'Initiatives', 'grid'], ['give-hope', 'Donate', 'heart'], ['impact', 'Impact', 'chart']]
-function TabBar({ openMenu }: { openMenu: () => void }) {
+export function TabBar({ openMenu, base = '' }: { openMenu: () => void; base?: string }) {
   const [active, setActive] = useState('top')
   useEffect(() => {
     const els = TABS.map(([id]) => document.getElementById(id)).filter(Boolean) as HTMLElement[]
@@ -850,9 +852,9 @@ function TabBar({ openMenu }: { openMenu: () => void }) {
   return (
     <div className="h2-tabbar" role="navigation" aria-label="Quick links">
       {TABS.map(([id, label, ic]) => id === 'give-hope' ? (
-        <a key={id} href={`#${id}`} className="h2-tab donate"><span className="disc"><I n={ic} size={26} stroke={2} /></span>{label}</a>
+        <a key={id} href={at(base, `#${id}`)} className="h2-tab donate"><span className="disc"><I n={ic} size={26} stroke={2} /></span>{label}</a>
       ) : (
-        <a key={id} href={`#${id}`} className={`h2-tab${active === id ? ' on' : ''}`} aria-current={active === id ? 'true' : undefined}><I n={ic} size={22} stroke={2} />{label}</a>
+        <a key={id} href={id === 'top' && base ? HOME : at(base, `#${id}`)} className={`h2-tab${active === id ? ' on' : ''}`} aria-current={active === id ? 'true' : undefined}><I n={ic} size={22} stroke={2} />{label}</a>
       ))}
       <button type="button" className="h2-tab" onClick={openMenu}><I n="dots" size={22} stroke={3} />More</button>
     </div>
