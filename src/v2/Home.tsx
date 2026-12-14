@@ -4,6 +4,7 @@ import { I } from './icons'
 import { useFilmLoop } from './FilmHero'
 import { CATS, CAUSES, INIT_DESC, PROGRAMS, PROJECTS, type Init } from './data'
 import { Cursor, LitWords, Words, canMove, useMotion } from './motion'
+import { DonateForm, openDonate } from './Donate'
 
 /* ============================================================
    Change NGO — home page, editorial style (client mockup 3).
@@ -107,7 +108,7 @@ export function Header({ open, setOpen, query, setQuery, base = '' }: { open: bo
           </button>
         </div>}
 
-        <a className="h2-btn h2-donate" data-magnet="" href={at(base, '#give-hope')}>Donate Now <I n="heart" size={18} stroke={2.2} /></a>
+        <a className="h2-btn h2-donate" data-magnet="" href={at(base, '#give-hope')} onClick={e => { e.preventDefault(); openDonate() }}>Donate Now <I n="heart" size={18} stroke={2.2} /></a>
         <button type="button" className="h2-icon-btn h2-menu" aria-expanded={open} aria-controls="h2-nav" aria-label="Menu" onClick={() => setOpen(!open)}>
           <I n={open ? 'close' : 'menu'} size={24} stroke={2} />
         </button>
@@ -115,6 +116,9 @@ export function Header({ open, setOpen, query, setQuery, base = '' }: { open: bo
     </header>
   )
 }
+
+/** The registrations under the hero buttons, in short (the full list is in the certifications section). */
+const HERO_TRUST = [['80G', 'Tax benefit'], ['12A', 'Registered'], ['NITI Aayog', 'DARPAN'], ['ISO 9001:2015', 'Certified']] as const
 
 /* ---------------- hero: words on paper, our film in a slanted frame ---------------- */
 function Hero({ watch }: { watch: () => void }) {
@@ -132,21 +136,33 @@ function Hero({ watch }: { watch: () => void }) {
         <p className="fx-label"><i aria-hidden="true" />People first</p>
         <h1 id="fx-title" className="fx-split"><Words t="A small step changes lots of" /><em><Words t="lives." start={6} /></em></h1>
         <span className="fx-rule" aria-hidden="true" />
-        <p className="fx-lede">A people-first movement for a healthier, safer, more inclusive and compassionate society.</p>
+        <p className="fx-lede">A people-first movement for a healthier, safer, more inclusive and compassionate society, working with communities across Andhra Pradesh.</p>
         <div className="fx-hero-ctas">
-          {STORY_VIDEO && (
-            <button type="button" className="fx-watch" onClick={watch}>
-              <span className="disc"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z" fill="currentColor" /></svg></span>
-              Watch our story
-            </button>
-          )}
-          <a className="fx-btn red" data-magnet="" href="#initiatives">Explore our work <I n="arrow" size={18} stroke={2.2} /></a>
+          <button type="button" className="fx-btn red" data-magnet="" onClick={() => openDonate()}>Donate now <I n="heart" size={18} stroke={2.2} /></button>
+          {STORY_VIDEO
+            ? (
+              <button type="button" className="fx-watch" onClick={watch}>
+                <span className="disc"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z" fill="currentColor" /></svg></span>
+                Watch our story
+              </button>
+            )
+            : <a className="fx-watch" href="#initiatives">Explore our work</a>}
+        </div>
+        <div className="fx-hero-trust">
+          <a className="fx-hero-seal" href="#certifications" aria-label="Diamond Verified NGO, awarded by NGO Navigator. See our certifications">
+            <img src={img('ngo-navigator-diamond')} alt="" width={407} height={420} />
+            <span><b>Diamond verified</b><small>NGO Navigator</small></span>
+          </a>
+          <ul aria-label="Registrations">
+            {HERO_TRUST.map(([k, v]) => <li key={k}><b>{k}</b><span>{v}</span></li>)}
+          </ul>
         </div>
       </div>
-      <a className="fx-cue" href="#founder"><i aria-hidden="true" />Scroll</a>
-      <a className="fx-seal" href="#certifications" aria-label="Diamond Verified NGO, awarded by NGO Navigator. See our certifications">
-        <img src={img('ngo-navigator-diamond')} alt="" width={407} height={420} />
+      <a className="fx-hero-proof" href="#impact" aria-label="50,000+ lives touched across Andhra Pradesh. See our impact">
+        <span className="av" aria-hidden="true">{['campaign-girl', 'ankur', 'vikas-grandmother'].map(n => <img key={n} src={img(n)} alt="" />)}</span>
+        <span className="tx"><b><Counter to={50000} suffix="+" /></b><small>lives touched across Andhra Pradesh</small></span>
       </a>
+      <a className="fx-cue" href="#founder"><i aria-hidden="true" />Scroll</a>
       <div className={`fx-hero-film${dark ? ' dark' : ''}`}>
         {reduced
           ? <img src={img('hero-community-still')} alt="" />
@@ -182,7 +198,7 @@ function Numbers() {
           ))}
         </ul>
       </div>
-      <figure className="fx-pano" data-par=""><img src={img('vijayawada-barrage')} alt="The Prakasam Barrage across the Krishna river at Vijayawada" loading="lazy" /></figure>
+      <figure className="fx-pano" data-par=""><img src={img('vijayawada-barrage-river')} alt="The Prakasam Barrage across the Krishna river at Vijayawada, with the hill behind" loading="lazy" /></figure>
     </section>
   )
 }
@@ -392,7 +408,9 @@ function Founder() {
             <div className="fx-fd-dots" role="group" aria-label="Choose a founder">
               {FOUNDERS.map((x, n) => (
                 <button key={x.name} type="button" className={n === k ? 'on' : ''} aria-pressed={n === k} aria-label={x.name}
-                  onClick={() => setK(n)} style={{ '--t': `${FD_EVERY}ms` } as CSSProperties}><i /></button>
+                  onClick={() => setK(n)} style={{ '--t': `${FD_EVERY}ms` } as CSSProperties}>
+                  <span className="box"><img src={img(x.photo)} alt="" loading="lazy" style={{ objectPosition: x.pos }} /></span><i />
+                </button>
               ))}
             </div>
             <p className="who fx-fd-who" aria-live="polite"><b key={f.name}>{f.name}</b><span>{f.role}, Change NGO</span></p>
@@ -454,6 +472,8 @@ function ImpactWall({ watch, play }: { watch: () => void; play: (f: Film) => voi
   const sec = useRef<HTMLElement>(null)
   const track = useRef<HTMLDivElement>(null)
   const [idx, setIdx] = useState(-1)       // -1: the wall; 0…: the story on screen
+  const [flip, setFlip] = useState(-1)     // the frame turned over to show its film's name, if any
+  useEffect(() => { if (idx >= 0) setFlip(-1) }, [idx])
   useEffect(() => {
     const el = sec.current, tr = track.current
     if (!el || !tr) return
@@ -489,15 +509,37 @@ function ImpactWall({ watch, play }: { watch: () => void; play: (f: Film) => voi
           <div className="fx-wall-floor" aria-hidden="true" />
           <div className="fx-wall-view">
             <div className="fx-wall-cyl">
-              {TILES.map(t => (
-                <button type="button" key={`${t.r}${t.c}`} className="t" data-cursor="Play" tabIndex={idx >= 0 ? -1 : undefined}
-                  aria-label={`Play film: ${t.film.title}`} onClick={() => play(t.film)}
-                  style={{ '--r': t.r, '--c': t.c, '--a': `${t.c * W_STEP}deg`, '--cs': t.c + 4, '--rs': t.r + 1 } as CSSProperties}>
-                  <img src={ytStill(t.film.id, t.frame)} alt="" loading="lazy" />
-                  <span className="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l11-6.5Z" fill="currentColor" /></svg></span>
-                  <span className="sl" />
-                </button>
-              ))}
+              {TILES.map((t, k) => {
+                const on = flip === k
+                return (
+                  <div key={`${t.r}${t.c}`} className={`t${on ? ' flip' : ''}`}
+                    style={{ '--r': t.r, '--c': t.c, '--a': `${t.c * W_STEP}deg`, '--cs': t.c + 4, '--rs': t.r + 1 } as CSSProperties}>
+                    {/* click a frame and it turns over: the back names the film and plays it */}
+                    <div className="fc">
+                      <button type="button" className="fr" data-cursor="Flip" tabIndex={idx >= 0 || on ? -1 : undefined}
+                        aria-label={`Turn over: ${t.film.title}`} aria-expanded={on} onClick={() => setFlip(k)}>
+                        <img src={ytStill(t.film.id, t.frame)} alt="" loading="lazy" />
+                        <span className="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l11-6.5Z" fill="currentColor" /></svg></span>
+                      </button>
+                      <div className="bk" aria-hidden={!on} onClick={() => setFlip(-1)}>
+                        <span className="bk-l">Film {String((FILMS.indexOf(t.film) + 1)).padStart(2, '0')}</span>
+                        <b>{t.film.title}</b>
+                        <span className="bk-row">
+                          <button type="button" className="bk-play" data-cursor="Play" tabIndex={on ? 0 : -1}
+                            onClick={e => { e.stopPropagation(); play(t.film) }}>
+                            <span className="disc"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z" fill="currentColor" /></svg></span>Play film
+                          </button>
+                          <button type="button" className="bk-x" tabIndex={on ? 0 : -1} aria-label="Turn the frame back"
+                            onClick={e => { e.stopPropagation(); setFlip(-1) }}>
+                            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                          </button>
+                        </span>
+                      </div>
+                    </div>
+                    <span className="sl" />
+                  </div>
+                )
+              })}
             </div>
           </div>
           <div className={`fx-wall-full${idx >= 0 ? ' on' : ''}`} aria-hidden="true">
@@ -509,7 +551,7 @@ function ImpactWall({ watch, play }: { watch: () => void; play: (f: Film) => voi
             <div className="fx-wall-cap" key={idx} aria-hidden="true">
               <p className="fx-label light"><i />{st ? `${st.tag} · ${String(idx + 1).padStart(2, '0')} / ${String(WALL_STORIES.length).padStart(2, '0')}` : 'Impact stories'}</p>
               <h3>{st ? st.title : 'Stories from the field'}</h3>
-              <p>{st ? st.line : 'Tap any picture to play its film, or scroll to step inside the stories.'}</p>
+              <p>{st ? st.line : 'Tap any picture to turn it over and play its film, or scroll to step inside the stories.'}</p>
             </div>
             <h2 id="wl-title" className="fx-sr">Impact stories</h2>
             <ul className="fx-sr">{WALL_STORIES.map(w => <li key={w.title}>{w.tag}: {w.title}. {w.line}</li>)}</ul>
@@ -583,6 +625,144 @@ function Reels() {
   )
 }
 
+/* ---------------- YouTube: our films and Shorts, with a big player and the list beside it ----------------
+   Uses FILMS (the same list as the impact wall): add a video's id (from youtube.com/watch?v=… or
+   youtube.com/shorts/…) and its title there, with `short: true` for a Short. Nothing loads from
+   YouTube until a film is played. */
+const YT = SOCIAL.find(s => s[0] === 'YouTube')!
+const YT_TABS = ['All', 'Videos', 'Shorts'] as const
+const ytThumb = (f: Film) => `https://i.ytimg.com/vi/${f.id}/${f.short ? 'oardefault' : 'mqdefault'}.jpg`
+function YouTube() {
+  const [tab, setTab] = useState<(typeof YT_TABS)[number]>('All')
+  const [cur, setCur] = useState<Film>(FILMS[0])
+  const [play, setPlay] = useState(false)
+  const list = FILMS.filter(f => tab === 'All' || (tab === 'Shorts' ? f.short : !f.short))
+  const pick = (f: Film) => { setCur(f); setPlay(true) }
+  return (
+    <section className="fx-yt" id="youtube" aria-labelledby="yt-title">
+      <div className="h2-wrap">
+        <div className="fx-yt-head">
+          <div>
+            <p className="fx-label light"><i aria-hidden="true" />On YouTube</p>
+            <h2 id="yt-title" className="fx-split fx-in"><Words t="Watch the" /><em><Words t="change" start={2} /></em></h2>
+          </div>
+          <div className="fx-yt-side">
+            <div className="fx-yt-tabs" role="group" aria-label="Show">
+              {YT_TABS.map(t => <button key={t} type="button" className={tab === t ? 'on' : ''} aria-pressed={tab === t} onClick={() => setTab(t)}>{t}</button>)}
+            </div>
+            <a className="fx-yt-sub" href={YT[1]} target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">{YT[2]}</svg>Subscribe · @changengo
+            </a>
+          </div>
+        </div>
+        <div className="fx-yt-in">
+          <div className={`fx-yt-stage${cur.short ? ' short' : ''}`}>
+            {play ? (
+              <iframe key={cur.id} src={`https://www.youtube-nocookie.com/embed/${cur.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1`}
+                title={cur.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
+            ) : (
+              <button type="button" className="fx-yt-poster" data-cursor="Play" onClick={() => setPlay(true)} aria-label={`Play: ${cur.title}`}>
+                <img src={`https://i.ytimg.com/vi/${cur.id}/hqdefault.jpg`} alt="" loading="lazy" />
+                <span className="disc" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l11-6.5Z" fill="currentColor" /></svg></span>
+                <span className="cap" aria-hidden="true"><small>{cur.short ? 'Short' : 'Film'}</small>{cur.title}</span>
+              </button>
+            )}
+          </div>
+          <ol className="fx-yt-list">
+            {list.map(f => (
+              <li key={f.id}>
+                <button type="button" className={`fx-yt-item${f.id === cur.id ? ' on' : ''}`} aria-current={f.id === cur.id ? 'true' : undefined} onClick={() => pick(f)}>
+                  <span className="th"><img src={ytThumb(f)} alt="" loading="lazy" />{f.short && <em>Short</em>}</span>
+                  <span className="tt">{f.title}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------------- news: the latest story large, the rest beside it; each opens to read in full ----------------
+   The articles from Change NGO's own news page. Newest first; add a story at the top of NEWS. */
+type News = { date: string; tag: string; title: string; photo: string; pos?: string; text: string[] }
+const NEWS: News[] = [
+  { date: '2026-10-23', tag: 'Education', title: 'Empowering rural girls through STEM education in 2026', photo: 'digital-classroom', pos: '50% 40%', text: [
+    'Bridging the digital divide in rural schools requires more than just hardware. It requires inspiring young girls to embrace STEM subjects with curiosity and confidence. In our recent initiative across 15 government schools, over 800 girl students participated in hands-on robotics and coding bootcamps.'] },
+  { date: '2026-10-23', tag: 'Health', title: 'Grassroots healthcare: bringing diagnostic care to doorsteps', photo: 'child-health', pos: '55% 40%', text: [
+    'Preventative health checkups save lives. Our mobile medical vans equipped with digital ECG, blood analysis, and telemedicine support visited over 40 remote hamlets this quarter, screening over 3,200 senior citizens and pregnant women.'] },
+  { date: '2026-10-23', tag: 'Environment', title: 'Green Andhra campaign: planting 10,000 native trees', photo: 'swachh-kids', pos: '50% 45%', text: [
+    'Environmental sustainability is deeply tied to community well-being. Our Haritha project volunteers joined hands with local village panchayats to plant over 10,000 fruit-bearing and shade trees along canals and school perimeters.'] },
+  { date: '2026-08-20', tag: 'Report', title: 'Annual Status of Education Report', photo: 'ananya', pos: '50% 30%', text: [
+    'ASER is an annual source of data on children’s learning outcomes for India, and is often credited with changing the focus of discussions on education from inputs to outcomes. The ASER model has been adapted for use by organisations in 14 other countries across three continents. These organisations came together organically to form the People’s Action for Learning (PAL) Network, with a secretariat housed in Nairobi.',
+    'In addition, ASER Centre implements large- and small-scale research studies addressing a variety of domains. Conducted in collaboration with institutions such as UNICEF, the World Bank, the MacArthur Foundation, the University of Cambridge, Ambedkar University Delhi, and others, these studies seek to generate evidence that is actionable by both policy makers and practitioners.'] },
+]
+const newsDate = (d: string) => new Date(`${d}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
+function NewsSection() {
+  const [k, setK] = useState<number | null>(null)
+  const dlg = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    const d = dlg.current
+    if (!d) return
+    if (k !== null && !d.open) { document.querySelector('.fx-cursor')?.classList.remove('on'); d.showModal() }
+    if (k === null && d.open) d.close()
+  }, [k])
+  const n = k !== null ? NEWS[k] : null
+  return (
+    <section className="fx-news" id="news" aria-labelledby="nw-title">
+      <div className="h2-wrap">
+        <header className="fx-news-head">
+          <p className="fx-label"><i aria-hidden="true" />News &amp; media</p>
+          <h2 id="nw-title" className="fx-split fx-in"><Words t="News from" /><em><Words t="the field" start={2} /></em></h2>
+          <p>Stories, articles and updates from our work across Andhra Pradesh.</p>
+        </header>
+        <ol className="fx-news-rows">
+          {NEWS.map((it, i) => {
+            const d = new Date(`${it.date}T00:00:00`)
+            return (
+              <li key={it.title} className="reveal" style={{ transitionDelay: `${i * 0.06}s` }}>
+                <button type="button" className="fx-news-row" onClick={() => setK(i)} data-cursor="Read">
+                  <time dateTime={it.date}><b>{String(d.getDate()).padStart(2, '0')}</b><small>{d.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}</small></time>
+                  <span className="tx">
+                    <span className="tag">{it.tag}</span>
+                    <b>{it.title}</b>
+                    <span className="ex">{it.text[0]}</span>
+                  </span>
+                  <span className="ph" aria-hidden="true"><img src={img(it.photo)} alt="" loading="lazy" style={it.pos ? { objectPosition: it.pos } : undefined} /></span>
+                  <span className="go" aria-hidden="true"><I n="arrow" size={22} stroke={2} /></span>
+                </button>
+              </li>
+            )
+          })}
+        </ol>
+      </div>
+      <dialog ref={dlg} className="fx-news-read" aria-labelledby="nw-read-title" onClose={() => setK(null)}
+        onClick={e => { if (e.target === dlg.current) setK(null) }}>
+        {n && (
+          <article className="in">
+            <button type="button" className="x" aria-label="Close" onClick={() => setK(null)}><I n="close" size={22} stroke={2} /></button>
+            <figure><img src={img(n.photo)} alt="" style={n.pos ? { objectPosition: n.pos } : undefined} /></figure>
+            <div className="tx">
+              <p className="meta"><span>{n.tag}</span><time dateTime={n.date}>{newsDate(n.date)}</time></p>
+              <h3 id="nw-read-title">{n.title}</h3>
+              {n.text.map(t => <p key={t.slice(0, 24)}>{t}</p>)}
+              <div className="act">
+                <a className="fx-dc-btn" href={`https://wa.me/?text=${encodeURIComponent(`${n.title} – Change NGO`)}`} target="_blank" rel="noopener noreferrer"><span>Share on WhatsApp</span><I n="arrow" size={18} stroke={2.2} /></a>
+                <nav aria-label="More stories">
+                  <button type="button" aria-label="Previous story" onClick={() => setK((k! + NEWS.length - 1) % NEWS.length)}><I n="left" size={20} stroke={2.2} /></button>
+                  <span>{k! + 1} / {NEWS.length}</span>
+                  <button type="button" aria-label="Next story" onClick={() => setK((k! + 1) % NEWS.length)}><I n="right" size={20} stroke={2.2} /></button>
+                </nav>
+              </div>
+            </div>
+          </article>
+        )}
+      </dialog>
+    </section>
+  )
+}
+
 /* ---------------- certifications ---------------- */
 const CERTS: [string, string][] = [['12A', 'Registered · Income Tax'], ['80G', 'Donation tax exemption'], ['NITI Aayog', 'DARPAN registered'], ['CSR', 'Implementation partner'], ['ISO 9001:2015', 'Organisation management']]
 function Certifications() {
@@ -613,7 +793,7 @@ function GiveHope() {
           <h2 id="gh-title" className="fx-split fx-in"><Words t="The next chapter starts with us." /></h2>
           <p className="fx-cta-line">Support real people. Real needs. Real change.</p>
           <div className="fx-cta-btns">
-            <a className="fx-btn white" data-magnet="" href={GIVEHOPE_URL || '#contact'} {...ext(GIVEHOPE_URL)}>Donate on Give Hope <I n="arrow" size={20} stroke={2.2} /></a>
+            <a className="fx-btn white" data-magnet="" href={GIVEHOPE_URL || '#donate'} {...ext(GIVEHOPE_URL)} onClick={e => { if (!GIVEHOPE_URL) { e.preventDefault(); openDonate() } }}>Donate on Give Hope <I n="arrow" size={20} stroke={2.2} /></a>
             <a className="fx-btn ghost" data-magnet="" href={LINKS.volunteer}>Volunteer with us</a>
           </div>
           <p className="fx-80g light"><I n="badge" size={18} stroke={2} />{TAX_LINE}</p>
@@ -653,7 +833,8 @@ function Causes() {
                     <span><small>Raised</small><b>₹<Counter to={c.raised} /></b></span>
                     <span><small>Goal</small><b>{inr(c.goal)}</b></span>
                   </p>
-                  <a className="fx-dc-btn" data-magnet="" href={GIVEHOPE_URL || '#contact'} {...ext(GIVEHOPE_URL)} aria-label={`Donate: ${c.title}`}>
+                  <a className="fx-dc-btn" data-magnet="" href={GIVEHOPE_URL || '#donate'} {...ext(GIVEHOPE_URL)} aria-label={`Donate: ${c.title}`}
+                    onClick={e => { if (!GIVEHOPE_URL) { e.preventDefault(); openDonate(c.title) } }}>
                     <span>Donate now</span><I n="arrow" size={18} stroke={2.2} />
                   </a>
                 </div>
@@ -702,7 +883,8 @@ function InitModal({ items, kind, k, setK }: { items: Init[]; kind: string; k: n
             <p className="sub">{it.sub}</p>
             <p className="desc">{INIT_DESC[it.name]}</p>
             <div className="btns">
-              <a className="fx-dc-btn" href={GIVEHOPE_URL || '#donate'} {...ext(GIVEHOPE_URL)} onClick={GIVEHOPE_URL ? undefined : shut}>
+              <a className="fx-dc-btn" href={GIVEHOPE_URL || '#donate'} {...ext(GIVEHOPE_URL)}
+                onClick={GIVEHOPE_URL ? undefined : e => { e.preventDefault(); shut(); openDonate(it.name) }}>
                 <span>Donate to {it.name}</span><I n="arrow" size={18} stroke={2.2} />
               </a>
               <a className="fx-dc-btn ghost" href={LINKS.volunteer}><span>Volunteer</span></a>
@@ -738,7 +920,7 @@ export function Footer({ base = '' }: { base?: string }) {
         <div className="fx-foot-cta">
           <p className="fx-foot-big fx-split fx-in"><Words t="A small step" /><em><Words t="changes lots of lives." start={3} /></em></p>
           <div className="fx-foot-btns">
-            <a className="fx-dc-btn" data-magnet="" href={at(base, '#donate')}><span>Donate now</span><I n="heart" size={18} stroke={2.2} /></a>
+            <a className="fx-dc-btn" data-magnet="" href={at(base, '#donate')} onClick={e => { e.preventDefault(); openDonate() }}><span>Donate now</span><I n="heart" size={18} stroke={2.2} /></a>
             <a className="fx-dc-btn ghost" data-magnet="" href={LINKS.volunteer}><span>Volunteer</span><I n="arrow" size={18} stroke={2.2} /></a>
           </div>
         </div>
@@ -852,7 +1034,7 @@ export function TabBar({ openMenu, base = '' }: { openMenu: () => void; base?: s
   return (
     <div className="h2-tabbar" role="navigation" aria-label="Quick links">
       {TABS.map(([id, label, ic]) => id === 'give-hope' ? (
-        <a key={id} href={at(base, `#${id}`)} className="h2-tab donate"><span className="disc"><I n={ic} size={26} stroke={2} /></span>{label}</a>
+        <a key={id} href={at(base, `#${id}`)} className="h2-tab donate" onClick={e => { e.preventDefault(); openDonate() }}><span className="disc"><I n={ic} size={26} stroke={2} /></span>{label}</a>
       ) : (
         <a key={id} href={id === 'top' && base ? HOME : at(base, `#${id}`)} className={`h2-tab${active === id ? ' on' : ''}`} aria-current={active === id ? 'true' : undefined}><I n={ic} size={22} stroke={2} />{label}</a>
       ))}
@@ -890,11 +1072,14 @@ export default function Home() {
         <Causes />
         <ImpactWall watch={() => setStory(true)} play={setFilm} />
         <Reels />
+        <YouTube />
+        <NewsSection />
       </main>
       <Footer />
       <ToTop />
       <WhatsApp />
       <TabBar openMenu={() => setOpen(true)} />
+      <DonateForm />
       <StoryModal open={story} close={closeStory} />
       <InitModal items={PROJECTS} kind="Project" k={initK} setK={setInitK} />
       <FilmModal film={film} close={closeFilm} />

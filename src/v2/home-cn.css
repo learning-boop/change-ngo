@@ -134,24 +134,39 @@ html.mo .fx-watch .disc::after{border-color:var(--cn-yellow)}
 .fx-fd-sig{position:absolute;z-index:2;left:13%;right:12%;bottom:8%;font-family:var(--script);font-weight:600;font-size:clamp(30px,2.9vw,50px);line-height:1;color:#fff;
   transform:rotate(-6deg);transform-origin:0 100%;white-space:nowrap;text-shadow:0 2px 14px rgba(0,0,0,.5);pointer-events:none;clip-path:inset(-40% 100% -40% -10%)}
 .fx-fd-slide.on .fx-fd-sig{clip-path:inset(-40% -10% -40% -10%);transition:clip-path 1.6s cubic-bezier(.6,.1,.3,1) .5s}
-.fx-fd-dots{display:flex;gap:10px;margin:44px 0 0}
-.fx-fd-dots button{appearance:none;border:0;background:none;padding:10px 0;cursor:pointer;width:46px}
+.fx-fd-dots{display:flex;flex-direction:column;justify-content:space-between;gap:12px;margin:0}
+.fx-fd-dots button{appearance:none;border:0;background:none;padding:0;cursor:pointer;width:100%}
+/* three small boxes in a column beside the big photo, one per founder: the one on show is outlined, the others wait a little faded */
+.fx-fd-dots .box{display:block;aspect-ratio:4/5;overflow:hidden;background:#111;outline:2px solid transparent;outline-offset:3px;margin-bottom:9px;transition:outline-color .3s ease}
+.fx-fd-dots .box img{width:100%;height:100%;object-fit:cover;display:block;opacity:.55;transition:opacity .3s ease,transform .5s var(--ease)}
+.fx-fd-dots button:hover .box img,.fx-fd-dots .on .box img{opacity:1}
+.fx-fd-dots button:hover .box img{transform:scale(1.06)}
+.fx-fd-dots .on .box{outline-color:#000}
+.fx-fd-dots button:focus-visible{outline:none}
+.fx-fd-dots button:focus-visible .box{outline-color:var(--cn-yellow)}
 .fx-fd-dots i{display:block;height:3px;background:rgba(0,0,0,.14);position:relative;overflow:hidden}
 .fx-fd-dots i::after{content:"";position:absolute;inset:0;background:#000;transform:scaleX(0);transform-origin:0 50%}
 .fx-fd-dots .on i::after{transform:scaleX(1);transition:transform var(--t,4.5s) linear}
 .fx-fd-show:hover .fx-fd-dots .on i::after,.fx-fd-show:focus-within .fx-fd-dots .on i::after{transition:none}
-.fx-fd-who{margin:18px 0 22px}
+.fx-fd-who{margin:44px 0 22px}
 .fx-fd-who b{display:block;animation:fd-name .6s var(--ease) both}
 @keyframes fd-name{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){ .fx-fd-sig{clip-path:none} .fx-fd-slide img{transform:none} }
-@media (max-width:900px){ .fx-fd-dots{margin:36px 0 0} .fx-fd-sig{font-size:29px;left:14%;bottom:7%} }
+@media (max-width:900px){ .fx-fd-who{margin-top:30px} .fx-fd-sig{font-size:29px;left:14%;bottom:7%} }
 
 /* ---------- the quote across the top, then the founders' photo with the Change Makers row sliding in behind it ---------- */
 .fx-founder .fx-fd-top{margin:0 0 clamp(48px,5.4vw,80px)}
 .fx-fd-top .big{max-width:1000px}
 .fx-fd-stage{--fw:clamp(260px,28vw,400px);--cw:clamp(170px,16vw,240px);--mt:calc((var(--fw) * 1.25 - (var(--cw) * 1.25 + 58px)) / 2);
-  display:grid;grid-template-columns:var(--fw) minmax(0,1fr);align-items:start}
-.fx-fd-show{position:relative;z-index:2}
+  --tw:calc((var(--fw) * 1.25 - 60px) / 3 * .8);--tg:clamp(14px,1.6vw,24px);
+  display:grid;grid-template-columns:calc(var(--tw) + var(--tg) + var(--fw)) minmax(0,1fr);align-items:start}
+/* the column of founder boxes on the left, the big photo beside it, the name and link under the photo */
+.fx-fd-show{position:relative;z-index:2;display:grid;grid-template-columns:var(--tw) minmax(0,1fr);column-gap:var(--tg);
+  grid-template-areas:"dots ph" ". who" ". link"}
+.fx-fd-show .fx-founder-ph{grid-area:ph}
+.fx-fd-show .fx-fd-dots{grid-area:dots;align-self:stretch}
+.fx-fd-show .fx-fd-who{grid-area:who;margin:44px 0 22px}
+.fx-fd-show > .fx-link{grid-area:link;justify-self:start}
 .fx-fd-stage .fx-founder-ph{margin:0;max-width:none}
 .fx-cm{position:relative;z-index:1;min-width:0;padding-top:max(0px,calc(var(--mt) - 36px))}
 .fx-cm .fx-label{margin:0 0 0 calc(26px + 44px);height:36px;display:flex;align-items:flex-start}
@@ -169,8 +184,81 @@ html:not(.mo) .fx-cm-grp + .fx-cm-grp{display:none}
 html:not(.mo) .fx-cm-view{overflow-x:auto}
 @media (max-width:900px){
   .fx-fd-stage{grid-template-columns:1fr;--cw:150px}
-  .fx-fd-show{max-width:min(340px,78vw)}
+  .fx-fd-stage{--tw:58px;--tg:12px}
+  .fx-fd-show .fx-fd-who{margin-top:30px}
+  .fx-fd-show{max-width:min(380px,calc(100% - 16px))}
   .fx-cm{padding-top:40px}
   .fx-cm .fx-label{margin-left:0}
   .fx-cm-view{margin:0 calc(var(--f-pad,20px) * -1);padding-left:var(--f-pad,20px)}
 }
+
+/* ---------- hero: a wider, calmer column; Donate first; registrations under the buttons; an impact card on the film ---------- */
+.fx-hero-copy{width:min(50%,660px)}
+.fx-hero h1{font-size:clamp(40px,min(5vw,8.2vh),84px)}
+.fx-lede{max-width:430px;font-size:clamp(15.5px,1.15vw,17.5px);line-height:1.6;color:#2b2824}
+.fx-hero-ctas{gap:16px 30px;margin-top:30px}
+.fx-hero-ctas .fx-btn.red{background:var(--cn-yellow);color:#000;border:0;cursor:pointer;box-shadow:0 14px 30px -14px rgba(160,120,0,.55)}
+.fx-hero-ctas .fx-btn.red:hover{background:#000;color:var(--cn-yellow)}
+.fx-hero-trust{display:flex;align-items:center;gap:14px 22px;margin:34px 0 0;padding:18px 0 0;border-top:1px solid rgba(0,0,0,.1);max-width:640px}
+.fx-hero-trust ul{list-style:none;display:grid;grid-template-columns:repeat(2,auto);gap:10px 0;margin:0;padding:0 0 0 22px;border-left:1px solid rgba(0,0,0,.12)}
+.fx-hero-trust li{display:flex;flex-direction:column;gap:3px;padding:0 22px 0 0;white-space:nowrap}
+.fx-hero-trust b{font-size:13px;font-weight:900;letter-spacing:.04em}
+.fx-hero-trust span{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--f-mute,#6b655e)}
+.fx-hero-proof{position:absolute;z-index:3;left:calc(38% + clamp(36px,4vw,70px));bottom:clamp(26px,4.5vh,48px);display:flex;align-items:center;gap:14px;
+  padding:12px 20px 12px 12px;border-radius:60px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  color:#000;text-decoration:none;box-shadow:0 24px 50px -22px rgba(0,0,0,.55);transition:transform .45s var(--ease)}
+.fx-hero-proof:hover{transform:translateY(-3px)}
+.fx-hero-proof:focus-visible{outline:3px solid var(--cn-yellow);outline-offset:3px}
+.fx-hero-proof .av{display:flex}
+.fx-main > section .fx-hero-proof img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2.5px solid #fff;filter:none !important}
+.fx-hero-proof img+img{margin-left:-12px}
+.fx-hero-proof .tx{display:flex;flex-direction:column;line-height:1.1}
+.fx-hero-proof b{font-size:22px;font-weight:900;letter-spacing:-.02em}
+.fx-hero-proof small{font-size:11.5px;font-weight:700;color:#3d3934}
+html.mo .fx-hero-proof,html.mo .fx-hero-trust{opacity:0;transform:translateY(18px)}
+html.mo .fx-hero.in .fx-hero-trust{opacity:1;transform:none;transition:opacity .9s ease 1.3s,transform 1s var(--ease) 1.3s}
+html.mo .fx-hero.in .fx-hero-proof{opacity:1;transform:none;transition:opacity .9s ease 1.6s,transform 1s var(--ease) 1.6s}
+html.mo .fx-hero.in .fx-hero-proof:hover{transform:translateY(-3px);transition-delay:0s}
+@media (max-width:1180px){ .fx-hero-copy{width:52%} .fx-hero-proof{left:auto;right:24px} }
+@media (max-width:900px){
+  .fx-hero-copy{width:auto}
+  .fx-hero-proof{left:var(--f-pad);right:auto;bottom:auto;top:calc(clamp(220px,52vw,420px) - 62px);padding:8px 16px 8px 8px}
+  .fx-main > section .fx-hero-proof img{width:32px;height:32px}
+  .fx-hero-proof b{font-size:18px}
+  .fx-hero-proof small{font-size:10.5px}
+  .fx-hero-ctas{gap:14px 22px}
+  .fx-hero-trust{margin-top:26px}
+}
+.fx-hero h1{text-wrap:balance}
+.fx-hero h1 em{display:inline}
+.fx-hero .fx-cue{display:none}   /* the registrations row and the impact card now fill the foot of the hero */
+@media (max-width:900px){
+  /* the card sits on the film's lower edge, half on and half off, so it doesn't cover the faces */
+  .fx-hero-proof{top:calc(clamp(220px,52vw,420px) - 30px)}
+  .fx-hero .fx-hero-copy{padding-top:50px}
+  .fx-hero-trust{flex-direction:column;align-items:stretch}
+  .fx-hero-trust ul{grid-template-columns:1fr 1fr;gap:14px 16px;padding:0;border:0}
+  .fx-hero-trust li{padding:0 0 0 12px;border-left:2px solid var(--cn-yellow)}
+}
+@media (min-width:901px) and (max-width:1180px){
+  .fx-hero-trust{max-width:calc(100% - 20px)}
+  .fx-hero-trust{gap:14px}
+  .fx-hero-trust ul{grid-template-columns:auto auto;padding-left:14px}
+  .fx-hero-trust li{padding-right:14px}
+  .fx-main > section .fx-hero-seal img{width:62px}
+  .fx-hero-trust li:nth-child(n+2){display:none}   /* the slanted film would cover the rest: the seal and 80G stay */
+  .fx-hero-proof{right:96px}                     /* clear of the WhatsApp button */
+}
+
+/* the NGO Navigator "Diamond Verified" seal leads the trust row; it keeps its colours */
+.fx-hero-seal{display:flex;align-items:center;gap:12px;flex:none;color:#000;text-decoration:none}
+.fx-main > section .fx-hero-seal img{width:clamp(70px,6vw,86px);height:auto;display:block;filter:none !important;filter:drop-shadow(0 8px 14px rgba(20,60,140,.28)) !important;transition:transform .6s var(--ease)}
+.fx-hero-seal:hover img,.fx-hero-seal:focus-visible img{transform:rotate(-8deg) scale(1.08)}
+.fx-hero-seal:focus-visible{outline:3px solid var(--cn-yellow);outline-offset:4px}
+.fx-hero-seal span{display:flex;flex-direction:column;gap:3px;line-height:1.1}
+.fx-hero-seal b{font-size:13px;font-weight:900;letter-spacing:.02em;text-transform:uppercase}
+.fx-hero-seal small{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--f-mute,#6b655e)}
+html.mo .fx-hero .fx-hero-seal img{opacity:0;transform:scale(.5) rotate(-30deg)}
+html.mo .fx-hero.in .fx-hero-seal img{opacity:1;transform:none;transition:opacity .5s ease 1.45s,transform 1s cubic-bezier(.34,1.56,.64,1) 1.45s}
+html.mo .fx-hero.in .fx-hero-seal:hover img{transform:rotate(-8deg) scale(1.08);transition:transform .6s var(--ease)}
+@media (max-width:900px){ .fx-main > section .fx-hero-seal img{width:58px} }

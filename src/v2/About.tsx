@@ -6,6 +6,7 @@ import { CERTS, Counter, HOME, LINKS, img, useReveal, useTouchColour } from '../
 import { I } from './icons'
 import { INIT_DESC, PROGRAMS } from './data'
 import { CHANGE_MAKERS, FOUNDERS, Footer, Header, TabBar, ToTop, WALL_STORIES, WhatsApp } from './Home'
+import { DonateForm } from './Donate'
 import { Cursor, LitWords, Words, canMove, useMotion } from './motion'
 
 const FILM = '/video/hero-community.mp4'
@@ -496,6 +497,7 @@ export default function About() {
       <ToTop />
       <WhatsApp />
       <TabBar openMenu={() => setOpen(true)} base={HOME} />
+      <DonateForm />
     </>
   )
 }

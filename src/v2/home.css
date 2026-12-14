@@ -336,7 +336,9 @@ main > section img,.site-foot img:not([alt="Change NGO"]){filter:grayscale(1);tr
   .h2-nav>ul>li>a,.h2-nav>ul>li>button{width:100%;justify-content:space-between;padding:18px 4px;font-size:20px;font-family:var(--display);
     text-transform:uppercase;letter-spacing:.02em;font-weight:400}
   .h2-nav>ul>li>a::after,.h2-nav>ul>li>button::after{display:none}
-  .h2-dd{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;padding:0 0 12px 8px;min-width:0;background:none}
+  .h2-dd{position:static;opacity:1;visibility:inherit;transform:none;box-shadow:none;border:0;padding:0 0 12px 8px;min-width:0;background:none}
+  /* the sub-links follow the menu: hidden, and not clickable, while the menu is closed */
+  .h2-head:not(.open) .h2-dd{visibility:hidden}
   .h2-dd a{font-size:16px;color:var(--mute)}
   .h2-search{margin-left:auto}
   .h2-search.on input{width:min(40vw,200px)}
