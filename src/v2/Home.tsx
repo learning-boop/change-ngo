@@ -35,15 +35,33 @@ const slug = (s: string) => 'i-' + s.toLowerCase().replace(/[^a-z]+/g, '-')
 export const at = (base: string, h: string) => (h.startsWith('#') ? base + h : h)
 const ext = (h: string) => (h.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})
 
-type Menu = { label: string; href?: string; items?: [string, string][] }
+/** A menu line: name, address, and (programs and projects) a short line saying what it is. */
+type MenuItem = [string, string, string?]
+type Menu = { label: string; href?: string; items?: MenuItem[] }
+const toItem = (p: Init): MenuItem => [p.name, '#' + slug(p.name), p.sub]
 const MENU: Menu[] = [
   { label: 'Our Story', items: [['Who we are', `${ABOUT_PAGE}#who`], ['Our founders', `${ABOUT_PAGE}#founders`], ['Transparency', `${ABOUT_PAGE}#transparency`], ['FAQ', `${ABOUT_PAGE}#faq`]] },
-  { label: 'Our Work', items: [['All projects', '#initiatives'], ['Programmes', '#programmes'], ...['Arogya', 'Annapurna', 'Suraksha', 'Vidya'].map(n => [n, '#' + slug(n)] as [string, string])] },
-  { label: 'Impact', href: '#impact' },
+  { label: 'Programs', items: [['All programs', '#programmes'], ...PROGRAMS.map(toItem)] },
+  { label: 'Projects', items: [['All projects', '#initiatives'], ...PROJECTS.map(toItem)] },
   { label: 'Stories', href: '#stories' },
   { label: 'Get Involved', items: [['Volunteer with us', LINKS.volunteer], ['Partner with us (CSR)', LINKS.partner], ['Donate on Give Hope', '#give-hope'], ['Certifications', '#certifications']] },
   { label: 'Contact', href: '#contact' },
 ]
+
+/** Go to a programme card. The cards stick and stack, so once one has been passed the browser thinks it is
+    already in view and doesn't move; measure where the card really sits in the page and scroll there. */
+function goToCard(h: string, click = true) {
+  const el = h.startsWith('#') ? document.getElementById(h.slice(1)) : null
+  if (!el?.classList.contains('fx-pg-card')) return false
+  const stick = parseFloat(getComputedStyle(el).top) || 90
+  el.style.position = 'static'
+  const y = el.getBoundingClientRect().top + window.scrollY
+  el.style.position = ''
+  if (click) history.pushState(null, '', h)
+  // after the phone menu has closed and the page can scroll again
+  requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo({ top: y - stick, behavior: click ? 'auto' : 'instant' })))
+  return true
+}
 
 /* ---------------- header ---------------- */
 export function Header({ open, setOpen, query, setQuery, base = '' }: { open: boolean; setOpen: (v: boolean) => void; query: string; setQuery: (v: string) => void; base?: string }) {
@@ -74,7 +92,6 @@ export function Header({ open, setOpen, query, setQuery, base = '' }: { open: bo
       <div className="h2-wrap h2-bar">
         <a className="h2-logo" href={base ? HOME : '#top'} aria-label="Change NGO — home">
           <Logo />
-          <span className="h2-tag" aria-hidden="true">People<br />Programs<br />Impact</span>
         </a>
 
         <nav className="h2-nav" id="h2-nav" aria-label="Main">
@@ -84,9 +101,9 @@ export function Header({ open, setOpen, query, setQuery, base = '' }: { open: bo
                 {m.items ? (
                   <>
                     <button type="button" aria-haspopup="true">{m.label} <I n="down" size={14} stroke={2.4} /></button>
-                    <ul className="h2-dd">
-                      {m.items.map(([l, h]) => (
-                        <li key={l}><a href={at(base, h)} onClick={() => setOpen(false)} {...ext(h)}>{l}</a></li>
+                    <ul className={`h2-dd${m.items.length > 5 ? ' wide' : ''}`}>
+                      {m.items.map(([l, h, sub]) => (
+                        <li key={l}><a href={at(base, h)} onClick={e => { setOpen(false); e.currentTarget.blur(); if (!base && goToCard(h)) e.preventDefault() }} {...ext(h)}>{l}{sub && <small>{sub}</small>}</a></li>
                       ))}
                     </ul>
                   </>
@@ -150,7 +167,7 @@ function Hero({ watch }: { watch: () => void }) {
         </div>
         <div className="fx-hero-trust">
           <a className="fx-hero-seal" href="#certifications" aria-label="Diamond Verified NGO, awarded by NGO Navigator. See our certifications">
-            <img src={img('ngo-navigator-diamond')} alt="" width={407} height={420} />
+            <img src={img('ngo-navigator-diamond-shield')} alt="" width={470} height={480} />
             <span><b>Diamond verified</b><small>NGO Navigator</small></span>
           </a>
           <ul aria-label="Registrations">
@@ -1055,6 +1072,16 @@ export default function Home() {
   useReveal()
   useTouchColour()   // phones: the section in the middle of the screen shows in colour
   useMotion()
+  // arriving from another page with an address like /#i-wish: the page is drawn after the browser has looked
+  // for that spot, so go there once everything is in place
+  useEffect(() => {
+    const h = window.location.hash
+    if (h.length < 2) return
+    const go = () => { if (!goToCard(h, false)) document.getElementById(h.slice(1))?.scrollIntoView({ behavior: 'instant' }) }
+    if (document.readyState === 'complete') { const t = setTimeout(go, 60); return () => clearTimeout(t) }
+    window.addEventListener('load', go, { once: true })
+    return () => window.removeEventListener('load', go)
+  }, [])
   return (
     <>
       <div className="fx-progress" aria-hidden="true" />
