@@ -46,16 +46,13 @@ export const PROJECTS: Init[] = [
   { name: 'Yuva', sub: 'Youth Empowerment', icon: 'star', cat: 'edu', photo: 'yuva-kids', pos: '40% 40%' },
 ]
 
-/* ---------- the 6 programmes (their own section) ----------
-   WISH has no write-up on Change NGO's site yet: its subtitle and line are ours
-   and should be checked with Change NGO. */
+/* ---------- the 4 programmes (their own section) ----------
+   Give Hope's card is written from its own section on the home page. */
 export const PROGRAMS: Init[] = [
-  { name: 'Swachh Maan', sub: 'Clean · Caring · Conscious', icon: 'broom', cat: 'env', photo: 'swachh-kids' },
   { name: 'Life Saver', sub: 'CPR & Emergency Action', icon: 'heart', cat: 'hea', photo: 'hero-help', pos: '42% 50%' },
+  { name: 'Swachh Maan', sub: 'Clean · Caring · Conscious', icon: 'broom', cat: 'env', photo: 'swachh-kids' },
   { name: 'Life Changer', sub: 'Honouring Change Makers', icon: 'award', cat: 'com', photo: 'hands-together', pos: '76% 50%' },
-  { name: 'The WTR', sub: 'Clean Drinking Water for All', icon: 'drop', cat: 'hea', photo: 'wtr-water', pos: '38% 45%' },
-  { name: 'Social Passport', sub: 'A Digital Record of Volunteering & Impact', icon: 'idcard', cat: 'inn', photo: 'passport-volunteer', pos: '64% 40%' },
-  { name: 'WISH', sub: 'Make a Wish Come True', icon: 'star', cat: 'com', photo: 'wish-gift', pos: '30% 40%' },
+  { name: 'Give Hope', sub: 'Crowdfunding by Change NGO', icon: 'star', cat: 'com', photo: 'wish-gift', pos: '30% 40%' },
 ]
 
 /* ---------- what each initiative does (shown when a card is opened) ----------
@@ -82,7 +79,7 @@ export const INIT_DESC: Record<string, string> = {
   'Smile': 'Small acts of joy, care and celebration for children and elders who need them most.',
   'Naari': 'Standing with women: skills, health, safety and the confidence to lead their families and communities.',
   'Nyaya': 'Justice within reach: legal awareness and help for people who could not otherwise afford it.',
-  'WISH': 'Kind people make the small, personal wishes of children and elders in need come true.',
+  'Give Hope': 'Change NGO’s crowdfunding platform, where people come together to support real people with real needs, for real change.',
   'Life Saver': 'Training people in CPR and emergency action, and running health check-ups and awareness for children, so more hands are ready when every second counts.',
   'Swachh Maan': 'A clean India begins with a clean mind and a caring heart. More than a cleanliness drive: a movement for responsible citizenship, inspired by Mahatma Gandhi.',
   'Human Library': 'People share their time, their stories and what they know with others who can learn from them.',

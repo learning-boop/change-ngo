@@ -26,7 +26,6 @@
 @media (max-width:900px){ .fx-small{border-top-color:#C9C9C9} }
 
 /* black band: keep a little air between it and the black founder and Give Hope panels */
-.fx-band{background:#111}
 
 /* initiative cards are dark: their marks turn white */
 .fx-slant-icon{color:#d6d6d6}
@@ -92,8 +91,6 @@ html.mo .fx-watch .disc::after{border-color:var(--g)}
 .h2-head .h2-donate:hover{background:var(--g-grad);background-size:170% 100%;background-position:100% 0;color:#111}
 
 /* the band: gold words on black */
-.fx-band{color:var(--g)}
-.fx-band i{color:var(--g-lt)}
 
 /* founder: gold block behind the portrait, gold words, gold signature */
 .fx-founder-ph .frame{background:var(--g-grad)}

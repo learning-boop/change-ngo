@@ -41,7 +41,7 @@
 /* ---------- section backgrounds: white, off-white, black ---------- */
 .fx-hero,.fx-numbers,.fx-pano,.fx-certs{background:#fff}
 .fx-init,.fx-stories{background:var(--f-paper)}
-.fx-band,.fx-cta,.fx-cta-panel{background:#000}
+.fx-cta,.fx-cta-panel{background:#000}
 
 /* ---------- highlighted words ---------- */
 /* on white and off-white: black words over a yellow marker stroke */
@@ -65,8 +65,6 @@
 .fx-founder .fx-link.light svg{color:#000}
 .fx-founder-mark{-webkit-text-stroke-color:rgba(0,0,0,.07)}
 /* the band on black: yellow words */
-.fx-band{color:var(--cn-yellow)}
-.fx-band i{color:#fff}
 
 /* small labels and tags on light backgrounds stay black */
 .fx-story .tg,.fx-found button{color:#000}
@@ -134,9 +132,9 @@ html.mo .fx-watch .disc::after{border-color:var(--cn-yellow)}
 .fx-fd-sig{position:absolute;z-index:2;left:13%;right:12%;bottom:8%;font-family:var(--script);font-weight:600;font-size:clamp(30px,2.9vw,50px);line-height:1;color:#fff;
   transform:rotate(-6deg);transform-origin:0 100%;white-space:nowrap;text-shadow:0 2px 14px rgba(0,0,0,.5);pointer-events:none;clip-path:inset(-40% 100% -40% -10%)}
 .fx-fd-slide.on .fx-fd-sig{clip-path:inset(-40% -10% -40% -10%);transition:clip-path 1.6s cubic-bezier(.6,.1,.3,1) .5s}
-.fx-fd-dots{display:flex;flex-direction:column;justify-content:space-between;gap:12px;margin:0}
-.fx-fd-dots button{appearance:none;border:0;background:none;padding:0;cursor:pointer;width:100%}
-/* three small boxes in a column beside the big photo, one per founder: the one on show is outlined, the others wait a little faded */
+.fx-fd-dots{display:flex;gap:clamp(12px,1.2vw,18px);margin:28px 0 0}
+.fx-fd-dots button{appearance:none;border:0;background:none;padding:0;cursor:pointer;width:var(--tw)}
+/* three small boxes in a row under the founders link, one per founder: the one on show is outlined, the others wait a little faded */
 .fx-fd-dots .box{display:block;aspect-ratio:4/5;overflow:hidden;background:#111;outline:2px solid transparent;outline-offset:3px;margin-bottom:9px;transition:outline-color .3s ease}
 .fx-fd-dots .box img{width:100%;height:100%;object-fit:cover;display:block;opacity:.55;transition:opacity .3s ease,transform .5s var(--ease)}
 .fx-fd-dots button:hover .box img,.fx-fd-dots .on .box img{opacity:1}
@@ -157,18 +155,18 @@ html.mo .fx-watch .disc::after{border-color:var(--cn-yellow)}
 /* ---------- the quote across the top, then the founders' photo with the Change Makers row sliding in behind it ---------- */
 .fx-founder .fx-fd-top{margin:0 0 clamp(48px,5.4vw,80px)}
 .fx-fd-top .big{max-width:1000px}
-.fx-fd-stage{--fw:clamp(260px,28vw,400px);--cw:clamp(170px,16vw,240px);--mt:calc((var(--fw) * 1.25 - (var(--cw) * 1.25 + 58px)) / 2);
-  --tw:calc((var(--fw) * 1.25 - 60px) / 3 * .8);--tg:clamp(14px,1.6vw,24px);
-  display:grid;grid-template-columns:calc(var(--tw) + var(--tg) + var(--fw)) minmax(0,1fr);align-items:start}
-/* the column of founder boxes on the left, the big photo beside it, the name and link under the photo */
-.fx-fd-show{position:relative;z-index:2;display:grid;grid-template-columns:var(--tw) minmax(0,1fr);column-gap:var(--tg);
-  grid-template-areas:"dots ph" ". who" ". link"}
-.fx-fd-show .fx-founder-ph{grid-area:ph}
-.fx-fd-show .fx-fd-dots{grid-area:dots;align-self:stretch}
-.fx-fd-show .fx-fd-who{grid-area:who;margin:44px 0 22px}
-.fx-fd-show > .fx-link{grid-area:link;justify-self:start}
+.fx-fd-stage{--fw:clamp(260px,28vw,400px);--cw:calc(var(--fw) * .8);
+  --tw:calc(var(--fw) * .25);
+  display:grid;grid-template-columns:var(--fw) minmax(0,1fr);align-items:start}
+/* the big photo, then the name, the link and the row of founder boxes under it */
+/* layers, back to front: the sliding photos, the yellow frame, the founder's photo, so the photos go under the yellow */
+.fx-fd-show{position:static}
+.fx-fd-show .fx-founder-ph{position:relative;z-index:auto}
+.fx-fd-show .fx-founder-ph .frame{z-index:2}
+.fx-fd-show .fx-founder-ph .pic{z-index:3}
+.fx-fd-show .fx-fd-who{margin:44px 0 22px}
 .fx-fd-stage .fx-founder-ph{margin:0;max-width:none}
-.fx-cm{position:relative;z-index:1;min-width:0;padding-top:max(0px,calc(var(--mt) - 36px))}
+.fx-cm{position:relative;z-index:1;min-width:0;padding-top:0}
 .fx-cm .fx-label{margin:0 0 0 calc(26px + 44px);height:36px;display:flex;align-items:flex-start}
 .fx-cm-view{margin-left:calc(var(--fw) * -.5);padding-left:calc(var(--fw) * .5 + 26px + 44px);overflow:hidden;
   -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
@@ -183,8 +181,8 @@ html.mo .fx-watch .disc::after{border-color:var(--cn-yellow)}
 html:not(.mo) .fx-cm-grp + .fx-cm-grp{display:none}
 html:not(.mo) .fx-cm-view{overflow-x:auto}
 @media (max-width:900px){
-  .fx-fd-stage{grid-template-columns:1fr;--cw:150px}
-  .fx-fd-stage{--tw:58px;--tg:12px}
+  .fx-fd-stage{grid-template-columns:1fr;--cw:clamp(210px,58vw,300px)}
+  .fx-fd-stage{--tw:78px}
   .fx-fd-show .fx-fd-who{margin-top:30px}
   .fx-fd-show{max-width:min(380px,calc(100% - 16px))}
   .fx-cm{padding-top:40px}
@@ -302,3 +300,166 @@ html.mo .fx-hero.in .fx-hero-seal:hover img{transform:rotate(-8deg) scale(1.08);
   .h2-nav>ul>li>a,.h2-nav>ul>li>button{padding:10px 5px;font-size:11px;letter-spacing:.03em}
   .h2-head .h2-donate{padding-left:16px;padding-right:16px}
 }
+
+/* ---------- footer: every programme and project by name, a second row under the first ---------- */
+.fx-foot-work{border-top:1px solid var(--f-line);padding-top:clamp(26px,2.8vw,38px)}
+.fx-foot-work.projects{grid-column:2 / -1;margin-left:calc(clamp(24px,4vw,64px) * -1);padding-left:clamp(24px,4vw,64px)}
+.fx-foot .fx-foot-work h2 a{color:#000;font-weight:800}
+.fx-foot .fx-foot-work h2 a::before{display:none}
+.fx-foot .fx-foot-work h2 a:hover{padding-left:0;text-decoration:underline;text-decoration-color:var(--cn-yellow);text-decoration-thickness:3px;text-underline-offset:6px}
+.fx-foot-work.projects ul{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,auto);grid-auto-flow:column;column-gap:24px}
+@media (max-width:1000px){
+  .fx-foot-work.projects{grid-column:1 / -1;margin-left:0;padding-left:0}
+  .fx-foot-work.programs{grid-column:1 / -1}
+  .fx-foot-work.programs ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .fx-foot-work.programs ul,.fx-foot-work.projects ul{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-flow:row;column-gap:20px}
+}
+/* the lists now sit over the footer photo: darker names, and a softer photo behind them */
+.fx-foot nav a,.fx-foot-brand p,.fx-foot-contact address,.fx-foot-contact a{color:#2E2C29}
+.fx-foot-base,.fx-foot-base .certs{color:#45423E}
+@media (min-width:761px){
+  .fx-foot::after{background:linear-gradient(180deg,rgba(239,236,231,.97) 0%,rgba(239,236,231,.92) 45%,rgba(239,236,231,.8) 82%,rgba(239,236,231,.6) 100%)}
+}
+
+/* ---------- the news line above the numbers ---------- */
+.fx-newsline{display:flex;align-items:stretch;background:#000;color:#fff;height:56px;overflow:hidden}
+.fx-newsline .lb{flex:none;display:flex;align-items:center;gap:10px;margin:0;padding:0 clamp(16px,2vw,28px) 0 max(var(--f-pad),calc((100vw - 1440px) / 2 + 48px));background:var(--cn-yellow);color:#000;
+  font-size:13px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.fx-newsline .lb i{width:8px;height:8px;border-radius:50%;background:#000}
+.fx-newsline .vw{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;display:flex;align-items:center}
+.fx-newsline .vw::-webkit-scrollbar{display:none}
+.fx-newsline .run{display:flex;width:max-content}
+.fx-newsline ul{display:flex;flex:none;list-style:none;margin:0;padding:0}
+.fx-newsline li{display:flex;align-items:center;gap:14px;padding:0 32px;font-size:15.5px;font-weight:600;white-space:nowrap;border-right:1px solid rgba(255,255,255,.28)}
+.fx-newsline li b{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cn-yellow)}
+.fx-newsline button{display:none;flex:none;width:56px;border:0;background:#000;color:#fff;cursor:pointer;place-items:center}
+.fx-newsline button:hover{color:var(--cn-yellow)}
+.fx-newsline button:focus-visible{outline:3px solid var(--cn-yellow);outline-offset:-5px}
+html.mo .fx-newsline .vw{overflow:hidden}
+html.mo .fx-newsline .run{animation:fx-marq 48s linear infinite}
+html.mo .fx-newsline .vw:hover .run,html.mo .fx-newsline.paused .run{animation-play-state:paused}
+html.mo .fx-newsline button{display:grid}
+html:not(.mo) .fx-newsline ul[aria-hidden]{display:none}
+@media (max-width:640px){
+  .fx-newsline{height:50px}
+  .fx-newsline .lb{padding:0 14px;font-size:12px;letter-spacing:.12em}
+  .fx-newsline li{padding:0 22px;font-size:14.5px;gap:10px}
+  .fx-newsline button{width:46px}
+}
+
+/* ---------- impact stories: the wall turns slowly by itself ----------
+   --a belongs to the tile alone, so turning the wall does not restyle everything inside it */
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+html.mo .fx-wall:not(.merged) .fx-wall-cyl .t{will-change:transform}
+/* while it turns, leave out what can't be seen: the pieces of the joined picture, the backs, and the clipping */
+.fx-wall:not([data-join]) .t .sl{display:none}
+.fx-wall:not([data-join]) .t{overflow:visible;border-radius:0;box-shadow:none;background:none}
+.fx-wall:not([data-join]) .t img,.fx-wall:not([data-join]) .t .bk{border-radius:6px}
+.fx-wall:not([data-join]) .t .fr:hover{overflow:hidden;border-radius:6px}
+.fx-wall .t .bk{visibility:hidden;transition:visibility 0s .8s}
+.fx-wall .t.flip .bk{visibility:visible;transition:none}
+.fx-wall:not([data-join]) .fx-wall-btn{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(0,0,0,.72)}
+.fx-wall:not([data-join]) .fx-wall-btn:hover{background:#fff}
+
+/* ---------- tighter gaps between the sections ---------- */
+.fx-founder{padding:clamp(32px,3vw,46px) 0 clamp(36px,3.4vw,50px)}
+.fx-founder .fx-fd-top{margin-bottom:clamp(26px,2.4vw,36px)}
+.fx-fd-show .fx-fd-who{margin:40px 0 8px}
+.fx-fd-dots{margin-top:14px}
+.fx-certs{padding-top:clamp(36px,3.6vw,52px);padding-bottom:clamp(36px,3.4vw,48px)}
+.fx-init{padding-top:clamp(40px,4vw,58px);padding-bottom:clamp(36px,3.4vw,48px)}
+.fx-pg{padding-top:clamp(48px,5vw,72px);padding-bottom:clamp(44px,4.4vw,64px)}
+.fx-causes{padding-top:clamp(44px,4.6vw,66px);padding-bottom:clamp(44px,4.6vw,66px)}
+.fx-reels{padding-top:clamp(44px,4.6vw,66px);padding-bottom:clamp(44px,4.6vw,66px)}
+.fx-yt{padding-top:clamp(48px,5vw,72px);padding-bottom:clamp(48px,5vw,72px)}
+/* the Change Makers photos are as tall as the founder's photo allows, with their names still hidden behind the yellow frame */
+@media (min-width:901px){
+  .fx-fd-stage{--cw:calc(var(--fw) - 46px);--tw:calc(var(--fw) * .2)}
+}
+
+/* ---------- under the hero: the C of the logo with the Earth turning in it, beside the quote ---------- */
+.fx-founder .fx-fd-top{display:flex;align-items:center;gap:clamp(18px,3.4vw,56px)}
+.fx-fd-top blockquote{flex:1;min-width:0;margin:0}
+.fx-fd-top .big{max-width:none;font-size:clamp(25px,4.3vw,66px);line-height:1.1}
+.fx-cglobe{position:relative;flex:none;width:clamp(96px,14.5vw,212px);aspect-ratio:3/4}
+.fx-cglobe svg{display:block;width:100%;height:100%;fill:#000}
+.fx-cglobe canvas{position:absolute;left:67.4%;top:50%;width:56%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%}
+@media (min-width:901px){ .fx-fd-top .big em{display:table} }
+
+/* ---------- the NGO Navigator sample certificates: a slow row above the footer ---------- */
+.fx-ngn{position:relative;background:#fff;padding:clamp(44px,4.4vw,64px) 0 clamp(36px,3.6vw,52px);overflow:hidden}
+.fx-ngn-head,.fx-work-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 40px}
+.fx-ngn-head{margin-bottom:clamp(22px,2.4vw,34px)}
+.fx-ngn-head h2,.fx-work-head h2{margin:0;font-size:clamp(32px,3.6vw,54px);font-weight:900;line-height:1;letter-spacing:-.02em;text-transform:uppercase;color:#000}
+.fx-ngn-head h2 em,.fx-work-head h2 em{font-style:normal;background:linear-gradient(var(--cn-yellow),var(--cn-yellow)) 0 92%/100% .2em no-repeat}
+.fx-ngn-head p,.fx-work-head p{margin:0;max-width:52ch;font-size:15px;line-height:1.55;color:var(--f-body)}
+.fx-ngn-view{overflow:hidden;padding:10px 0 14px}
+.fx-ngn-row{display:flex;width:max-content}
+.fx-ngn-card{flex:none;width:clamp(190px,18vw,270px);margin-right:clamp(16px,1.8vw,28px)}
+html.mo .fx-ngn-row{animation:fx-marq 120s linear infinite}
+.fx-ngn-view.paused .fx-ngn-row,.fx-ngn-view:hover .fx-ngn-row,.fx-ngn-view:has(:focus-visible) .fx-ngn-row{animation-play-state:paused}
+html:not(.mo) .fx-ngn-view{overflow-x:auto}
+html:not(.mo) .fx-ngn-card.copy,html:not(.mo) .fx-ngn-pause{display:none}
+html:not(.mo) .fx-ngn-row{padding-left:var(--f-pad,20px)}
+.fx-ngn-pause{display:block;min-height:44px;margin:10px auto 0;padding:0 20px;border:1.5px solid #000;border-radius:44px;background:none;color:#000;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.fx-ngn-pause:hover{background:#000;color:var(--cn-yellow)}
+.fx-ngn-card{--lv:#b9722f;padding:0;border:0;background:none;color:#000;font:inherit;text-align:left;cursor:pointer}
+.fx-ngn-card.silver{--lv:#a3a9b0}.fx-ngn-card.gold{--lv:#dba62b}.fx-ngn-card.platinum{--lv:#3f86d6}.fx-ngn-card.diamond{--lv:#0b2a5c}
+.fx-ngn-card .pic{position:relative;display:block;box-shadow:0 10px 26px -14px rgba(0,0,0,.45);transition:transform .45s var(--ease),box-shadow .45s}
+.fx-main > section.fx-ngn img{display:block;width:100%;height:auto;filter:none !important}
+.fx-ngn-card .nm i{padding:4px 7px;background:#000;color:#fff;font-style:normal;font-size:11px;font-weight:700;line-height:1}
+.fx-ngn-card .nm{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 6px;margin-top:14px;padding-top:10px;border-top:3px solid var(--lv)}
+.fx-ngn-card strong{display:block;font-size:17px;font-weight:900;line-height:1.15}
+.fx-ngn-card small{flex-basis:100%;font-size:13px;font-weight:600;color:var(--f-body)}
+@media (hover:hover){ .fx-ngn-card:hover .pic{transform:translateY(-6px);box-shadow:0 22px 36px -16px rgba(0,0,0,.5)} }
+.fx-ngn-card:focus-visible{outline:3px solid #000;outline-offset:5px}
+.fx-ngn-modal{padding:clamp(12px,3vw,32px)}
+.fx-ngn-modal figure{margin:0;width:min(100%,760px,calc((100dvh - 120px) * .7076))}
+.fx-ngn-modal figure img{box-shadow:0 40px 100px -20px #000}
+.fx-ngn-modal figcaption{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:10px;color:#fff;font-size:15px}
+.fx-ngn-modal figcaption b{display:inline;font-size:inherit;color:inherit;line-height:inherit;letter-spacing:0}
+.fx-ngn-modal figcaption button{width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:none;color:#fff;cursor:pointer}
+.fx-ngn-modal figcaption button:hover{background:var(--cn-yellow);border-color:var(--cn-yellow);color:#000}
+
+/* ---------- a curved row of photos to drag (above the footer) ---------- */
+.fx-work{background:var(--f-paper);padding:clamp(44px,4.4vw,64px) 0 clamp(36px,3.6vw,52px)}
+.fx-cv{--h:clamp(270px,38vw,700px);--sag:12.4%;position:relative;margin-top:clamp(0px,1vw,14px)}
+.fx-cv-stage{position:relative;height:var(--h);overflow:hidden;overflow:clip;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.fx-cv-stage.held{cursor:grabbing}
+.fx-cv-stage ul{list-style:none;margin:0;padding:0;height:100%;column-gap:clamp(8px,1.3vw,22px)}
+.fx-cv-slide{position:absolute;left:50%;top:0;width:clamp(270px,49vw,960px);height:calc(100% - 2px);background:#1b1b1b;will-change:transform}
+.fx-cv-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.fx-cv-slide button{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;display:grid;place-items:end center;padding-bottom:calc(var(--h) * .165);cursor:inherit;font:inherit}
+.fx-cv-slide button span{width:clamp(56px,6.6vw,104px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--cn-yellow);color:#000;
+  transform:scale(.4);opacity:0;transition:transform .45s var(--ease),opacity .3s}
+.fx-cv-slide button svg{width:34%;height:34%;transform:rotate(-45deg);transition:transform .35s var(--ease)}
+.fx-cv-slide.on button{cursor:pointer}
+.fx-cv-slide.on button span{transform:none;opacity:1}
+.fx-cv-stage.held .fx-cv-slide button{cursor:grabbing}
+.fx-cv-stage.held .fx-cv-slide.on button span{transform:scale(.8)}
+@media (hover:hover){ .fx-cv-slide.on button:hover svg{transform:none} }
+.fx-cv-slide button:focus-visible{outline:none}
+.fx-cv-slide button:focus-visible span{outline:3px solid #000;outline-offset:4px}
+.fx-cv-stage > svg{position:absolute;left:0;width:100%;height:var(--sag);fill:var(--f-paper);pointer-events:none;overflow:visible}
+.fx-cv-stage > svg.top{top:0}.fx-cv-stage > svg.bot{bottom:0}
+.fx-cv-foot{position:relative;display:grid;grid-template-columns:52px minmax(0,560px) 52px;justify-content:center;align-items:center;gap:clamp(10px,2vw,30px);margin-top:calc(var(--h) * -.055);padding:0 16px}
+.fx-cv-foot > button{width:52px;height:52px;border-radius:50%;border:1.5px solid #000;background:none;color:#000;display:grid;place-items:center;cursor:pointer;transition:background .25s,color .25s}
+.fx-cv-foot > button:hover{background:#000;color:var(--cn-yellow)}
+.fx-cv-foot > button:focus-visible{outline:3px solid #000;outline-offset:4px}
+.fx-cv-name{text-align:center}
+.fx-cv-name h3{margin:0;font-size:clamp(19px,1.9vw,28px);font-weight:900;letter-spacing:-.015em;line-height:1.15;color:#000;text-wrap:balance}
+.fx-cv-name > div{min-height:3.8em}
+.fx-cv-name p{margin:6px 0 0;font-size:15px;font-weight:600;line-height:1.35;color:var(--f-body)}
+.fx-cv-name small{display:block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--f-body);font-variant-numeric:tabular-nums}
+html.mo .fx-cv-name > div{animation:fx-cv-in .5s var(--ease)}
+@keyframes fx-cv-in{from{opacity:0;transform:translateY(10px)}}
+@media (max-width:700px){
+  .fx-cv{--h:76vw;--sag:9%}
+  .fx-cv-slide{width:76vw}
+  .fx-cv-foot{margin-top:4px}
+  .fx-cv-name > div{min-height:4.9em}
+}
+.fx-init.all .fx-init-head{padding-left:0;padding-right:0}
+.fx-ngn-head p{flex:0 1 420px}

@@ -145,7 +145,7 @@ function Who() {
         <h2 id="who-title" className="fx-sr">Who we are</h2>
         <p className="ab2-who-big fx-lit"><LitWords t="Change NGO is a non-profit building a better, safer and more equitable society," /><em><LitWords t="especially for those in need." /></em></p>
         <div className="ab2-who-cols reveal">
-          <p>Since 2023 we have worked on social awareness, advocacy and direct aid: food, health camps, education and emergency help, delivered through thirteen projects and six programmes that anyone can join.</p>
+          <p>Since 2023 we have worked on social awareness, advocacy and direct aid: food, health camps, education and emergency help, delivered through thirteen projects and four programmes that anyone can join.</p>
           <p>At the heart of our work is a simple belief: every individual deserves the opportunity to thrive. Working hand in hand with volunteers, donors and partners, we build solutions that last.</p>
         </div>
       </div>

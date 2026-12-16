@@ -125,7 +125,7 @@
 .ab2-prog:hover img{transform:scale(1.05)}
 .ab2-prog .tx{padding:24px 24px 28px;flex:1}
 .ab2-prog .tag{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--cn-yellow)}
-.ab2-prog h3{margin:12px 0 10px;font-family:var(--f-sans);font-weight:900;font-size:24px;text-transform:uppercase;letter-spacing:-.01em}
+.ab2 .ab2-prog h3{color:#fff;margin:12px 0 10px;font-family:var(--f-sans);font-weight:900;font-size:24px;text-transform:uppercase;letter-spacing:-.01em}
 .ab2-prog p{margin:0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.75)}
 .ab2-progs .fx-link{margin-top:34px}
 
