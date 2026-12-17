@@ -91,11 +91,13 @@ export const INIT_DESC: Record<string, string> = {
 
 /* ---------- donation cards (under Give Hope) ----------
    SAMPLE FIGURES: the raised and goal amounts are placeholders until Change NGO
-   sends the real numbers for each cause. */
-export type Cause = { tag: string; icon: string; title: string; photo: string; pos?: string; raised: number; goal: number }
+   sends the real numbers for each cause.
+   id: used in shared links (/?cause=food), so please don't change one after it is shared.
+   tag: the label on the photo, and the filter above the cards. */
+export type Cause = { id: string; tag: string; icon: string; title: string; photo: string; pos?: string; raised: number; goal: number }
 export const CAUSES: Cause[] = [
-  { tag: 'Health', icon: 'heart', title: 'Free health check-ups for children at village camps', photo: 'child-health', pos: '60% 40%', raised: 80000, goal: 200000 },
-  { tag: 'Education', icon: 'school', title: 'Build a digital classroom for a rural government school', photo: 'digital-classroom', raised: 125100, goal: 750000 },
-  { tag: 'Food', icon: 'bowl', title: 'Food and essentials for families in need', photo: 'news-stem', pos: '50% 55%', raised: 32000, goal: 80000 },
-  { tag: 'Learning', icon: 'book', title: 'Slates, books and lessons for village children', photo: 'ananya', pos: '50% 35%', raised: 45000, goal: 120000 },
+  { id: 'health-camps', tag: 'Health', icon: 'heart', title: 'Free health check-ups for children at village camps', photo: 'child-health', pos: '60% 40%', raised: 80000, goal: 200000 },
+  { id: 'digital-classroom', tag: 'Education', icon: 'school', title: 'Build a digital classroom for a rural government school', photo: 'digital-classroom', raised: 125100, goal: 750000 },
+  { id: 'food', tag: 'Food', icon: 'bowl', title: 'Food and essentials for families in need', photo: 'news-stem', pos: '50% 55%', raised: 32000, goal: 80000 },
+  { id: 'school-kits', tag: 'Education', icon: 'book', title: 'Slates, books and lessons for village children', photo: 'ananya', pos: '50% 35%', raised: 45000, goal: 120000 },
 ]

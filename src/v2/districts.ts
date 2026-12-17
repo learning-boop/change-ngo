@@ -1,6 +1,6 @@
 /* ============================================================
    The people in each district: Andhra Pradesh (28 districts since 31 December 2025),
-   Tamil Nadu (38) and Karnataka (31). Andhra Pradesh has a map; the others a list of names.
+   Tamil Nadu (38) and Karnataka (31). Each state has its own map.
 
    TO ADD A PERSON, put them in DISTRICT_PEOPLE below, for example:
      ntr: [{ name: 'Full name', role: 'District Coordinator', phone: '+91 …', photo: 'file-name' }],
@@ -12,14 +12,13 @@
    of December 2025. The two new districts, Markapuram and Polavaram, are therefore shown as points at
    Markapur and Rampachodavaram, not with made-up borders.
    ============================================================ */
+import { SHAPES, SIZES } from './stateShapes'
+
 export type Person = { name: string; role: string; phone?: string; photo?: string }
 export const DISTRICT_PEOPLE: Record<string, Person[]> = {
 }
 
-/** Ten units per map pixel, so the paths stay whole numbers. */
-export const MAP_W = 6000
-export const MAP_H = 5130
-export type District = { id: string; name: string; x?: number; y?: number; d?: string }
+export type District = { id: string; name: string; x: number; y: number; d?: string }
 const ANDHRA: District[] = [
   { id: 'srikakulam', name: 'Srikakulam', x: 5452, y: 510, d: 'M5224 682l3-22-18-13 5-28-22-26 11-26-14 2-9-20 5-21 13-6-7 11 51 43 18-17 19 17-3-23 16-9-61-80-1-31 20-14 18 10-17-28-25-10 39-13-7-15 22-6 28 15 63-4 40 43 97-32 70 6 31-39-13-4-1-23 21 11 4-11-14-12 23 10-13-20 23 7 23-20-4-33 16-8-14-14-9-20 40 24 29-44 48-19-1 32 14 5 14-31 36-8-7-13-23 6-23-35 51 1 4-27 29 6-7 30 45 31-8 12-115 137-31 66-133 148-10 29-146 136-19 47-337 179-39-49-3-44 23-14 13 9 15-55 26-11-75-25-12-27 12-19 70 2-1-43 10-5 1 17 10-3 30 41 43-13z' },
   { id: 'manyam', name: 'Parvathipuram Manyam', x: 5018, y: 412, d: 'M5269 363l-11 0 7 15-39 17 25 6 17 28-18-10-20 14 0 18 62 93-16 9 10 16-8 7-18-17-22 16-47-42 5-12-16 28-15-12-21 12-42-10-67-87-20-8 13 32-8 55 15 3-28 20 4 26-16 6-30-37 13-29-28-31-16 31-14-12-37 23-15-38-12 1-57 42 18 11-2 23-30 21-4 35-16-5 9 41-22 24 13 3-32 32-54-4 18-49-29 3 2-16-17 4-16-21 53-71-36 2-11-23 17-18-21 7-17-23 10-24 30-11 41-78 17-12 27 10 27 30 8-33 38 8 9-24 32-7 26-25 27 1 7-26-42-42 9-25-11-2-12 30-17-55 17 1 8-17 18 13 21-6 43 41 4-28-12-13 23-1-9-62 22 23 9-6 5 31-14-3 1 10 25 7 16-35-7-17 10-5 1 21 16 0 0-20 19-8-9-26 20-24 54 103 21 3-13 16 49 68 4-13-27-45 35-23 21 75 17 4-3 30 36 42z' },
@@ -52,13 +51,18 @@ const ANDHRA: District[] = [
 ]
 
 const named = (pre: string, names: string[]): District[] =>
-  names.map(name => ({ id: `${pre}-${name.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, '')}`, name }))
+  names.map(name => {
+    const id = `${pre}-${name.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, '')}`
+    const [x, y, d] = SHAPES[id]
+    return { id, name, x, y, d }
+  })
 
-export type State = { id: string; name: string; start: string; map?: boolean; list: District[] }
-/** The state buttons. To add a state, add a line here with its districts. */
+/** size: the width and height of the map, in its own units (about eight to a pixel). note: the points on the map. */
+export type State = { id: string; name: string; start: string; size: [number, number]; note: string; list: District[] }
+/** The state buttons. To add a state, add a line here with its districts, and their shapes in stateShapes.ts. */
 export const STATES: State[] = [
-  { id: 'ap', name: 'Andhra Pradesh', start: 'ntr', map: true, list: ANDHRA },
-  { id: 'tn', name: 'Tamil Nadu', start: 'tn-chennai', list: named('tn', [
+  { id: 'ap', name: 'Andhra Pradesh', start: 'ntr', size: [6000, 5130], note: 'The points mark the two newest districts, Markapuram and Polavaram.', list: ANDHRA },
+  { id: 'tn', name: 'Tamil Nadu', start: 'tn-chennai', size: SIZES.tn, note: 'The point marks the newest district, Mayiladuthurai.', list: named('tn', [
   'Ariyalur', 'Chengalpattu', 'Chennai', 'Coimbatore', 'Cuddalore', 'Dharmapuri',
   'Dindigul', 'Erode', 'Kallakurichi', 'Kancheepuram', 'Kanniyakumari', 'Karur',
   'Krishnagiri', 'Madurai', 'Mayiladuthurai', 'Nagapattinam', 'Namakkal', 'Nilgiris',
@@ -66,7 +70,7 @@ export const STATES: State[] = [
   'Tenkasi', 'Thanjavur', 'Theni', 'Thoothukudi', 'Tiruchirappalli', 'Tirunelveli',
   'Tirupathur', 'Tiruppur', 'Tiruvallur', 'Tiruvannamalai', 'Tiruvarur', 'Vellore',
   'Viluppuram', 'Virudhunagar']) },
-  { id: 'ka', name: 'Karnataka', start: 'ka-bengaluru-urban', list: named('ka', [
+  { id: 'ka', name: 'Karnataka', start: 'ka-bengaluru-urban', size: SIZES.ka, note: 'The point marks the newest district, Vijayanagara.', list: named('ka', [
   'Bagalkote', 'Ballari', 'Belagavi', 'Bengaluru North (Rural)', 'Bengaluru South (Ramanagara)', 'Bengaluru Urban',
   'Bidar', 'Chamarajanagar', 'Chikkaballapura', 'Chikkamagaluru', 'Chitradurga', 'Dakshina Kannada',
   'Davanagere', 'Dharwad', 'Gadag', 'Hassan', 'Haveri', 'Kalaburagi',

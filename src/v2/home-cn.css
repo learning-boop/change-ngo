@@ -81,6 +81,7 @@
 /* Donate: yellow with black text, as on the main site */
 .h2-head .h2-donate{background:var(--cn-yellow);border-color:var(--cn-yellow);color:#000}
 .h2-head .h2-donate:hover{background:#000;border-color:#000;color:#fff;background-position:0 0}
+.h2-head .h2-donate{width:46px;height:46px;padding:0;justify-content:center;gap:0}   /* only the heart */
 /* the main red button: yellow, sweeps to black */
 .fx-btn.red{background:var(--cn-yellow);border-color:var(--cn-yellow);color:#000}
 .fx-btn.red svg{color:#000}
@@ -109,11 +110,16 @@ html.mo .fx-watch .disc::after{border-color:var(--cn-yellow)}
 }
 
 
-/* ---------- footer: the logo on the world map, very faint behind the lists ---------- */
+/* ---------- footer: five boys arm in arm looking at the sunrise, softly behind it ----------
+   The photo fades into the cream paper toward the top, so every link stays easy to read. */
 .fx-foot{position:relative;isolation:isolate}
-.fx-foot::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(/images/footer-world-logo.webp) 50% 74%/min(1180px,88%) auto no-repeat}
+.fx-foot::before,.fx-foot::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.fx-foot::before{background:url(/images/guiding-children.webp) max(-165px,100vw - max(100vw,1760px)) 100%/max(100%,1760px) auto no-repeat}   /* the boys stand under the logo map, left of the lists */
+.fx-foot::after{background:linear-gradient(180deg,rgba(239,236,231,.97) 0%,rgba(239,236,231,.92) 38%,rgba(239,236,231,.68) 66%,rgba(239,236,231,.5) 100%)}
 @media (max-width:900px){
-  .fx-foot::before{background-size:150% auto;background-position:50% 62%}
+  /* phones: the footer is tall, so the photo sits along the bottom instead of covering it all */
+  .fx-foot::before{background-size:260% auto;background-position:22% 100%}
+  .fx-foot::after{background:linear-gradient(180deg,#EFECE7 0%,#EFECE7 45%,rgba(239,236,231,.88) 70%,rgba(239,236,231,.5) 100%)}
 }
 
 /* ---------- founders: a slideshow of the three founders on the left, the quote on the right ---------- */
@@ -205,10 +211,10 @@ html:not(.mo) .fx-cm-view{overflow-x:auto}
 .fx-hero-ctas .fx-btn.red{background:var(--cn-yellow);color:#000;border:0;cursor:pointer;box-shadow:0 14px 30px -14px rgba(160,120,0,.55)}
 .fx-hero-ctas .fx-btn.red:hover{background:#000;color:var(--cn-yellow)}
 .fx-hero-trust{display:flex;align-items:center;gap:14px 22px;margin:34px 0 0;padding:18px 0 0;border-top:1px solid rgba(0,0,0,.1);max-width:640px}
-.fx-hero-trust ul{list-style:none;display:grid;grid-template-columns:repeat(2,auto);gap:10px 0;margin:0;padding:0 0 0 22px;border-left:1px solid rgba(0,0,0,.12)}
-.fx-hero-trust li{display:flex;flex-direction:column;gap:3px;padding:0 22px 0 0;white-space:nowrap}
-.fx-hero-trust b{font-size:13px;font-weight:900;letter-spacing:.04em}
-.fx-hero-trust span{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--f-mute,#6b655e)}
+.fx-hero-trust ul{list-style:none;display:grid;grid-template-columns:repeat(3,auto);gap:14px 0;margin:0;padding:0}
+.fx-hero-trust li{display:flex;flex-direction:column;gap:3px;padding:0 26px 0 0;white-space:nowrap}
+.fx-hero-trust b{font-size:12.5px;font-weight:900;letter-spacing:.04em;color:#000}
+.fx-hero-trust span{font-size:13.5px;font-weight:600;letter-spacing:.02em;color:#2b2824}
 .fx-hero-proof{position:absolute;z-index:3;left:calc(38% + clamp(36px,4vw,70px));bottom:clamp(26px,4.5vh,48px);display:flex;align-items:center;gap:14px;
   padding:12px 20px 12px 12px;border-radius:60px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   color:#000;text-decoration:none;box-shadow:0 24px 50px -22px rgba(0,0,0,.55);transition:transform .45s var(--ease)}
@@ -244,29 +250,17 @@ html.mo .fx-hero.in .fx-hero-proof:hover{transform:translateY(-3px);transition-d
   .fx-hero-trust{flex-direction:column;align-items:stretch}
   .fx-hero-trust ul{grid-template-columns:1fr 1fr;gap:14px 16px;padding:0;border:0}
   .fx-hero-trust li{padding:0 0 0 12px;border-left:2px solid var(--cn-yellow)}
+  .fx-hero-trust li:nth-child(3n){order:1}   /* two columns: the four numbers first, then 80G and 12A */
 }
 @media (min-width:901px) and (max-width:1180px){
   .fx-hero-trust{max-width:calc(100% - 20px)}
   .fx-hero-trust{gap:14px}
-  .fx-hero-trust ul{grid-template-columns:auto auto;padding-left:14px}
+  .fx-hero-trust ul{grid-template-columns:auto auto}
   .fx-hero-trust li{padding-right:14px}
-  .fx-main > section .fx-hero-seal img{width:62px}
-  .fx-hero-trust li:nth-child(n+2){display:none}   /* the slanted film would cover the rest: the seal and 80G stay */
+  .fx-hero-trust li:nth-child(3n){display:none}   /* 80G and 12A step aside: the slanted film would cover them */
   .fx-hero-proof{right:96px}                     /* clear of the WhatsApp button */
 }
 
-/* the NGO Navigator "Diamond Verified" seal leads the trust row; it keeps its colours */
-.fx-hero-seal{display:flex;align-items:center;gap:12px;flex:none;color:#000;text-decoration:none}
-.fx-main > section .fx-hero-seal img{width:clamp(70px,6vw,86px);height:auto;display:block;filter:none !important;filter:drop-shadow(0 8px 14px rgba(20,60,140,.28)) !important;transition:transform .6s var(--ease)}
-.fx-hero-seal:hover img,.fx-hero-seal:focus-visible img{transform:rotate(-8deg) scale(1.08)}
-.fx-hero-seal:focus-visible{outline:3px solid var(--cn-yellow);outline-offset:4px}
-.fx-hero-seal span{display:flex;flex-direction:column;gap:3px;line-height:1.1}
-.fx-hero-seal b{font-size:13px;font-weight:900;letter-spacing:.02em;text-transform:uppercase}
-.fx-hero-seal small{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--f-mute,#6b655e)}
-html.mo .fx-hero .fx-hero-seal img{opacity:0;transform:scale(.5) rotate(-30deg)}
-html.mo .fx-hero.in .fx-hero-seal img{opacity:1;transform:none;transition:opacity .5s ease 1.45s,transform 1s cubic-bezier(.34,1.56,.64,1) 1.45s}
-html.mo .fx-hero.in .fx-hero-seal:hover img{transform:rotate(-8deg) scale(1.08);transition:transform .6s var(--ease)}
-@media (max-width:900px){ .fx-main > section .fx-hero-seal img{width:58px} }
 /* tablet: keep "Watch our story" clear of the slanted film */
 @media (min-width:901px) and (max-width:1180px){
   .fx-hero-ctas{gap:14px 16px}
@@ -305,32 +299,39 @@ html.mo .fx-hero.in .fx-hero-seal:hover img{transform:rotate(-8deg) scale(1.08);
 }
 @media (min-width:1081px) and (max-width:1180px){
   .h2-nav>ul>li>a,.h2-nav>ul>li>button{padding:10px 5px;font-size:11px;letter-spacing:.03em}
-  .h2-head .h2-donate{padding-left:16px;padding-right:16px}
 }
 
 /* ---------- footer: the programs, initiatives and concepts by name ---------- */
-/* programs, our initiatives and concepts on top, explore / get involved / contact under them; the logo stands beside both */
+/* programs, our initiatives and concepts on top, explore / get involved / contact under them; the logo map stands before both */
+.fx-foot-own{margin:0;max-width:290px}
+.fx-foot-own img{display:block;width:100%;height:auto}
+.fx-foot-own .fx-cglobe{max-width:none}
+.fx-foot-own .fx-cglobe canvas{left:49.61%;top:37.1%;width:11.42%}   /* the Earth turns inside the C */
+.fx-foot-own figcaption{margin-top:8px;font-size:12px;font-weight:700;text-align:center;color:#2E2C29}
 .fx-foot-more{border-top:1px solid var(--f-line);padding-top:clamp(26px,2.8vw,38px);position:relative}
 @media (min-width:1001px){
-  .fx-foot-brand{grid-row:span 2}
+  .fx-foot-own{grid-row:span 2}
   /* one unbroken line across the gaps */
   .fx-foot-more + .fx-foot-more::before{content:"";position:absolute;top:-1px;right:100%;width:clamp(24px,4vw,64px);border-top:1px solid var(--f-line)}
 }
 .fx-foot .fx-foot-work h2 a{color:#000;font-weight:800}
 .fx-foot .fx-foot-work h2 a::before{display:none}
 .fx-foot .fx-foot-work h2 a:hover{padding-left:0;text-decoration:underline;text-decoration-color:var(--cn-yellow);text-decoration-thickness:3px;text-underline-offset:6px}
-.fx-foot-work.programs ul{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(7,auto);grid-auto-flow:column;column-gap:16px}
+.fx-foot-work.programs ul{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,auto);grid-auto-flow:column;column-gap:16px}
+@media (max-width:1240px){ .fx-foot-work.programs ul{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(7,auto)} }
 @media (max-width:1000px){
-  .fx-foot-brand,.fx-foot-contact,.fx-foot-work.programs{grid-column:1 / -1}
-  .fx-foot-work.programs ul{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,auto)}
+  .fx-foot-contact{grid-column:1 / -1}
   nav.fx-foot-more + nav.fx-foot-more::before{content:"";position:absolute;top:-1px;right:100%;width:clamp(20px,4vw,64px);border-top:1px solid var(--f-line)}
 }
 @media (max-width:640px){
+  .fx-foot-own,.fx-foot-work.programs{grid-column:1 / -1}
+  .fx-foot-own{max-width:230px}
   .fx-foot-work.programs ul{grid-template-columns:1fr 1fr;grid-template-rows:repeat(7,auto);column-gap:20px}
 }
+.fx-foot-contact .soc svg{margin:0}
 /* the lists sit over the footer picture: darker names */
-.fx-foot nav a,.fx-foot-brand p,.fx-foot-contact address,.fx-foot-contact a{color:#2E2C29}
-.fx-foot-base,.fx-foot-base .certs{color:#45423E}
+.fx-foot nav a,.fx-foot-contact address,.fx-foot-contact a{color:#2E2C29}
+.fx-foot-base,.fx-foot-base .certs,.fx-foot .fx-city-by{color:#2E2C29;font-weight:600}
 
 /* ---------- the news line above the numbers ---------- */
 .fx-newsline{display:flex;align-items:stretch;background:#000;color:#fff;height:56px;overflow:hidden}
@@ -380,6 +381,57 @@ html.mo .fx-wall:not(.merged) .fx-wall-cyl .t{will-change:transform}
 .fx-init{padding-top:clamp(40px,4vw,58px);padding-bottom:clamp(36px,3.4vw,48px)}
 .fx-pg{padding-top:clamp(48px,5vw,72px);padding-bottom:clamp(44px,4.4vw,64px)}
 .fx-causes{padding-top:clamp(44px,4.6vw,66px);padding-bottom:clamp(44px,4.6vw,66px)}
+.fx-causes .fx-causes-head{margin-bottom:clamp(16px,2vw,28px)}
+.fx-causes .fx-80g{margin-top:4px}
+.fx-causes-side{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.fx-causes-nav{display:flex;gap:10px}
+.fx-causes-nav button{width:48px;height:48px;border-radius:50%;border:1.5px solid #000;background:none;color:#000;display:grid;place-items:center;cursor:pointer;transition:background .25s,color .25s}
+.fx-causes-nav button:enabled:hover{background:#000;color:var(--cn-yellow)}
+.fx-causes-nav button:focus-visible{outline:3px solid #000;outline-offset:3px}
+/* filtered: the few cards stand still under the heading, so the arrows rest */
+.fx-causes-nav.off{visibility:hidden}
+.fx-causes-nav button:disabled{cursor:default}
+.fx-causes-grid[data-still]{padding-left:var(--pad);padding-right:var(--pad)}
+.fx-causes .fx-topics{margin-top:0;margin-bottom:clamp(8px,1vw,14px)}
+.fx-causes .fx-topics button:hover{background:var(--cn-cream)}
+.fx-causes .fx-topics button.on{background:#000}
+/* the two buttons of a card: donate and share */
+.fx-dc .act{display:flex;align-items:center;gap:10px}
+.fx-dc .act .fx-dc-btn{padding:13px 18px 13px 20px;gap:10px;letter-spacing:.12em;white-space:nowrap}
+.fx-dc-share{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid #000;background:#fff;color:#000;display:grid;place-items:center;cursor:pointer;transition:background .25s,color .25s}
+.fx-dc-share:hover{background:#000;color:var(--cn-yellow)}
+.fx-dc-share:focus-visible{outline:3px solid #000;outline-offset:3px}
+@media (max-width:900px){ .fx-causes-nav.off{visibility:visible;opacity:.25} }   /* here they stay, pale, so nothing jumps */
+
+/* ---------- the share card: photo, name, QR code, social buttons, copy link (from the client's video) ---------- */
+.fx-sh{width:min(400px,calc(100vw - 28px));max-width:none;max-height:calc(100dvh - 28px);margin:auto;padding:0;border:0;border-radius:22px;background:#fff;color:#000;overflow:auto;overscroll-behavior:contain;font-family:var(--f-sans)}
+.fx-sh::backdrop{background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.fx-sh[open]{animation:fx-sh .45s var(--ease) both}
+@keyframes fx-sh{from{opacity:0;transform:translateY(26px) scale(.97)}}
+.fx-sh-in{position:relative;display:flex;flex-direction:column;align-items:center;padding:0 26px 26px;text-align:center}
+.fx-sh .ph{position:relative;align-self:stretch;height:200px;margin:0 -26px -34px}
+.fx-sh .ph img{display:block;width:100%;height:100%;object-fit:cover}
+.fx-sh .ph::after{content:"";position:absolute;inset:0 0 -2px;background:linear-gradient(180deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.8) 78%,#fff 96%)}
+.fx-sh-x{position:absolute;right:12px;top:12px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;cursor:pointer}
+.fx-sh-x:hover{background:var(--cn-yellow);color:#000}
+.fx-sh p{margin:0}
+.fx-sh .kind{position:relative;font-size:11.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.fx-sh h2{position:relative;margin:8px 0 0;font-size:21px;font-weight:900;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+.fx-sh .qr{display:block;width:184px;height:184px;margin:8px 0 0;background:#fff;fill:#000}
+.fx-sh .scan{font-size:13px;font-weight:800}
+.fx-sh .say{margin-top:10px;font-size:14px;line-height:1.5;color:var(--f-body)}
+.fx-sh .by{margin-top:16px;font-size:12.5px;font-weight:700;color:var(--f-body)}
+.fx-sh ul{list-style:none;display:flex;gap:12px;margin:10px 0 18px;padding:0}
+.fx-sh li a{width:46px;height:46px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;transition:background .25s,color .25s}
+.fx-sh li a:hover{background:var(--cn-yellow);color:#000}
+.fx-sh .copy{align-self:stretch;min-height:50px;display:flex;align-items:center;justify-content:center;gap:10px;border:2px solid #000;border-radius:999px;background:#fff;color:#000;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;transition:background .25s}
+.fx-sh .copy:hover,.fx-sh .copy.ok{background:var(--cn-yellow)}
+.fx-sh .url{margin-top:12px;font-size:13px;line-height:1.5}
+.fx-sh .url span{font-weight:700;overflow-wrap:anywhere;user-select:all}
+.fx-sh :is(a,button):focus-visible{outline:3px solid #000;outline-offset:3px}
+.fx-sh .fx-sh-x:focus-visible{outline-color:var(--cn-yellow)}
+@media (max-height:760px){ .fx-sh .ph{height:150px} .fx-sh .qr{width:160px;height:160px} }
+@media (prefers-reduced-motion:reduce){ .fx-sh[open]{animation:none} }
 .fx-reels{padding-top:clamp(44px,4.6vw,66px);padding-bottom:clamp(44px,4.6vw,66px)}
 .fx-yt{padding-top:clamp(48px,5vw,72px);padding-bottom:clamp(48px,5vw,72px)}
 /* the Change Makers photos are as tall as the founder's photo allows, with their names still hidden behind the yellow frame */
@@ -388,29 +440,19 @@ html.mo .fx-wall:not(.merged) .fx-wall-cyl .t{will-change:transform}
   .fx-cm{padding-top:calc((var(--fw) * 1.25 - var(--cw) * 1.25 - 70px) / 2)}   /* smaller photos, centred against the founder's */
 }
 
-/* ---------- under the hero: the C with the turning Earth, exactly as tall as the sentence beside it,
-   and on the right the logo on the world map. --ln is how many lines the sentence takes; all sizes
-   follow the letters (em), so the lines never break differently ---------- */
-.fx-founder .fx-fd-top{--ln:2;display:flex;align-items:center;font-size:clamp(19px,3.1vw,46px)}
+/* ---------- under the hero: the logo on the world map on the left, the sentence on the right ---------- */
+.fx-founder .fx-fd-top{display:flex;align-items:center;justify-content:space-between;gap:clamp(14px,4vw,60px);font-size:clamp(19px,3.4vw,50px)}
 .fx-fd-top blockquote{flex:none;margin:0}
 .fx-founder .fx-fd-top .big{max-width:none;margin:0;font-size:1em;line-height:1.14}
 .fx-fd-top .big em{display:table}
-.fx-cmark{position:relative;flex:none;height:calc(var(--ln) * 1.14em);aspect-ratio:3/4;margin-right:.5em}
-.fx-cmark svg{display:block;width:100%;height:100%;fill:#000}
-.fx-cmark canvas{position:absolute;left:67.4%;top:50%;width:56%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%}
-.fx-cglobe{position:relative;flex:0 1 400px;min-width:0;max-width:30vw;margin-left:auto}
+.fx-cglobe{position:relative;flex:0 1 400px;min-width:0;max-width:34vw}
 .fx-main > section .fx-cglobe img{display:block;width:100%;height:auto;filter:none !important}
 .fx-cglobe canvas{position:absolute;left:49.95%;top:39.3%;width:11.1%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%}
 @media (max-width:640px){
-  .fx-founder .fx-fd-top{--ln:3;font-size:3.4vw}
-  .fx-fd-top .big{width:12.4em}
+  .fx-founder .fx-fd-top{font-size:clamp(14px,4.5vw,26px)}
+  .fx-cglobe{flex:0 0 45%;max-width:none}
+  .fx-fd-top blockquote{flex:1 1 0;min-width:0}
   .fx-fd-top .big em{display:inline}
-  .fx-cglobe{max-width:none;flex:1 1 0;margin-left:14px}
-}
-@media (max-width:500px){
-  .fx-founder .fx-fd-top{--ln:4;font-size:max(12.5px,3.75vw)}
-  .fx-fd-top .big{width:8.6em}
-  .fx-cglobe{margin-left:6px}
 }
 
 .fx-work-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 40px}
@@ -464,32 +506,27 @@ html.mo .fx-cv-name > div{animation:fx-cv-in .5s var(--ease)}
 .fx-own ul{flex:1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1.6fr 1.5fr;align-items:center}
 .fx-own li{display:flex;align-items:center;justify-content:center;height:clamp(54px,5.4vw,78px);padding:0 clamp(10px,2vw,32px)}
 .fx-own li + li{border-left:1px solid var(--f-line)}
-.fx-main > section .fx-own img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;filter:none !important}
+/* black and white until you point at a logo; on phones, until the row reaches the middle of the screen */
+.fx-main > section .fx-own img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;filter:grayscale(1) contrast(1.25) !important;transition:filter .45s ease}
+@media (hover:hover){ .fx-main > section .fx-own li:hover img{filter:grayscale(0) contrast(1) !important} }
+@media (hover:none){ .fx-main > section .fx-own.in-focus img{filter:grayscale(0) contrast(1) !important} }
 @media (max-width:900px){ .fx-own{flex-direction:column;align-items:stretch;gap:14px} }
 @media (max-width:350px){ .fx-cm .fx-label{margin-left:20px;font-size:9.5px;letter-spacing:.06em} }
 
 /* ---------- the state buttons, and Join Change NGO beside them ---------- */
 .fx-dt-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;margin:0 0 clamp(26px,3vw,42px);padding:14px 0;border-top:1px solid var(--f-line);border-bottom:1px solid var(--f-line)}
 .fx-dt-states{display:flex;flex-wrap:wrap;gap:8px}
-.fx-dt-states button,.fx-dt-join{height:48px;padding:0 20px;border:2px solid #000;border-radius:0;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;transition:background .2s,color .2s}
+.fx-dt-states button,.fx-dt-join{height:48px;padding:0 24px;border:2px solid #000;border-radius:999px;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;transition:background .2s,color .2s}
 .fx-dt-states button{background:#fff;color:#000}
 .fx-dt-states button:hover{background:var(--cn-cream)}
 .fx-dt-states button.on{background:var(--cn-yellow)}
 .fx-dt-join{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:#000;color:#fff}
 .fx-dt-join:hover{background:var(--cn-yellow);color:#000}
-.fx-dt-bar button:focus-visible,.fx-dt-names button:focus-visible{outline:3px solid #000;outline-offset:3px}
-.fx-dt-names{list-style:none;margin:0;padding:0;align-self:start;columns:3;column-gap:clamp(18px,2.4vw,36px)}
-.fx-dt-names li{break-inside:avoid}
-.fx-dt-names button{width:100%;min-height:42px;padding:8px 10px;border:0;border-bottom:1px solid var(--f-line);background:none;font-family:inherit;font-size:15.5px;font-weight:600;line-height:1.25;text-align:left;color:#000;cursor:pointer;transition:background .2s}
-.fx-dt-names button:hover{background:var(--cn-cream)}
-.fx-dt-names button.on{background:#000;color:#fff}
-@media (min-width:901px){ .fx-dt-names + .fx-dt-card{align-self:start;position:sticky;top:110px} }
+.fx-dt-bar button:focus-visible{outline:3px solid #000;outline-offset:3px}
 @media (max-width:640px){
   .fx-dt-states{width:100%}
   .fx-dt-states button{flex:1 1 auto;padding:0 12px;font-size:14px}
   .fx-dt-join{width:100%}
-  .fx-dt-names{columns:2}
-  .fx-dt-names button{font-size:14.5px}
 }
 
 /* ---------- our people, district by district: the map, and the chosen district's card ---------- */
@@ -497,13 +534,13 @@ html.mo .fx-cv-name > div{animation:fx-cv-in .5s var(--ease)}
 .fx-dt-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:22px 40px}
 .fx-dt-pick{position:relative;display:block;width:min(340px,100%)}
 .fx-dt-pick span{display:block;margin-bottom:8px;font-size:13px;font-weight:700;color:var(--f-body)}
-.fx-dt-pick select{appearance:none;width:100%;height:52px;padding:0 48px 0 16px;border:2px solid #000;border-radius:0;background:#fff;font-family:inherit;font-size:16px;font-weight:700;color:#000;cursor:pointer;text-overflow:ellipsis}
+.fx-dt-pick select{appearance:none;width:100%;height:52px;padding:0 50px 0 22px;border:2px solid #000;border-radius:999px;background:#fff;font-family:inherit;font-size:16px;font-weight:700;color:#000;cursor:pointer;text-overflow:ellipsis}
 .fx-dt-pick select:focus-visible{outline:3px solid var(--cn-yellow);outline-offset:2px}
-.fx-dt-pick svg{position:absolute;right:16px;bottom:17px;pointer-events:none;color:#000}
+.fx-dt-pick svg{position:absolute;right:20px;bottom:17px;pointer-events:none;color:#000}
 .fx-dt-in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
-.fx-dt-map{position:relative;width:100%;max-width:720px;margin:0 auto}
+.fx-dt-map{position:relative;width:100%;max-width:min(720px,calc(var(--r,1.17) * 660px));margin:0 auto}   /* --r: the map's width to its height, so tall states stay on one screen */
 .fx-dt-map svg{display:block;width:100%;height:auto;overflow:visible}
-.fx-dt-map path{fill:#000;stroke:#fff;stroke-width:11;stroke-linejoin:round;cursor:pointer;transition:fill .25s}
+.fx-dt-map path{fill:#000;fill-rule:evenodd;stroke:#fff;stroke-width:11;stroke-linejoin:round;cursor:pointer;transition:fill .25s}
 .fx-dt-map path:hover{fill:#4a484c}
 .fx-dt-map path.on{fill:var(--cn-yellow)}
 .fx-dt-map path.edge{fill:none;stroke:#000;stroke-width:22;pointer-events:none}
@@ -540,10 +577,12 @@ html.mo .fx-cv-name > div{animation:fx-cv-in .5s var(--ease)}
 
 /* ---------- Vijayawada: the film of the city's places under the numbers ---------- */
 .fx-city{margin:0;background:#fff}
-.fx-city-film{position:relative;height:clamp(215px,34vw,620px);overflow:hidden;background:#000}
-.fx-main > section .fx-city-film video{filter:none !important;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.fx-city-film{--fade:clamp(84px,13vw,230px);position:relative;height:clamp(235px,36vw,650px);margin-top:calc(var(--fade) * -.2);overflow:hidden;background:#fff}
+/* the top of the film melts into the white page, with no hard line */
+.fx-city-film::before{content:"";position:absolute;left:0;right:0;top:-1px;height:var(--fade);z-index:1;pointer-events:none;background:linear-gradient(180deg,#fff 0%,#fff 6%,rgba(255,255,255,.95) 14%,rgba(255,255,255,.84) 27%,rgba(255,255,255,.62) 44%,rgba(255,255,255,.36) 62%,rgba(255,255,255,.14) 80%,rgba(255,255,255,0) 100%)}
+.fx-main > section .fx-city-film video{filter:none !important;display:block;width:100%;height:calc(100% - 4px);margin-top:4px;object-fit:cover;object-position:50% 50%}
 /* our logo as a see-through watermark: white letters with a soft dark glow (in the picture itself), so it reads on white sky and at night */
-.fx-main > section .fx-city-logo{position:absolute;right:calc(var(--f-edge) - 8px);top:clamp(6px,1.1vw,18px);z-index:1;width:clamp(124px,14.5vw,236px);height:auto;opacity:.72;filter:none !important;pointer-events:none}
+.fx-main > section .fx-city-logo{position:absolute;right:calc(var(--f-edge) - 8px);top:calc(var(--fade) * .8);z-index:1;width:clamp(124px,14.5vw,236px);height:auto;opacity:.72;filter:none !important;pointer-events:none}
 .fx-city-film button{position:absolute;right:var(--f-edge);bottom:clamp(14px,2.2vw,30px);z-index:2;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1.5px solid rgba(255,255,255,.8);border-radius:50%;background:rgba(0,0,0,.45);color:#fff;cursor:pointer}
 .fx-city-film button:hover{background:#f6d469;border-color:#f6d469;color:#000}
 .fx-city-film button:focus-visible{outline:3px solid #f6d469;outline-offset:3px}
@@ -557,7 +596,7 @@ html.mo .fx-cv-name > div{animation:fx-cv-in .5s var(--ease)}
 .fx-init-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;margin:0 0 clamp(20px,2.2vw,30px)}
 .fx-init-bar .fx-topics{margin-top:0;margin-bottom:0;justify-content:flex-end}
 .fx-kinds{display:flex;gap:8px;flex:none}
-.fx-kinds button{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border:2px solid #000;border-radius:0;background:#fff;color:#000;font-family:inherit;font-size:17px;font-weight:800;cursor:pointer;transition:background .2s}
+.fx-kinds button{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border:2px solid #000;border-radius:999px;background:#fff;color:#000;font-family:inherit;font-size:17px;font-weight:800;cursor:pointer;transition:background .2s}
 .fx-kinds button small{font-size:13px;font-weight:700;opacity:.65}
 .fx-kinds button:hover{background:var(--cn-cream)}
 .fx-kinds button.on{background:var(--cn-yellow)}

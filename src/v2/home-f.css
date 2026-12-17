@@ -299,7 +299,9 @@ body::after{display:none}
 .fx-causes-head h2{font-weight:900;text-transform:uppercase;font-size:clamp(32px,3.6vw,54px);line-height:.98;letter-spacing:-.02em}
 .fx-causes-head h2 em{display:block;font-style:normal;color:var(--f-ink)}
 .fx-causes-lede{margin:0;max-width:420px;font-size:16px;line-height:1.6;color:var(--f-body)}
-.fx-causes-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,1.8vw,28px)}
+/* a scrolling row, edge to edge (useDrift.ts moves it) */
+.fx-causes-grid{--pad:max(clamp(18px,3.4vw,48px),calc((100% - 1440px) / 2 + 48px));list-style:none;margin:0;padding:14px 0 50px;display:grid;grid-auto-flow:column;grid-auto-columns:clamp(270px,22vw,320px);gap:clamp(16px,1.8vw,28px);overflow-x:auto;scroll-padding:0 var(--pad);scrollbar-width:none}
+.fx-causes-grid::-webkit-scrollbar{display:none}
 .fx-dc{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--f-line);
   transition:transform .6s var(--ease),box-shadow .6s var(--ease),border-color .4s}
 .fx-dc:hover{transform:translateY(-10px);border-color:#000;box-shadow:0 30px 50px -30px rgba(0,0,0,.45)}
@@ -330,12 +332,8 @@ body::after{display:none}
 .fx-dc-btn:hover svg{transform:translateX(5px)}
 /* the Give Hope buttons are pills too */
 .fx-cta .fx-btn.white,.fx-cta .fx-btn.ghost{border-radius:999px}
-@media (max-width:1100px){ .fx-causes-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:560px){
-  .fx-causes-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;
-    margin:0 calc(var(--f-pad) * -1);padding:12px var(--f-pad) 18px;scroll-padding:0 var(--f-pad);scrollbar-width:none}
-  .fx-causes-grid::-webkit-scrollbar{display:none}
-  .fx-dc{scroll-snap-align:start}
+  .fx-causes-grid{grid-auto-columns:78vw;padding:12px 0 18px}
   .fx-dc:hover{transform:none}
 }
 
@@ -348,9 +346,7 @@ body::after{display:none}
 .fx-foot-big em{display:block;font-style:normal}
 .fx-foot-btns{display:flex;flex-wrap:wrap;gap:12px}
 .fx-dc-btn.ghost{background:transparent;box-shadow:inset 0 0 0 2px #000}
-.fx-foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:36px clamp(24px,4vw,64px);padding:clamp(40px,4.6vw,64px) 0}
-.fx-foot-brand .logo{height:52px;width:auto}
-.fx-foot-brand p{margin:18px 0 20px;max-width:340px;line-height:1.65;color:var(--f-body)}
+.fx-foot-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.1fr);gap:36px clamp(24px,4vw,64px);padding:clamp(40px,4.6vw,64px) 0}
 .fx-foot .soc{display:flex;gap:8px;list-style:none;margin:0 0 0 -10px;padding:0}
 .fx-foot .soc a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;transition:background .25s,color .25s,transform .35s var(--ease)}
 .fx-foot .soc a:hover{transform:translateY(-3px)}
@@ -371,7 +367,7 @@ body::after{display:none}
 @media (max-width:1000px){ .fx-foot-grid{grid-template-columns:1fr 1fr} }
 @media (max-width:560px){
   .fx-foot-grid{grid-template-columns:1fr 1fr;gap:34px 20px}
-  .fx-foot-brand,.fx-foot-contact{grid-column:1 / -1}
+  .fx-foot-contact{grid-column:1 / -1}
   .fx-foot-base{flex-direction:column;align-items:flex-start}
 }
 

@@ -64,7 +64,7 @@ export function useTouchColour() {
   useEffect(() => {
     const touch = window.matchMedia('(hover: none)')
     if (!touch.matches || !('IntersectionObserver' in window)) return
-    const els = document.querySelectorAll<HTMLElement>('main > section, .site-foot')
+    const els = document.querySelectorAll<HTMLElement>('main > section, .site-foot, .fx-own')
     const io = new IntersectionObserver(
       entries => entries.forEach(en => en.target.classList.toggle('in-focus', en.isIntersecting)),
       { rootMargin: '-25% 0px -25% 0px' }, // colour zone: the middle half of the screen

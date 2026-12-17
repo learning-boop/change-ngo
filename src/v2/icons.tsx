@@ -21,6 +21,8 @@ const P: Record<string, ReactNode> = {
   passport: <path d="M6 3.5h12v17H6Zm6 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM9 17h6" />,
   flask: <path d="M9.5 3.5h5m-4 0v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4A1.5 1.5 0 0 0 19 19l-5.5-9.5v-6M7.5 15h9" />,
   heart: <path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z" />,
+  /* donate: an open hand under a rupee coin */
+  donate: <><circle cx="13.6" cy="6.9" r="5.4" /><path strokeWidth="1.35" d="M11.6 4.5h4M11.6 6.6h4M11.6 4.5h1.1a2.1 2.1 0 0 1 0 4.2h-1.1l2.9 2" /><path d="M2.2 14.6v7M2.2 15.6h3.6c.9 0 1.7.3 2.4.8l1.1.8h3.5a1.5 1.5 0 0 1 0 3H9.4M14 18.3l5.2-2.5a1.55 1.55 0 0 1 1.5 2.7l-6 3.3c-.9.5-2 .6-3 .3l-4.4-1.2H2.2" /></>,
   handheart: <path d="M12 13.5s-4-2.4-4-5.3A2.2 2.2 0 0 1 12 7a2.2 2.2 0 0 1 4 1.2c0 2.9-4 5.3-4 5.3ZM3 15.5h3.5l3 2h4a1.5 1.5 0 0 0 0-3H11m2.5 2 5-2a1.5 1.5 0 0 1 1.5 2.5L14 20.5H6.5L3 19" />,
   search: <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm9 2-4-4" />,
   pin: <path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" />,
@@ -34,6 +36,9 @@ const P: Record<string, ReactNode> = {
   arrow: <path d="M5 12h14m-6-6 6 6-6 6" />,
   left: <path d="m14.5 5-7 7 7 7" />,
   right: <path d="m9.5 5 7 7-7 7" />,
+  check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
+  copy: <><path d="M9 9h11v11H9Z" /><path d="M15 9V4H4v11h5" /></>,
+  share: <><path d="m8.6 10.8 6.8-3.6M8.6 13.2l6.8 3.6" /><circle cx="6" cy="12" r="2.8" /><circle cx="18" cy="5.8" r="2.8" /><circle cx="18" cy="18.2" r="2.8" /></>,
   down: <path d="m6 9.5 6 6 6-6" />,
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,

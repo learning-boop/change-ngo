@@ -3,12 +3,14 @@ import { ABOUT_PAGE, Counter, HOME, LINKS, Logo, SOCIAL, STORY_VIDEO, img, inr, 
 import { I } from './icons'
 import { useFilmLoop } from './FilmHero'
 import LogoGlobe from './LogoGlobe'
+import { COPIES, useDrift } from './useDrift'
 import Inspiration from './Inspiration'
 import DistrictTeam from './DistrictTeam'
 import CityFilm, { FilmCredits } from './CityFilm'
 import { CATS, CAUSES, INIT_DESC, PROGRAMS, PROJECTS, type Cat, type Init } from './data'
 import { Cursor, LitWords, Words, canMove, useMotion } from './motion'
 import { DonateForm, openDonate } from './Donate'
+import { ShareCard, openShare, useSharedCause } from './Share'
 import { JoinForm } from './Join'
 
 /* ============================================================
@@ -138,7 +140,7 @@ export function Header({ open, setOpen, query, setQuery, base = '' }: { open: bo
           </button>
         </div>}
 
-        <a className="h2-btn h2-donate" data-magnet="" href={at(base, '#give-hope')} onClick={e => { e.preventDefault(); openDonate() }}>Donate Now <I n="heart" size={18} stroke={2.2} /></a>
+        <a className="h2-btn h2-donate" data-magnet="" href={at(base, '#give-hope')} aria-label="Donate now" title="Donate now" onClick={e => { e.preventDefault(); openDonate() }}><I n="donate" size={28} stroke={1.8} /></a>
         <button type="button" className="h2-icon-btn h2-menu" aria-expanded={open} aria-controls="h2-nav" aria-label="Menu" onClick={() => setOpen(!open)}>
           <I n={open ? 'close' : 'menu'} size={24} stroke={2} />
         </button>
@@ -148,7 +150,7 @@ export function Header({ open, setOpen, query, setQuery, base = '' }: { open: bo
 }
 
 /** The registrations under the hero buttons, in short (the full list is in the certifications section). */
-const HERO_TRUST = [['80G', 'Tax benefit'], ['12A', 'Registered'], ['NITI Aayog', 'DARPAN'], ['ISO 9001:2015', 'Certified']] as const
+const HERO_TRUST = [['Reg. No.', '54/2023 BK4'], ['CSR', 'CSR00059755'], ['80G', 'Tax benefit'], ['NITI Aayog', 'AP/2023/0379920'], ['ISO', '9001:2015'], ['12A', 'Registered']] as const
 
 /* ---------------- hero: words on paper, our film in a slanted frame ---------------- */
 function Hero({ watch }: { watch: () => void }) {
@@ -168,7 +170,7 @@ function Hero({ watch }: { watch: () => void }) {
         <span className="fx-rule" aria-hidden="true" />
         <p className="fx-lede">A people-first movement for a healthier, safer, more inclusive and compassionate society, working with communities across Andhra Pradesh.</p>
         <div className="fx-hero-ctas">
-          <button type="button" className="fx-btn red" data-magnet="" onClick={() => openDonate()}>Donate now <I n="heart" size={18} stroke={2.2} /></button>
+          <button type="button" className="fx-btn red" data-magnet="" onClick={() => openDonate()}>Donate now <I n="donate" size={22} stroke={1.9} /></button>
           {STORY_VIDEO
             ? (
               <button type="button" className="fx-watch" onClick={watch}>
@@ -179,10 +181,6 @@ function Hero({ watch }: { watch: () => void }) {
             : <a className="fx-watch" href="#initiatives">Explore our work</a>}
         </div>
         <div className="fx-hero-trust">
-          <a className="fx-hero-seal" href="#certifications" aria-label="Diamond Verified NGO, awarded by NGO Navigator. See our certifications">
-            <img src={img('ngo-navigator-diamond-shield')} alt="" width={470} height={480} />
-            <span><b>Diamond verified</b><small>NGO Navigator</small></span>
-          </a>
           <ul aria-label="Registrations">
             {HERO_TRUST.map(([k, v]) => <li key={k}><b>{k}</b><span>{v}</span></li>)}
           </ul>
@@ -287,11 +285,11 @@ function useTopic(clear?: () => void) {
   return [topic, setTopic] as const
 }
 
-/* ---------------- the programs and the projects, as slanted cards: Programs | Projects on the left, topics on the right ---------------- */
+/* ---------------- the programs and the projects, as slanted cards: Projects | Programs on the left, topics on the right ---------------- */
 type Kind = 'programs' | 'projects'
 const KINDS: Record<Kind, { name: string; items: Init[]; text: string }> = {
-  programs: { name: 'Programs', items: PROGRAMS, text: 'Our programs run all year round. Join as a volunteer, support as a donor, or bring one to your school, office or street.' },
   projects: { name: 'Projects', items: PROJECTS, text: 'Our projects across health, food, child welfare, education, women, justice, livelihoods and the environment.' },
+  programs: { name: 'Programs', items: PROGRAMS, text: 'Our programs run all year round. Join as a volunteer, support as a donor, or bring one to your school, office or street.' },
 }
 function Initiatives({ query, setQuery, openInit, openProg }: { query: string; setQuery: (v: string) => void; openInit: (k: number) => void; openProg: (k: number) => void }) {
   const q = query.trim().toLowerCase()
@@ -516,7 +514,6 @@ function Founder() {
           <blockquote className="reveal">
             <p className="big fx-lit"><LitWords t="Change is not a single act," /> <em><LitWords t="but a collective journey." /></em></p>
           </blockquote>
-          <LogoGlobe world />
         </div>
         <div className="fx-fd-stage">
           <div ref={show} className={`fx-fd-show${seen ? ' go' : ''}`} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}
@@ -943,8 +940,13 @@ function GiveHope() {
   )
 }
 
-/* ---------------- donation cards: causes you can give to today ---------------- */
+/* ---------------- donation cards: causes you can give to today, in a row that moves slowly by itself ---------------- */
+const CAUSE_TAGS = ['All', ...new Set(CAUSES.map(c => c.tag))]
 function Causes() {
+  const [tag, setTag] = useState('All')
+  const all = tag === 'All'
+  const list = all ? CAUSES : CAUSES.filter(c => c.tag === tag)
+  const row = useDrift<HTMLUListElement>(CAUSES.length, all)
   return (
     <section className="fx-causes" id="donate" aria-labelledby="ca-title">
       <div className="h2-wrap">
@@ -953,35 +955,58 @@ function Causes() {
             <p className="fx-label"><i aria-hidden="true" />Help &amp; donate</p>
             <h2 id="ca-title" className="fx-split fx-in"><Words t="Find a cause." /><em><Words t="Change a life." start={3} /></em></h2>
           </div>
-          <p className="fx-causes-lede">Pick a need that speaks to you. Every gift goes straight to the people and programmes behind it.</p>
+          <div className="fx-causes-side">
+            <p className="fx-causes-lede">Pick a need that speaks to you. Every gift goes straight to the people and programmes behind it.</p>
+            <div className={`fx-causes-nav${all ? '' : ' off'}`}>
+              <button type="button" aria-label="Previous cause" disabled={!all} onClick={() => row.go(-1)}><I n="left" size={20} stroke={2.2} /></button>
+              <button type="button" aria-label={row.paused ? 'Start the moving cards' : 'Stop the moving cards'} disabled={!all} onClick={row.toggle}>
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d={row.paused ? 'M8 5.5v13l11-6.5Z' : 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z'} fill="currentColor" /></svg>
+              </button>
+              <button type="button" aria-label="Next cause" disabled={!all} onClick={() => row.go(1)}><I n="right" size={20} stroke={2.2} /></button>
+            </div>
+          </div>
         </div>
-        <ul className="fx-causes-grid fx-in">
-          {CAUSES.map((c, k) => {
-            const pct = Math.round((c.raised / c.goal) * 100)
-            return (
-              <li key={c.title} className="fx-dc" style={{ '--i': k, '--pct': `${pct}%` } as CSSProperties}>
-                <div className="im">
-                  <img src={img(c.photo)} alt="" loading="lazy" style={c.pos ? { objectPosition: c.pos } : undefined} />
-                  <span className="tag"><I n={c.icon} size={15} stroke={2.2} />{c.tag}</span>
+        <div className="fx-topics" role="group" aria-label="Filter the causes by topic">
+          {CAUSE_TAGS.map(t => (
+            <button key={t} type="button" className={tag === t ? 'on' : ''} aria-pressed={tag === t} onClick={() => setTag(t)}>
+              {t}<small>{t === 'All' ? CAUSES.length : CAUSES.filter(c => c.tag === t).length}</small>
+            </button>
+          ))}
+        </div>
+      </div>
+      <ul ref={row.ref} className="fx-causes-grid fx-in" data-still={all ? undefined : ''}>
+        {Array.from({ length: all ? COPIES : 1 }, () => list).flat().map((c, n) => {
+          // the second set is the real one (the row starts there); the others only look the same
+          const k = n % list.length, set = Math.floor(n / list.length), copy = all && set !== 1
+          const pct = Math.round((c.raised / c.goal) * 100)
+          return (
+            <li key={`${tag}-${set}-${c.id}`} className="fx-dc" aria-hidden={copy || undefined} style={{ '--i': k, '--pct': `${pct}%` } as CSSProperties}>
+              <div className="im">
+                <img src={img(c.photo)} alt="" loading="lazy" style={c.pos ? { objectPosition: c.pos } : undefined} />
+                <span className="tag"><I n={c.icon} size={15} stroke={2.2} />{c.tag}</span>
+              </div>
+              <div className="bd">
+                <h3><span>{c.title}</span></h3>
+                <div className="bar" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={`${pct}% funded`}>
+                  <i /><b>{pct}%</b>
                 </div>
-                <div className="bd">
-                  <h3><span>{c.title}</span></h3>
-                  <div className="bar" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={`${pct}% funded`}>
-                    <i /><b>{pct}%</b>
-                  </div>
-                  <p className="nums">
-                    <span><small>Raised</small><b>₹<Counter to={c.raised} /></b></span>
-                    <span><small>Goal</small><b>{inr(c.goal)}</b></span>
-                  </p>
-                  <a className="fx-dc-btn" data-magnet="" href={GIVEHOPE_URL || '#donate'} {...ext(GIVEHOPE_URL)} aria-label={`Donate: ${c.title}`}
+                <p className="nums">
+                  <span><small>Raised</small><b>{copy ? inr(c.raised) : <>₹<Counter to={c.raised} /></>}</b></span>
+                  <span><small>Goal</small><b>{inr(c.goal)}</b></span>
+                </p>
+                <div className="act">
+                  <a className="fx-dc-btn" data-magnet="" href={GIVEHOPE_URL || '#donate'} {...ext(GIVEHOPE_URL)} aria-label={`Donate: ${c.title}`} tabIndex={copy ? -1 : undefined}
                     onClick={e => { if (!GIVEHOPE_URL) { e.preventDefault(); openDonate(c.title) } }}>
                     <span>Donate now</span><I n="arrow" size={18} stroke={2.2} />
                   </a>
+                  <button type="button" className="fx-dc-share" aria-haspopup="dialog" aria-label={`Share: ${c.title}`} title="Share" tabIndex={copy ? -1 : undefined} onClick={() => openShare(c)}><I n="share" size={19} stroke={2} /></button>
                 </div>
-              </li>
-            )
-          })}
-        </ul>
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+      <div className="h2-wrap">
         <p className="fx-80g"><I n="badge" size={18} stroke={2} />{TAX_LINE}</p>
       </div>
     </section>
@@ -1079,22 +1104,15 @@ export function Footer({ base = '' }: { base?: string }) {
             </figure>
           </div>
           <div className="fx-foot-btns">
-            <a className="fx-dc-btn" data-magnet="" href={at(base, '#donate')} onClick={e => { e.preventDefault(); openDonate() }}><span>Donate now</span><I n="heart" size={18} stroke={2.2} /></a>
+            <a className="fx-dc-btn" data-magnet="" href={at(base, '#donate')} onClick={e => { e.preventDefault(); openDonate() }}><span>Donate now</span><I n="donate" size={22} stroke={1.9} /></a>
             <a className="fx-dc-btn ghost" data-magnet="" href={LINKS.volunteer}><span>Volunteer</span><I n="arrow" size={18} stroke={2.2} /></a>
           </div>
         </div>
         <div className="fx-foot-grid">
-          <div className="fx-foot-brand">
-            <Logo className="logo" lazy />
-            <p>A people-first movement in Vijayawada for a healthier, safer, more inclusive and compassionate society.</p>
-            <ul className="soc">
-              {SOCIAL.map(([n, href, icon]) => (
-                <li key={n}><a href={href} target="_blank" rel="noopener noreferrer" aria-label={`Change NGO on ${n}`}>
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">{icon}</svg>
-                </a></li>
-              ))}
-            </ul>
-          </div>
+          <figure className="fx-foot-own">
+            <LogoGlobe foot />
+            <figcaption>Reg. No. 54/2023 BK4</figcaption>
+          </figure>
           {FOOT_WORK.map(([title, cls, all, items]) => (
             <nav key={title} className={`fx-foot-work ${cls}`} aria-label={title}>
               <h2><a href={at(base, all)}>{title}</a></h2>
@@ -1116,6 +1134,13 @@ export function Footer({ base = '' }: { base?: string }) {
             <address><I n="pin" size={20} stroke={1.8} /><span>30-20-31/A, Nehru Street, Sitaramapuram,<br />Vijayawada – 520004, Andhra Pradesh</span></address>
             <a href="mailto:info@change.ngo"><I n="mail" size={20} stroke={1.8} /><span>info@change.ngo</span></a>
             <a href="tel:08666666660"><I n="phone" size={20} stroke={1.8} /><span>0866 666 6660</span></a>
+            <ul className="soc">
+              {SOCIAL.map(([n, href, icon]) => (
+                <li key={n}><a href={href} target="_blank" rel="noopener noreferrer" aria-label={`Change NGO on ${n}`}>
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">{icon}</svg>
+                </a></li>
+              ))}
+            </ul>
           </div>
         </div>
         <div className="fx-foot-base">
@@ -1190,7 +1215,7 @@ function FilmModal({ film, close }: { film: Film | null; close: () => void }) {
 }
 
 /* ---------------- phone tab bar ---------------- */
-const TABS: [string, string, string][] = [['top', 'Home', 'home'], ['initiatives', 'Initiatives', 'grid'], ['give-hope', 'Donate', 'heart'], ['impact', 'Impact', 'chart']]
+const TABS: [string, string, string][] = [['top', 'Home', 'home'], ['initiatives', 'Initiatives', 'grid'], ['give-hope', 'Donate', 'donate'], ['impact', 'Impact', 'chart']]
 export function TabBar({ openMenu, base = '' }: { openMenu: () => void; base?: string }) {
   const [active, setActive] = useState('top')
   useEffect(() => {
@@ -1202,7 +1227,7 @@ export function TabBar({ openMenu, base = '' }: { openMenu: () => void; base?: s
   return (
     <div className="h2-tabbar" role="navigation" aria-label="Quick links">
       {TABS.map(([id, label, ic]) => id === 'give-hope' ? (
-        <a key={id} href={at(base, `#${id}`)} className="h2-tab donate" onClick={e => { e.preventDefault(); openDonate() }}><span className="disc"><I n={ic} size={26} stroke={2} /></span>{label}</a>
+        <a key={id} href={at(base, `#${id}`)} className="h2-tab donate" onClick={e => { e.preventDefault(); openDonate() }}><span className="disc"><I n={ic} size={32} stroke={1.8} /></span>{label}</a>
       ) : (
         <a key={id} href={id === 'top' && base ? HOME : at(base, `#${id}`)} className={`h2-tab${active === id ? ' on' : ''}`} aria-current={active === id ? 'true' : undefined}><I n={ic} size={22} stroke={2} />{label}</a>
       ))}
@@ -1223,6 +1248,7 @@ export default function Home() {
   useReveal()
   useTouchColour()   // phones: the section in the middle of the screen shows in colour
   useMotion()
+  useSharedCause()
   // arriving from another page with an address like /#i-wish: the page is drawn after the browser has looked
   // for that spot, so go there once everything is in place
   useEffect(() => {
@@ -1244,11 +1270,11 @@ export default function Home() {
         <Founder />
         <Certifications />
         <Numbers />
-        <DistrictTeam />
         <Initiatives query={query} setQuery={setQuery} openInit={setInitK} openProg={setProgK} />
         <Programmes open={setProgK} />
         <Causes />
         <GiveHope />
+        <DistrictTeam />
         <ImpactWall watch={() => setStory(true)} play={setFilm} />
         <Reels />
         <YouTube />
@@ -1259,6 +1285,7 @@ export default function Home() {
       <WhatsApp />
       <TabBar openMenu={() => setOpen(true)} />
       <DonateForm />
+      <ShareCard />
       <JoinForm />
       <StoryModal open={story} close={closeStory} />
       <InitModal items={PROJECTS} kind="Project" k={initK} setK={setInitK} />
