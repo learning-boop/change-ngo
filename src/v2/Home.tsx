@@ -3,7 +3,6 @@ import { ABOUT_PAGE, Counter, HOME, LINKS, Logo, SOCIAL, STORY_VIDEO, img, inr, 
 import { I } from './icons'
 import { useFilmLoop } from './FilmHero'
 import LogoGlobe from './LogoGlobe'
-import NavigatorCerts from './NavigatorCerts'
 import WorkPhotos from './WorkPhotos'
 import { CATS, CAUSES, INIT_DESC, PROGRAMS, PROJECTS, type Cat, type Init } from './data'
 import { Cursor, LitWords, Words, canMove, useMotion } from './motion'
@@ -495,15 +494,15 @@ function Founder() {
                   </div>
                 ))}
               </div>
+              <div className="fx-fd-dots" role="group" aria-label="Choose a founder">
+                {FOUNDERS.map((x, n) => (
+                  <button key={x.name} type="button" className={n === k ? 'on' : ''} aria-pressed={n === k} aria-label={x.name}
+                    onClick={() => setK(n)} style={{ '--t': `${FD_EVERY}ms` } as CSSProperties}><i /></button>
+                ))}
+              </div>
             </figure>
             <p className="who fx-fd-who" aria-live="polite"><b key={f.name}>{f.name}</b><span>{f.role}, Change NGO</span></p>
             <a className="fx-link light" href={`${ABOUT_PAGE}#founders`}>Meet our founders <I n="arrow" size={18} stroke={2.2} /></a>
-            <div className="fx-fd-dots" role="group" aria-label="Choose a founder">
-              {FOUNDERS.map((x, n) => (
-                <button key={x.name} type="button" className={n === k ? 'on' : ''} aria-pressed={n === k} aria-label={x.name}
-                  onClick={() => setK(n)} style={{ '--t': `${FD_EVERY}ms` } as CSSProperties}><i /></button>
-              ))}
-            </div>
           </div>
           <ChangeMakers />
         </div>
@@ -1190,7 +1189,6 @@ export default function Home() {
         <ImpactWall watch={() => setStory(true)} play={setFilm} />
         <Reels />
         <YouTube />
-        <NavigatorCerts />
         <WorkPhotos open={(kind, k) => (kind === 'program' ? setProgK(k) : setInitK(k))} />
       </main>
       <Footer />
