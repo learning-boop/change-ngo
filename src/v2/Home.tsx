@@ -501,9 +501,7 @@ function Founder() {
             <div className="fx-fd-dots" role="group" aria-label="Choose a founder">
               {FOUNDERS.map((x, n) => (
                 <button key={x.name} type="button" className={n === k ? 'on' : ''} aria-pressed={n === k} aria-label={x.name}
-                  onClick={() => setK(n)} style={{ '--t': `${FD_EVERY}ms` } as CSSProperties}>
-                  <span className="box"><img src={img(x.photo)} alt="" loading="lazy" style={{ objectPosition: x.pos }} /></span><i />
-                </button>
+                  onClick={() => setK(n)} style={{ '--t': `${FD_EVERY}ms` } as CSSProperties}><i /></button>
               ))}
             </div>
           </div>
@@ -577,6 +575,7 @@ function ImpactWall({ watch, play }: { watch: () => void; play: (f: Film) => voi
     // the wall turns slowly by itself; as the scroll joins the tiles, it settles on a whole number of columns
     const tiles = [...el.querySelectorAll<HTMLElement>('.fx-wall-cyl .t')]
     let turn = 0, flat = 0, spin = 0, pace = 0, then = 0, seen = false, hover = false
+    let held = false, slid = false, x0 = 0, xt = 0, per = 1   // sliding the wall by hand
     const place = () => {
       const whole = Math.round(turn), at = turn + (whole - turn) * flat
       tiles.forEach((t, k) => {
@@ -593,18 +592,58 @@ function ImpactWall({ watch, play }: { watch: () => void; play: (f: Film) => voi
       const dt = then ? Math.min(0.05, (now - then) / 1000) : 0
       then = now
       const want = still.current || el.querySelector('.fx-wall-cyl :focus-visible') ? 0 : hover ? WALL_PACE * 0.3 : WALL_PACE
-      pace += (want - pace) * Math.min(1, dt * 4)
-      turn = (turn + pace * dt) % W_COLS
-      if (pace > 0.0005) place()
+      if (!held) {
+        pace += (want - pace) * Math.min(1, dt * (Math.abs(pace) > 0.3 ? 2.2 : 4))   // a flick runs on a little, then slows
+        turn = (turn + pace * dt) % W_COLS
+        if (Math.abs(pace) > 0.0005) place()
+      }
       spin = requestAnimationFrame(step)
     }
     const go = () => { if (!spin && seen && flat === 0 && canMove()) spin = requestAnimationFrame(step) }
     const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; go() })
     io.observe(tr)
     const cyl = el.querySelector('.fx-wall-cyl')!
+    const view = el.querySelector('.fx-wall-view')!   // the whole wall, with the gaps between the pictures
     const over = (e: Event) => { hover = (e as PointerEvent).pointerType === 'mouse' }, out = () => { hover = false }
     cyl.addEventListener('pointerover', over)
     cyl.addEventListener('pointerout', out)
+    // swipe or drag the pictures sideways and the wall follows; up and down still scrolls the page
+    const down = (ev: Event) => {
+      const e = ev as PointerEvent
+      slid = false
+      if (flat > 0 || !e.isPrimary || e.button) return
+      const mid = tiles.filter((_, k) => TILES[k].r === 0).map(t => t.getBoundingClientRect()).map(b => b.left + b.width / 2)
+        .sort((a, b) => Math.abs(a - window.innerWidth / 2) - Math.abs(b - window.innerWidth / 2))
+      per = Math.max(60, Math.abs(mid[0] - mid[1]))   // how many pixels make one card
+      held = true; x0 = e.clientX; xt = e.timeStamp
+    }
+    const move = (ev: Event) => {
+      if (!held) return
+      const e = ev as PointerEvent, dx = e.clientX - x0
+      if (!slid) {
+        if (Math.abs(dx) < 7) return
+        slid = true
+        view.setPointerCapture(e.pointerId)
+      }
+      const by = -dx / per, dt = Math.max(1, e.timeStamp - xt) / 1000
+      turn = (turn + by) % W_COLS
+      pace = pace * 0.6 + Math.max(-5, Math.min(5, by / dt)) * 0.4
+      x0 = e.clientX; xt = e.timeStamp
+      place()
+    }
+    const up = (ev: Event) => {
+      if (held && slid && ev.timeStamp - xt > 90) pace = 0   // stopped before letting go: no flick
+      held = false
+    }
+    const noClick = (e: Event) => { if (slid && (e as MouseEvent).detail) { e.stopPropagation(); e.preventDefault(); slid = false } }
+    const noDrag = (e: Event) => e.preventDefault()
+    view.addEventListener('pointerdown', down)
+    view.addEventListener('pointermove', move)
+    view.addEventListener('pointerup', up)
+    view.addEventListener('pointercancel', up)
+    window.addEventListener('pointerup', up)
+    view.addEventListener('click', noClick, true)
+    view.addEventListener('dragstart', noDrag)
     const on = () => {
       if (raf) return
       raf = requestAnimationFrame(() => {
@@ -630,6 +669,9 @@ function ImpactWall({ watch, play }: { watch: () => void; play: (f: Film) => voi
       window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf)
       io.disconnect(); cancelAnimationFrame(spin)
       cyl.removeEventListener('pointerover', over); cyl.removeEventListener('pointerout', out)
+      view.removeEventListener('pointerdown', down); view.removeEventListener('pointermove', move)
+      view.removeEventListener('pointerup', up); view.removeEventListener('pointercancel', up); window.removeEventListener('pointerup', up)
+      view.removeEventListener('click', noClick, true); view.removeEventListener('dragstart', noDrag)
     }
   }, [])
   const st = idx >= 0 ? WALL_STORIES[idx] : null
@@ -684,7 +726,7 @@ function ImpactWall({ watch, play }: { watch: () => void; play: (f: Film) => voi
             <div className="fx-wall-cap" key={idx} aria-hidden="true">
               <p className="fx-label light"><i />{st ? `${st.tag} · ${String(idx + 1).padStart(2, '0')} / ${String(WALL_STORIES.length).padStart(2, '0')}` : 'Impact stories'}</p>
               <h3>{st ? st.title : 'Stories from the field'}</h3>
-              <p>{st ? st.line : 'Tap any picture to turn it over and play its film, or scroll to step inside the stories.'}</p>
+              <p>{st ? st.line : 'Slide the pictures sideways, tap one to see its film, or scroll for the stories.'}</p>
             </div>
             <h2 id="wl-title" className="fx-sr">Impact stories</h2>
             <ul className="fx-sr">{WALL_STORIES.map(w => <li key={w.title}>{w.tag}: {w.title}. {w.line}</li>)}</ul>

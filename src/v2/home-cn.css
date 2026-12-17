@@ -133,15 +133,10 @@ html.mo .fx-watch .disc::after{border-color:var(--cn-yellow)}
   transform:rotate(-6deg);transform-origin:0 100%;white-space:nowrap;text-shadow:0 2px 14px rgba(0,0,0,.5);pointer-events:none;clip-path:inset(-40% 100% -40% -10%)}
 .fx-fd-slide.on .fx-fd-sig{clip-path:inset(-40% -10% -40% -10%);transition:clip-path 1.6s cubic-bezier(.6,.1,.3,1) .5s}
 .fx-fd-dots{display:flex;gap:clamp(12px,1.2vw,18px);margin:28px 0 0}
-.fx-fd-dots button{appearance:none;border:0;background:none;padding:0;cursor:pointer;width:var(--tw)}
-/* three small boxes in a row under the founders link, one per founder: the one on show is outlined, the others wait a little faded */
-.fx-fd-dots .box{display:block;aspect-ratio:4/5;overflow:hidden;background:#111;outline:2px solid transparent;outline-offset:3px;margin-bottom:9px;transition:outline-color .3s ease}
-.fx-fd-dots .box img{width:100%;height:100%;object-fit:cover;display:block;opacity:.55;transition:opacity .3s ease,transform .5s var(--ease)}
-.fx-fd-dots button:hover .box img,.fx-fd-dots .on .box img{opacity:1}
-.fx-fd-dots button:hover .box img{transform:scale(1.06)}
-.fx-fd-dots .on .box{outline-color:#000}
-.fx-fd-dots button:focus-visible{outline:none}
-.fx-fd-dots button:focus-visible .box{outline-color:var(--cn-yellow)}
+.fx-fd-dots button{appearance:none;border:0;background:none;padding:14px 0;cursor:pointer;width:var(--tw)}
+/* three thin lines under the founders link, one per founder: the one on show fills up, and pressing a line shows that founder */
+.fx-fd-dots button:hover i{background:rgba(0,0,0,.4)}
+.fx-fd-dots button:focus-visible{outline:2px solid #000;outline-offset:2px}
 .fx-fd-dots i{display:block;height:3px;background:rgba(0,0,0,.14);position:relative;overflow:hidden}
 .fx-fd-dots i::after{content:"";position:absolute;inset:0;background:#000;transform:scaleX(0);transform-origin:0 50%}
 .fx-fd-dots .on i::after{transform:scaleX(1);transition:transform var(--t,4.5s) linear}
@@ -181,7 +176,7 @@ html.mo .fx-watch .disc::after{border-color:var(--cn-yellow)}
 html:not(.mo) .fx-cm-grp + .fx-cm-grp{display:none}
 html:not(.mo) .fx-cm-view{overflow-x:auto}
 @media (max-width:900px){
-  .fx-fd-stage{grid-template-columns:1fr;--cw:clamp(210px,58vw,300px)}
+  .fx-fd-stage{grid-template-columns:1fr;--cw:clamp(176px,49vw,255px)}
   .fx-fd-stage{--tw:78px}
   .fx-fd-show .fx-fd-who{margin-top:30px}
   .fx-fd-show{max-width:min(380px,calc(100% - 16px))}
@@ -367,7 +362,7 @@ html.mo .fx-wall:not(.merged) .fx-wall-cyl .t{will-change:transform}
 .fx-founder{padding:clamp(32px,3vw,46px) 0 clamp(36px,3.4vw,50px)}
 .fx-founder .fx-fd-top{margin-bottom:clamp(26px,2.4vw,36px)}
 .fx-fd-show .fx-fd-who{margin:40px 0 8px}
-.fx-fd-dots{margin-top:14px}
+.fx-fd-dots{margin-top:0}
 .fx-certs{padding-top:clamp(36px,3.6vw,52px);padding-bottom:clamp(36px,3.4vw,48px)}
 .fx-init{padding-top:clamp(40px,4vw,58px);padding-bottom:clamp(36px,3.4vw,48px)}
 .fx-pg{padding-top:clamp(48px,5vw,72px);padding-bottom:clamp(44px,4.4vw,64px)}
@@ -376,7 +371,7 @@ html.mo .fx-wall:not(.merged) .fx-wall-cyl .t{will-change:transform}
 .fx-yt{padding-top:clamp(48px,5vw,72px);padding-bottom:clamp(48px,5vw,72px)}
 /* the Change Makers photos are as tall as the founder's photo allows, with their names still hidden behind the yellow frame */
 @media (min-width:901px){
-  .fx-fd-stage{--cw:calc(var(--fw) - 46px);--tw:calc(var(--fw) * .2)}
+  .fx-fd-stage{--cw:calc(var(--fw) * .77);--tw:calc(var(--fw) * .2)}
 }
 
 /* ---------- under the hero: the C of the logo with the Earth turning in it, beside the quote ---------- */

@@ -541,10 +541,21 @@ html.mo .fx-wall-cap>:nth-child(3){animation-delay:.12s}
 .fx-wall-cue i{width:1px;height:18px;background:rgba(255,255,255,.6)}
 .fx-wall .fx-gal{margin-top:0;padding:clamp(28px,3vw,44px) 0}
 @media (max-width:1180px){ .fx-wall-pin{--persp:520px;--R:820px;--tw:330px;--th:225px;--tg:16px} }
+@media (min-width:761px) and (max-width:1180px) and (orientation:portrait){   /* a tablet held upright: taller pictures, so no empty band above them */
+  .fx-wall-pin{--persp:820px;--th:33vh;--wall-top:33%}
+  .fx-wall-view{perspective-origin:50% 33%}
+  .fx-wall .t .bk{--th:225px}
+  .fx-wall-btns{flex-direction:column;align-items:flex-end}
+  .fx-wall-side{right:calc(var(--f-pad,24px) + 62px)}   /* clear of the WhatsApp button */
+  .fx-wall-cue{display:none}
+}
 @media (max-width:760px){
-  .fx-wall-pin{--persp:420px;--R:620px;--tw:230px;--th:160px;--tg:12px;--wall-top:27%}
-  .fx-wall-floor{height:44vh}
-  .fx-wall-viewer{height:20vh;bottom:auto;top:34vh;opacity:calc(1 - var(--merge) * 1.4)}   /* on phones the figure steps aside for the stories */
+  .fx-wall-pin{--persp:620px;--R:620px;--tw:230px;--tg:12px;
+    --th:clamp(120px,60vh - 252px,280px);--wall-top:calc(50vh - 180px)}   /* the pictures fill the space above the words, whatever the phone's height */
+  .fx-wall-view{perspective-origin:50% var(--wall-top)}
+  .fx-wall .t .bk{--th:170px}
+  .fx-wall-floor{height:372px}
+  .fx-wall-viewer{height:20vh;bottom:auto;top:calc(80vh - 372px);opacity:calc(1 - var(--merge) * 1.4)}   /* on phones the figure steps aside for the stories */
   .fx-wall-cap{left:20px;right:20px;max-width:none;bottom:calc(212px + env(safe-area-inset-bottom,0px))}
   .fx-wall-cap h3{font-size:30px}
   .fx-wall-cap p:last-child{font-size:15px}
@@ -676,7 +687,9 @@ html:not(.mo) .fx-pg-in{transform:none;filter:none}
 
 /* ---------- the wall tiles are stills from our YouTube films: click one to play it ---------- */
 .fx-wall .t{padding:0;border:0;font:inherit;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.fx-wall-view .t{pointer-events:auto}
+.fx-wall:not(.merged) .fx-wall-view{pointer-events:auto;touch-action:pan-y;cursor:grab}
+.fx-wall-cyl{pointer-events:none}   /* it stands in front of the pictures, so it must let clicks through */
+.fx-wall-view .t{pointer-events:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .fx-wall.merged .fx-wall-view .t{pointer-events:none}
 .fx-wall-full,.fx-wall-ui{pointer-events:none}
 .fx-wall-ui .fx-wall-side,.fx-wall-ui .fx-wall-side *{pointer-events:auto}
