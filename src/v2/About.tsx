@@ -21,7 +21,7 @@ const FOUNDER_WORDS: Record<string, { label: string; text: string; quote?: boole
   'M. Chandra Sekhar': { label: 'Founder',
     text: 'One of the three founders who started Change NGO in 2023, helping the work reach further, so that more families in need find care close to home.' },
 }
-const FOUNDER_ORDER = ['M. Sri Hari Krishna', 'M. Tirumala Rao', 'M. Chandra Sekhar']
+const FOUNDER_ORDER = ['M. Tirumala Rao', 'M. Sri Hari Krishna', 'M. Chandra Sekhar']
 
 const VALUES: [string, string, string][] = [
   ['Our vision', 'A better, safer and more equitable society, especially for those in need.', 'guiding-children'],
@@ -197,7 +197,7 @@ function Founders() {
         <div className="ab2-fs-card">
           {list.map((f, n) => (
             <article key={f.name} className={`ab2-fs-say${n === k ? ' on' : ''}`} aria-hidden={n !== k}>
-              <p className="ab2-fs-label">{f.label}</p>
+              <p className="ab2-fs-label">{f.label} · {f.country}</p>
               <h3>{f.name}</h3>
               {f.quote ? <span className="ab2-fs-mark" aria-hidden="true">”</span> : <span className="ab2-fs-gap" aria-hidden="true" />}
               <p className="ab2-fs-text">

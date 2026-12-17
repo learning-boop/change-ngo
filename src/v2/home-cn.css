@@ -134,15 +134,21 @@ html.mo .fx-watch .disc::after{border-color:var(--cn-yellow)}
 .fx-fd-slide.on .fx-fd-sig{clip-path:inset(-40% -10% -40% -10%);transition:clip-path 1.6s cubic-bezier(.6,.1,.3,1) .5s}
 /* three thin lines standing left of the founder's photo, at the same slant, one per founder: the one on show fills
    from the top, and pressing a line shows that founder */
-.fx-fd-dots{position:absolute;z-index:3;left:calc(var(--rail) * -1);top:0;bottom:0;width:24px;display:flex;flex-direction:column;gap:10px;transform:skewX(-5.48deg);transform-origin:0 100%}
+.fx-fd-dots{position:absolute;z-index:3;left:calc(var(--lines) * -1);top:0;bottom:0;width:24px;display:flex;flex-direction:column;gap:10px;transform:skewX(-5.48deg);transform-origin:0 100%}
+.fx-fd-meet{position:absolute;z-index:3;left:calc(var(--rail) * -1);top:0;bottom:0;display:flex;align-items:flex-end;color:#000;text-decoration:none;transform:skewX(-5.48deg);transform-origin:0 100%}
+.fx-fd-meet span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:var(--meet);font-weight:900;line-height:1;letter-spacing:.01em;text-transform:uppercase}
+.fx-fd-meet:hover span{text-decoration:underline;text-decoration-color:var(--cn-yellow);text-decoration-thickness:.16em;text-underline-offset:.12em}
+.fx-fd-meet:focus-visible{outline:2px solid #000;outline-offset:3px}
 .fx-fd-dots button{appearance:none;border:0;background:none;padding:0 10px;cursor:pointer;width:100%;flex:1}
 .fx-fd-dots button:hover i{background:rgba(0,0,0,.4)}
 .fx-fd-dots button:focus-visible{outline:2px solid #000;outline-offset:-1px}
 .fx-fd-dots i{display:block;width:4px;height:100%;background:rgba(0,0,0,.14);position:relative;overflow:hidden}
 .fx-fd-dots i::after{content:"";position:absolute;inset:0;background:#000;transform:scaleY(0);transform-origin:50% 0}
-.fx-fd-dots .on i::after{transform:scaleY(1);transition:transform var(--t,4.5s) linear}
+.fx-fd-show.go .fx-fd-dots .on i::after{transform:scaleY(1);transition:transform var(--t,4.5s) linear}
 .fx-fd-show:hover .fx-fd-dots .on i::after,.fx-fd-show:focus-within .fx-fd-dots .on i::after{transition:none}
 .fx-fd-who{margin:44px 0 22px}
+.fx-founder .fx-fd-who span{display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:5px 8px}
+.fx-fd-who em{padding:4px 7px;background:var(--cn-yellow);color:#000;font-style:normal;font-weight:800;letter-spacing:.1em;line-height:1}
 .fx-fd-who b{display:block;animation:fd-name .6s var(--ease) both}
 @keyframes fd-name{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){ .fx-fd-sig{clip-path:none} .fx-fd-slide img{transform:none} }
@@ -152,7 +158,9 @@ html.mo .fx-watch .disc::after{border-color:var(--cn-yellow)}
 .fx-founder .fx-fd-top{margin:0 0 clamp(48px,5.4vw,80px)}
 .fx-fd-top .big{max-width:1000px}
 .fx-fd-stage{--fw:clamp(260px,28vw,400px);--cw:calc(var(--fw) * .8);
-  --rail:34px;   /* room for the three lines left of the photo */
+  --lines:34px;   /* room for the three lines left of the photo */
+  --meet:calc(var(--fw) * .08);   /* size of the upright "Meet our founders", left of the lines */
+  --rail:calc(var(--lines) + var(--meet) * 1.3);
   display:grid;grid-template-columns:calc(var(--fw) + var(--rail)) minmax(0,1fr);align-items:start}
 /* the big photo, then the name and the link under it */
 /* layers, back to front: the sliding photos, the yellow frame, the founder's photo, so the photos go under the yellow */
@@ -177,12 +185,22 @@ html.mo .fx-watch .disc::after{border-color:var(--cn-yellow)}
 html:not(.mo) .fx-cm-grp + .fx-cm-grp{display:none}
 html:not(.mo) .fx-cm-view{overflow-x:auto}
 @media (max-width:900px){
-  .fx-fd-stage{grid-template-columns:1fr;--cw:clamp(176px,49vw,255px)}
-  .fx-fd-show .fx-fd-who{margin-top:30px}
-  .fx-fd-show{max-width:min(380px,calc(100% - 16px))}
-  .fx-cm{padding-top:40px}
-  .fx-cm .fx-label{margin-left:0}
-  .fx-cm-view{margin:0 calc(var(--f-pad,20px) * -1);padding-left:var(--f-pad,20px)}
+  /* tablets and phones: the photo stays on the left, the Change Makers slide in beside it, up to its yellow frame */
+  .fx-fd-stage{--fw:clamp(130px,39vw,330px);--lines:26px;--cw:calc(var(--fw) * .68)}
+  .fx-fd-show .fx-fd-who{margin-top:30px;width:max-content;white-space:nowrap}   /* one line each, so the page keeps its height as founders change */
+  .fx-founder .fx-fd-who span{flex-wrap:nowrap}
+  .fx-fd-dots{width:20px}
+  .fx-fd-dots button{padding:0 8px}
+  .fx-fd-sig{font-size:calc(var(--fw) * .098);left:12%;right:6%}
+  .fx-cm .fx-label{margin-left:34px;height:30px}
+  .fx-cm-view{margin:0 calc(var(--f-pad,20px) * -1) 0 calc(var(--fw) * -.12 + 16px);padding-left:calc(var(--fw) * .12 + 18px)}
+}
+@media (max-width:560px){
+  .fx-founder .fx-fd-who b{font-size:13px;letter-spacing:.08em;line-height:1.3}
+  .fx-founder .fx-fd-who span{font-size:11px;letter-spacing:.06em;line-height:1.4}
+  .fx-cm .fx-label{margin-left:24px;font-size:11px;letter-spacing:.12em;white-space:nowrap}
+  .fx-cm .fx-label i{display:none}
+  .fx-cm-card b{font-size:11px;letter-spacing:.1em}
 }
 
 /* ---------- hero: a wider, calmer column; Donate first; registrations under the buttons; an impact card on the film ---------- */
@@ -370,7 +388,8 @@ html.mo .fx-wall:not(.merged) .fx-wall-cyl .t{will-change:transform}
 .fx-yt{padding-top:clamp(48px,5vw,72px);padding-bottom:clamp(48px,5vw,72px)}
 /* the Change Makers photos are as tall as the founder's photo allows, with their names still hidden behind the yellow frame */
 @media (min-width:901px){
-  .fx-fd-stage{--cw:calc(var(--fw) * .77)}
+  .fx-fd-stage{--cw:calc(var(--fw) * .64)}
+  .fx-cm{padding-top:calc((var(--fw) * 1.25 - var(--cw) * 1.25 - 70px) / 2)}   /* smaller photos, centred against the founder's */
 }
 
 /* ---------- under the hero: the C of the logo with the Earth turning in it, beside the quote ---------- */
@@ -426,3 +445,61 @@ html.mo .fx-cv-name > div{animation:fx-cv-in .5s var(--ease)}
   .fx-cv-name > div{min-height:4.9em}
 }
 .fx-init.all .fx-init-head{padding-left:0;padding-right:0}
+
+/* ---------- our own initiatives, with their logos, under the founders ---------- */
+.fx-own{display:flex;align-items:center;gap:clamp(20px,4vw,64px);margin-top:clamp(22px,2.4vw,34px);padding-top:clamp(20px,2vw,28px);border-top:1px solid var(--f-line)}
+.fx-own h3{flex:none;margin:0;font-size:clamp(20px,1.9vw,28px);font-weight:900;line-height:1.05;letter-spacing:-.01em;text-transform:uppercase;color:#000}
+.fx-own ul{flex:1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1.6fr 1.5fr;align-items:center}
+.fx-own li{display:flex;align-items:center;justify-content:center;height:clamp(54px,5.4vw,78px);padding:0 clamp(10px,2vw,32px)}
+.fx-own li + li{border-left:1px solid var(--f-line)}
+.fx-main > section .fx-own img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;filter:none !important}
+@media (max-width:900px){ .fx-own{flex-direction:column;align-items:stretch;gap:14px} }
+@media (max-width:350px){ .fx-cm .fx-label{margin-left:20px;font-size:9.5px;letter-spacing:.06em} }
+
+/* ---------- our people, district by district: the map, and the chosen district's card ---------- */
+.fx-dt{background:#fff;padding:clamp(44px,4.6vw,66px) 0 clamp(40px,4vw,58px)}
+.fx-dt-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:22px 40px}
+.fx-dt-pick{position:relative;display:block;width:min(340px,100%)}
+.fx-dt-pick span{display:block;margin-bottom:8px;font-size:13px;font-weight:700;color:var(--f-body)}
+.fx-dt-pick select{appearance:none;width:100%;height:52px;padding:0 48px 0 16px;border:2px solid #000;border-radius:0;background:#fff;font-family:inherit;font-size:16px;font-weight:700;color:#000;cursor:pointer;text-overflow:ellipsis}
+.fx-dt-pick select:focus-visible{outline:3px solid var(--cn-yellow);outline-offset:2px}
+.fx-dt-pick svg{position:absolute;right:16px;bottom:17px;pointer-events:none;color:#000}
+.fx-dt-in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.fx-dt-map{position:relative;width:100%;max-width:720px;margin:0 auto}
+.fx-dt-map svg{display:block;width:100%;height:auto;overflow:visible}
+.fx-dt-map path{fill:#000;stroke:#fff;stroke-width:11;stroke-linejoin:round;cursor:pointer;transition:fill .25s}
+.fx-dt-map path:hover{fill:#4a484c}
+.fx-dt-map path.on{fill:var(--cn-yellow)}
+.fx-dt-map path.edge{fill:none;stroke:#000;stroke-width:22;pointer-events:none}
+.fx-dt-map .pt{cursor:pointer}
+.fx-dt-map .pt .hit{fill:transparent;stroke:none}
+.fx-dt-map .pt circle{fill:#fff;stroke:#000;stroke-width:30;transition:fill .25s}
+.fx-dt-map .pt.on circle:not(.hit),.fx-dt-map .pt:hover circle:not(.hit){fill:var(--cn-yellow)}
+.fx-dt-tip{position:absolute;left:clamp(0px,calc(var(--x) * 100%),100%);top:calc(var(--y) * 100%);transform:translate(calc(var(--x) * -100%),calc(-100% - 16px));padding:8px 12px;background:#fff;border:2px solid #000;color:#000;font-size:13px;font-weight:800;line-height:1;white-space:nowrap;pointer-events:none}
+.fx-dt-card{display:flex;flex-direction:column;gap:30px;padding:clamp(26px,3vw,44px);background:var(--cn-yellow);color:#000}
+.fx-dt-say{min-height:232px;animation:fd-name .5s var(--ease) both}
+.fx-dt-card .lab{margin:0 0 10px;font-size:13px;font-weight:700}
+.fx-dt-card h3{margin:0;font-size:clamp(26px,2.7vw,40px);font-weight:900;line-height:1.05;letter-spacing:-.01em;overflow-wrap:anywhere}
+.fx-dt-card ul{list-style:none;margin:26px 0 0;padding:0;border-top:2px solid #000}
+.fx-dt-card li{display:flex;align-items:center;gap:18px;padding:20px 0 0}
+.fx-dt-card li .ph{flex:none;width:76px;height:76px;display:grid;place-items:center;overflow:hidden;background:#000;color:#fff}
+.fx-dt-card li img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.fx-dt-card li p{min-width:0;margin:0;display:flex;flex-direction:column;gap:5px}
+.fx-dt-card li b{font-size:20px;font-weight:800;line-height:1.2}
+.fx-dt-card li p span{font-size:15.5px;font-weight:600;line-height:1.35}
+.fx-dt-card li a{font-size:15.5px;font-weight:700;color:#000}
+.fx-dt-card .fx-link{align-self:flex-start}
+.fx-dt-note{margin:22px 0 0;font-size:13.5px;line-height:1.5;color:var(--f-body)}
+@media (max-width:900px){
+  /* the person sits above the map, so a tap on a district shows its name and position at once */
+  .fx-dt-in{grid-template-columns:1fr;gap:34px}
+  .fx-dt-card{order:-1;gap:18px;padding:22px}
+  .fx-dt-say{min-height:0}
+  .fx-dt-card .lab{display:none}
+  .fx-dt-card h3{font-size:24px}
+  .fx-dt-card ul{margin-top:14px}
+  .fx-dt-card li{padding-top:14px;gap:14px}
+  .fx-dt-card li .ph{width:60px;height:60px}
+  .fx-dt-card li b{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){ .fx-dt-say{animation:none} }

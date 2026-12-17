@@ -4,6 +4,7 @@ import { I } from './icons'
 import { useFilmLoop } from './FilmHero'
 import LogoGlobe from './LogoGlobe'
 import WorkPhotos from './WorkPhotos'
+import DistrictTeam from './DistrictTeam'
 import { CATS, CAUSES, INIT_DESC, PROGRAMS, PROJECTS, type Cat, type Init } from './data'
 import { Cursor, LitWords, Words, canMove, useMotion } from './motion'
 import { DonateForm, openDonate } from './Donate'
@@ -403,9 +404,9 @@ function Programmes({ open }: { open: (k: number) => void }) {
 /* The founders, each with their signature written across the bottom of their photo.
    Which photo is which person was matched by eye against the old site's photos: check with the client. */
 export const FOUNDERS = [
-  { photo: 'founder-m-tirumala', name: 'M. Tirumala Rao', role: 'Founder', pos: '50% 22%' },
-  { photo: 'founder', name: 'M. Sri Hari Krishna', role: 'Founder & Chairman', pos: '50% 28%' },
-  { photo: 'founder-m-chandrasekhar', name: 'M. Chandra Sekhar', role: 'Founder', pos: '50% 22%' },
+  { photo: 'founder-m-tirumala', name: 'M. Tirumala Rao', role: 'Founder', country: 'UK', pos: '50% 22%' },
+  { photo: 'founder', name: 'M. Sri Hari Krishna', role: 'Founder & Chairman', country: 'India', pos: '50% 28%' },
+  { photo: 'founder-m-chandrasekhar', name: 'M. Chandra Sekhar', role: 'Founder', country: 'Canada', pos: '50% 22%' },
 ]
 const FD_EVERY = 4500
 /* Change Makers: the people who carry the work forward. Their row keeps moving left and slides in behind the
@@ -462,14 +463,28 @@ function ChangeMakers() {
     </div>
   )
 }
+/** Change NGO's own initiatives, under the founders: name, logo file in public/images, width, height. */
+const OWN: [string, string, number, number][] = [
+  ['Give Hope', 'logo-givehope', 203, 134],
+  ['NGO Navigator', 'logo-ngo-navigator', 640, 99],
+  ['IndiaNGOs, NGO Directory', 'logo-india-ngos', 640, 134],
+]
 function Founder() {
   const [k, setK] = useState(0)
   const [hold, setHold] = useState(false)
+  const [seen, setSeen] = useState(false)   // wait until the section is on screen, so the first founder is the one people meet first
+  const show = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    if (hold || !canMove()) return
+    if (!show.current) return
+    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.3 })
+    io.observe(show.current)
+    return () => io.disconnect()
+  }, [])
+  useEffect(() => {
+    if (hold || !seen || !canMove()) return
     const t = window.setTimeout(() => setK((v) => (v + 1) % FOUNDERS.length), FD_EVERY)
     return () => window.clearTimeout(t)
-  }, [k, hold])
+  }, [k, hold, seen])
   const f = FOUNDERS[k]
   return (
     <section className="fx-founder" id="founder" aria-labelledby="fd-title" data-par="">
@@ -482,7 +497,7 @@ function Founder() {
           </blockquote>
         </div>
         <div className="fx-fd-stage">
-          <div className="fx-fd-show" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}
+          <div ref={show} className={`fx-fd-show${seen ? ' go' : ''}`} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}
             onFocus={() => setHold(true)} onBlur={() => setHold(false)}>
             <figure className="fx-founder-ph fx-in">
               <span className="frame" aria-hidden="true" />
@@ -494,6 +509,7 @@ function Founder() {
                   </div>
                 ))}
               </div>
+              <a className="fx-fd-meet" href={`${ABOUT_PAGE}#founders`}><span>Meet our founders</span></a>
               <div className="fx-fd-dots" role="group" aria-label="Choose a founder">
                 {FOUNDERS.map((x, n) => (
                   <button key={x.name} type="button" className={n === k ? 'on' : ''} aria-pressed={n === k} aria-label={x.name}
@@ -501,10 +517,17 @@ function Founder() {
                 ))}
               </div>
             </figure>
-            <p className="who fx-fd-who" aria-live="polite"><b key={f.name}>{f.name}</b><span>{f.role}, Change NGO</span></p>
-            <a className="fx-link light" href={`${ABOUT_PAGE}#founders`}>Meet our founders <I n="arrow" size={18} stroke={2.2} /></a>
+            <p className="who fx-fd-who" aria-live="polite"><b key={f.name}>{f.name}</b><span>{f.role} <em>{f.country}</em></span></p>
           </div>
           <ChangeMakers />
+        </div>
+        <div className="fx-own">
+          <h3>Our initiatives</h3>
+          <ul>
+            {OWN.map(([name, logo, w, h]) => (
+              <li key={name}><img src={img(logo)} alt={name} width={w} height={h} /></li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
@@ -1182,6 +1205,7 @@ export default function Home() {
         <Founder />
         <Certifications />
         <Numbers />
+        <DistrictTeam />
         <Initiatives query={query} setQuery={setQuery} openInit={setInitK} />
         <Programmes open={setProgK} />
         <GiveHope />
