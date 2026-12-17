@@ -385,7 +385,7 @@ function Programmes({ open }: { open: (k: number) => void }) {
     <section className="fx-pg" id="programmes" aria-labelledby="pg-title">
       <div className="fx-pg-head">
         <p className="fx-label light"><i aria-hidden="true" />Our concepts</p>
-        <h2 id="pg-title" className="fx-split fx-in"><Words t="Programmes" /><em><Words t="anyone can join" start={1} /></em></h2>
+        <h2 id="pg-title" className="fx-split fx-in"><Words t="Concepts" /><em><Words t="anyone can join" start={1} /></em></h2>
         <p>Programmes running all year round. Join one as a volunteer, support it as a donor, or bring it to your school, office or street.</p>
       </div>
       <TopicFilter items={CONCEPTS} value={topic} set={setTopic} label="Filter programmes by topic" />
@@ -1054,13 +1054,30 @@ export function WhatsApp() {
 const QUICK: [string, string][] = [['Our story', ABOUT_PAGE], ['Impact', '#impact'], ['Stories', '#stories'], ['Certifications', '#certifications']]
 const INVOLVED: [string, string][] = [['Donate to a cause', '#donate'], ['Give Hope', '#give-hope'], ['Volunteer with us', LINKS.volunteer], ['Partner with us (CSR)', LINKS.partner], ['Nominate a hero', LINKS.nominate]]
 /** Every programme and project by name; a click goes to its card. */
-const FOOT_WORK: [string, string, Init[]][] = [['Programs', '#programmes', PROGRAMS], ['Projects', '#initiatives', PROJECTS]]
+/** The footer's three lists: the heading, its class, where the heading goes, and the names with their links. */
+const names = (list: Init[]) => list.map((p): [string, string] => [p.name, cardHref(p)])
+const FOOT_WORK: [string, string, string, [string, string][]][] = [
+  ['Programs', 'programs', '#initiatives', names(PROJECTS)],
+  ['Our initiatives', 'ours', '#founder', [['Give Hope', '#give-hope'], ['NGO Navigator', '#founder'], ['IndiaNGOs', '#founder']]],
+  ['Concepts', 'concepts', '#programmes', names(CONCEPTS)],
+]
 export function Footer({ base = '' }: { base?: string }) {
   return (
     <footer className="fx-foot site-foot" id="contact">
       <div className="h2-wrap">
         <div className="fx-foot-cta">
           <p className="fx-foot-big fx-split fx-in"><Words t="A small step" /><em><Words t="changes lots of lives." start={3} /></em></p>
+          <div className="fx-foot-marks">
+            <figure className="map">
+              <img src={img('world-map')} alt="Map of the world" width={994} height={534} loading="lazy" />
+              <figcaption>Charity is Everywhere</figcaption>
+            </figure>
+            <img className="shield" src={img('ngo-navigator-diamond-shield')} alt="NGO Navigator shield: Diamond verified NGO" width={470} height={480} loading="lazy" />
+            <figure className="cert">
+              <img src={img('ngn-diamond-certificate')} alt="A sample of the NGO Navigator Diamond certificate" width={400} height={565} loading="lazy" />
+              <figcaption>Sample certificate</figcaption>
+            </figure>
+          </div>
           <div className="fx-foot-btns">
             <a className="fx-dc-btn" data-magnet="" href={at(base, '#donate')} onClick={e => { e.preventDefault(); openDonate() }}><span>Donate now</span><I n="heart" size={18} stroke={2.2} /></a>
             <a className="fx-dc-btn ghost" data-magnet="" href={LINKS.volunteer}><span>Volunteer</span><I n="arrow" size={18} stroke={2.2} /></a>
@@ -1078,29 +1095,28 @@ export function Footer({ base = '' }: { base?: string }) {
               ))}
             </ul>
           </div>
-          <nav aria-label="Explore">
+          {FOOT_WORK.map(([title, cls, all, items]) => (
+            <nav key={title} className={`fx-foot-work ${cls}`} aria-label={title}>
+              <h2><a href={at(base, all)}>{title}</a></h2>
+              <ul>{items.map(([name, h]) => (
+                <li key={name}><a href={at(base, h)} onClick={e => { if (!base && goToCard(h)) e.preventDefault() }}>{name}</a></li>
+              ))}</ul>
+            </nav>
+          ))}
+          <nav className="fx-foot-more" aria-label="Explore">
             <h2>Explore</h2>
             <ul>{QUICK.map(([l, h]) => <li key={l}><a href={at(base, h)}>{l}</a></li>)}</ul>
           </nav>
-          <nav aria-label="Get involved">
+          <nav className="fx-foot-more" aria-label="Get involved">
             <h2>Get involved</h2>
             <ul>{INVOLVED.map(([l, h]) => <li key={l}><a href={at(base, h)}>{l}</a></li>)}</ul>
           </nav>
-          <div className="fx-foot-contact">
+          <div className="fx-foot-contact fx-foot-more">
             <h2>Contact</h2>
             <address><I n="pin" size={20} stroke={1.8} /><span>30-20-31/A, Nehru Street, Sitaramapuram,<br />Vijayawada – 520004, Andhra Pradesh</span></address>
             <a href="mailto:info@change.ngo"><I n="mail" size={20} stroke={1.8} /><span>info@change.ngo</span></a>
             <a href="tel:08666666660"><I n="phone" size={20} stroke={1.8} /><span>0866 666 6660</span></a>
           </div>
-          {FOOT_WORK.map(([title, all, items]) => (
-            <nav key={title} className={`fx-foot-work ${title.toLowerCase()}`} aria-label={`All ${title.toLowerCase()}`}>
-              <h2><a href={at(base, all)}>{title}</a></h2>
-              <ul>{items.map(p => {
-                const h = cardHref(p)
-                return <li key={p.name}><a href={at(base, h)} onClick={e => { if (!base && goToCard(h)) e.preventDefault() }}>{p.name}</a></li>
-              })}</ul>
-            </nav>
-          ))}
         </div>
         <div className="fx-foot-base">
           <p>© {new Date().getFullYear()} Change NGO. All rights reserved.</p>

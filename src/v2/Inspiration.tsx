@@ -19,14 +19,14 @@ type Story = {
   text: string[]
   note?: string        // what the photograph shows, when it is not the event itself
   like: string         // the project that carries on the same work
-  by: string; file: string; lic: 'sa4' | 'cc0' | 'pd'
+  by: string; file: string; lic: 'sa4' | 'by4' | 'cc0' | 'pd'
 }
 const STORIES: Story[] = [
-  { name: 'The Chipko movement', sub: 'They hugged the trees to save them', when: 'Uttarakhand, 1973', photo: 'insp-chipko', pos: '50% 22%',
+  { name: 'The Chipko movement', sub: 'They hugged the trees to save them', when: 'Uttarakhand, 1973', photo: 'insp-bahuguna', pos: '50% 30%',
     text: ['In 1974 loggers came to cut the forest at Reni, a village in the Himalayas. The men were away, so Gaura Devi led 27 women to the trees.',
-      'They were threatened, but they put their arms around the trunks and stood guard all night. The loggers left, and “Chipko”, which means to hug, spread from village to village.'],
-    note: 'In the photo: a woman hugs a tree at a Chipko-style protest in Pune, 2023.',
-    like: 'Haritha', by: 'Samruddhi2897', file: 'Chipko_Andolan_4.jpg', lic: 'sa4' },
+      'They were threatened, but they put their arms around the trunks and stood guard until the loggers left. Sunderlal Bahuguna then walked about 5,000 kilometres across the Himalayas, taking the message of “Chipko”, to hug, from village to village.'],
+    note: 'In the photo: Sunderlal Bahuguna, a leader of the movement, with young people in New Tehri.',
+    like: 'Haritha', by: 'R. S. Pirta (रघुबीर सिंह)', file: 'Sunderlal_Bahuguna_at_New_Tehri.jpg', lic: 'sa4' },
   { name: 'The Salt March', sub: 'A long walk for a pinch of salt', when: 'Gujarat, 1930', photo: 'insp-salt', pos: '50% 30%',
     text: ['Salt was taxed, and Indians were not allowed to make their own. Gandhiji set out with 78 volunteers and walked 387 kilometres to the sea at Dandi.',
       'People joined all along the road. After 24 days he picked up salt from the shore, and millions across India peacefully followed.'],
@@ -41,10 +41,11 @@ const STORIES: Story[] = [
       'In 1848 she and her husband Jyotirao started a school for girls in Pune. People were strongly against it, but they kept going and opened 18 schools.'],
     note: 'In the photo: a statue of Jyotirao teaching Savitribai, at their home in Pune.',
     like: 'Vidya', by: 'Wander-earth', file: 'Jotirao_Phule_Savitribai_Phule_Phulewada_Pune.jpg', lic: 'sa4' },
-  { name: 'Jadav Payeng', sub: 'The Forest Man of India', when: 'Assam, since 1979', photo: 'insp-payeng', pos: '50% 88%',
-    text: ['In 1979 Jadav Payeng saw snakes lying dead in the heat on a sandbank with no trees. He planted about 20 bamboo seedlings there, and kept on planting.',
-      'Today it is a forest of about 1,360 acres, visited by elephants, rhinos, deer and tigers. He received the Padma Shri in 2015.'],
-    like: 'Haritha', by: 'JyotiPN', file: 'Forest_Man_of_India_-_Jadav_Payeng_DSC_5008.jpg', lic: 'sa4' },
+  { name: 'The Golden Temple kitchen', sub: 'A free meal for everyone, every day', when: 'Amritsar, Punjab', photo: 'insp-langar', pos: '50% 60%',
+    text: ['At the Golden Temple, anyone can walk in and eat for free. Nobody asks your religion, your caste or how much you earn. Everyone sits on the floor and eats together.',
+      'Volunteers cut the vegetables, cook, serve and wash up. This shared kitchen is called a langar, and it serves over 100,000 meals every day.'],
+    note: 'In the photo: volunteers preparing food for the langar.',
+    like: 'Annapurna', by: 'Harvinder Chandigarh', file: 'Langar_,_participatory_community_kitchen_,_Golden_Temple_,Amritsar_03.jpg', lic: 'by4' },
   { name: 'Vinoba Bhave', sub: 'He walked across India asking for land for the poor', when: 'Pochampally, 1951', photo: 'insp-vinoba', pos: '42% 45%',
     text: ['In Pochampally, a village near Hyderabad, forty families with no land asked Vinoba Bhave for help. He asked the villagers what they could do themselves, and one landowner offered 100 acres.',
       'That was the start of Bhoodan, the gift of land. Vinoba went on walking from village to village, asking those who had land to share it.'],
@@ -120,6 +121,7 @@ function StoryModal({ k, setK, openProject }: { k: number | null; setK: (k: numb
 
 const LIC = {
   sa4: ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'],
+  by4: ['CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/'],
   cc0: ['CC0', 'https://creativecommons.org/publicdomain/zero/1.0/'],
   pd: ['public domain', ''],
 }

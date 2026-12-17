@@ -109,17 +109,11 @@ html.mo .fx-watch .disc::after{border-color:var(--cn-yellow)}
 }
 
 
-/* ---------- footer: children walking toward the sunrise, softly behind it ----------
-   The photo sits low and fades into the cream paper toward the top, so the
-   slogan and every link stay easy to read. */
+/* ---------- footer: the logo on the world map, very faint behind the lists ---------- */
 .fx-foot{position:relative;isolation:isolate}
-.fx-foot::before,.fx-foot::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
-.fx-foot::before{background:url(/images/guiding-children.webp) 50% 78%/cover no-repeat}
-.fx-foot::after{background:linear-gradient(180deg,rgba(239,236,231,.97) 0%,rgba(239,236,231,.9) 42%,rgba(239,236,231,.62) 78%,rgba(239,236,231,.42) 100%)}
+.fx-foot::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(/images/footer-world-logo.webp) 50% 74%/min(1180px,88%) auto no-repeat}
 @media (max-width:900px){
-  /* phones: the footer is tall, so the photo sits along the bottom instead of covering it all */
-  .fx-foot::before{background-size:260% auto;background-position:22% 100%}
-  .fx-foot::after{background:linear-gradient(180deg,#EFECE7 0%,#EFECE7 45%,rgba(239,236,231,.88) 70%,rgba(239,236,231,.5) 100%)}
+  .fx-foot::before{background-size:150% auto;background-position:50% 62%}
 }
 
 /* ---------- founders: a slideshow of the three founders on the left, the quote on the right ---------- */
@@ -314,27 +308,29 @@ html.mo .fx-hero.in .fx-hero-seal:hover img{transform:rotate(-8deg) scale(1.08);
   .h2-head .h2-donate{padding-left:16px;padding-right:16px}
 }
 
-/* ---------- footer: every programme and project by name, a second row under the first ---------- */
-.fx-foot-work{border-top:1px solid var(--f-line);padding-top:clamp(26px,2.8vw,38px)}
-.fx-foot-work.projects{grid-column:2 / -1;margin-left:calc(clamp(24px,4vw,64px) * -1);padding-left:clamp(24px,4vw,64px)}
+/* ---------- footer: the programs, initiatives and concepts by name ---------- */
+/* programs, our initiatives and concepts on top, explore / get involved / contact under them; the logo stands beside both */
+.fx-foot-more{border-top:1px solid var(--f-line);padding-top:clamp(26px,2.8vw,38px);position:relative}
+@media (min-width:1001px){
+  .fx-foot-brand{grid-row:span 2}
+  /* one unbroken line across the gaps */
+  .fx-foot-more + .fx-foot-more::before{content:"";position:absolute;top:-1px;right:100%;width:clamp(24px,4vw,64px);border-top:1px solid var(--f-line)}
+}
 .fx-foot .fx-foot-work h2 a{color:#000;font-weight:800}
 .fx-foot .fx-foot-work h2 a::before{display:none}
 .fx-foot .fx-foot-work h2 a:hover{padding-left:0;text-decoration:underline;text-decoration-color:var(--cn-yellow);text-decoration-thickness:3px;text-underline-offset:6px}
-.fx-foot-work.projects ul{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,auto);grid-auto-flow:column;column-gap:24px}
+.fx-foot-work.programs ul{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(7,auto);grid-auto-flow:column;column-gap:16px}
 @media (max-width:1000px){
-  .fx-foot-work.projects{grid-column:1 / -1;margin-left:0;padding-left:0}
-  .fx-foot-work.programs{grid-column:1 / -1}
-  .fx-foot-work.programs ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .fx-foot-brand,.fx-foot-contact,.fx-foot-work.programs{grid-column:1 / -1}
+  .fx-foot-work.programs ul{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,auto)}
+  nav.fx-foot-more + nav.fx-foot-more::before{content:"";position:absolute;top:-1px;right:100%;width:clamp(20px,4vw,64px);border-top:1px solid var(--f-line)}
 }
 @media (max-width:640px){
-  .fx-foot-work.programs ul,.fx-foot-work.projects ul{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-flow:row;column-gap:20px}
+  .fx-foot-work.programs ul{grid-template-columns:1fr 1fr;grid-template-rows:repeat(7,auto);column-gap:20px}
 }
-/* the lists now sit over the footer photo: darker names, and a softer photo behind them */
+/* the lists sit over the footer picture: darker names */
 .fx-foot nav a,.fx-foot-brand p,.fx-foot-contact address,.fx-foot-contact a{color:#2E2C29}
 .fx-foot-base,.fx-foot-base .certs{color:#45423E}
-@media (min-width:761px){
-  .fx-foot::after{background:linear-gradient(180deg,rgba(239,236,231,.97) 0%,rgba(239,236,231,.92) 45%,rgba(239,236,231,.8) 82%,rgba(239,236,231,.6) 100%)}
-}
 
 /* ---------- the news line above the numbers ---------- */
 .fx-newsline{display:flex;align-items:stretch;background:#000;color:#fff;height:56px;overflow:hidden}
@@ -582,3 +578,29 @@ html.mo .fx-cv-name > div{animation:fx-cv-in .5s var(--ease)}
 .fx-ns .note{margin:16px 0 0;font-size:14px;line-height:1.5;color:var(--f-body)}
 .fx-ns .btns{margin-bottom:28px}
 .fx-ns .btns button{cursor:pointer;font-family:inherit}
+
+/* ---------- the top of the footer: the line and its buttons, then the map, the shield and the certificate ---------- */
+.fx-foot-cta{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"big marks" "btns marks";align-content:center;gap:clamp(16px,1.6vw,24px) clamp(28px,5vw,88px);padding:clamp(36px,3.6vw,54px) 0}
+.fx-foot-big{grid-area:big;align-self:end;font-size:clamp(24px,2.5vw,38px);line-height:1.04}
+.fx-foot-btns{grid-area:btns;align-self:start}
+.fx-foot-marks{grid-area:marks;display:flex;align-items:center;justify-content:flex-end;gap:clamp(18px,3vw,50px)}
+.fx-foot-marks img{display:block;height:auto}
+.fx-foot-marks figure{margin:0}
+.fx-foot-marks figcaption{margin-top:8px;font-size:11px;font-weight:600;line-height:1.25;text-align:center;color:#45423E}
+.fx-foot-marks figure img{width:100%}
+.fx-foot-marks .map{flex:0 1 340px;min-width:0}
+/* the words from the visiting card */
+.fx-foot-marks .map figcaption{margin-top:6px;font-size:clamp(13px,1.35vw,19px);font-weight:700;line-height:1.2;color:#000;white-space:nowrap}
+.fx-foot-marks .shield{flex:none;width:clamp(96px,10vw,150px)}
+.fx-foot-marks .cert{flex:none;width:clamp(78px,8vw,118px)}
+.fx-foot-marks .cert img{box-shadow:0 8px 22px rgba(0,0,0,.2)}
+@media (max-width:900px){
+  .fx-foot-cta{grid-template-columns:minmax(0,1fr);grid-template-areas:"big" "marks" "btns"}
+  .fx-foot-marks{justify-content:flex-start}
+}
+@media (max-width:560px){
+  .fx-foot-marks{gap:14px;justify-content:space-between}
+  .fx-foot-marks .shield{width:88px}
+  .fx-foot-marks .cert{width:72px}
+  .fx-foot-marks .map figcaption{font-size:12px}
+}
