@@ -3,11 +3,13 @@ import { ABOUT_PAGE, Counter, HOME, LINKS, Logo, SOCIAL, STORY_VIDEO, img, inr, 
 import { I } from './icons'
 import { useFilmLoop } from './FilmHero'
 import LogoGlobe from './LogoGlobe'
-import WorkPhotos from './WorkPhotos'
+import Inspiration from './Inspiration'
 import DistrictTeam from './DistrictTeam'
+import CityFilm, { FilmCredits } from './CityFilm'
 import { CATS, CAUSES, INIT_DESC, PROGRAMS, PROJECTS, type Cat, type Init } from './data'
 import { Cursor, LitWords, Words, canMove, useMotion } from './motion'
 import { DonateForm, openDonate } from './Donate'
+import { JoinForm } from './Join'
 
 /* ============================================================
    Change NGO — home page, editorial style (client mockup 3).
@@ -41,7 +43,9 @@ const ext = (h: string) => (h.startsWith('http') ? { target: '_blank', rel: 'noo
 /** A menu line: name, address, and (programs and projects) a short line saying what it is. */
 type MenuItem = [string, string, string?]
 type Menu = { label: string; href?: string; items?: MenuItem[] }
-const toItem = (p: Init): MenuItem => [p.name, '#' + slug(p.name), p.sub]
+/** Where a program or project's link goes: its card, or, for Give Hope, its own banner. */
+const cardHref = (p: Init) => (p.name === 'Give Hope' ? '#give-hope' : '#' + slug(p.name))
+const toItem = (p: Init): MenuItem => [p.name, cardHref(p), p.sub]
 const MENU: Menu[] = [
   { label: 'Our Story', items: [['Who we are', `${ABOUT_PAGE}#who`], ['Our founders', `${ABOUT_PAGE}#founders`], ['Transparency', `${ABOUT_PAGE}#transparency`], ['FAQ', `${ABOUT_PAGE}#faq`]] },
   { label: 'Programs', items: [['All programs', '#programmes'], ...PROGRAMS.map(toItem)] },
@@ -250,7 +254,7 @@ function Numbers() {
           ))}
         </ul>
       </div>
-      <figure className="fx-pano" data-par=""><img src={img('vijayawada-barrage-river')} alt="The Prakasam Barrage across the Krishna river at Vijayawada, with the hill behind" loading="lazy" /></figure>
+      <CityFilm />
     </section>
   )
 }
@@ -283,27 +287,44 @@ function useTopic(clear?: () => void) {
   return [topic, setTopic] as const
 }
 
-/* ---------------- all the initiatives at once, as slanted cards ---------------- */
-function Initiatives({ query, setQuery, openInit }: { query: string; setQuery: (v: string) => void; openInit: (k: number) => void }) {
+/* ---------------- the programs and the projects, as slanted cards: Programs | Projects on the left, topics on the right ---------------- */
+type Kind = 'programs' | 'projects'
+const KINDS: Record<Kind, { name: string; items: Init[]; text: string }> = {
+  programs: { name: 'Programs', items: PROGRAMS, text: 'Our programs run all year round. Join as a volunteer, support as a donor, or bring one to your school, office or street.' },
+  projects: { name: 'Projects', items: PROJECTS, text: 'Our projects across health, food, child welfare, education, women, justice, livelihoods and the environment.' },
+}
+function Initiatives({ query, setQuery, openInit, openProg }: { query: string; setQuery: (v: string) => void; openInit: (k: number) => void; openProg: (k: number) => void }) {
   const q = query.trim().toLowerCase()
-  const [topic, setTopic] = useTopic(() => setQuery(''))
-  // a search looks through every project, whatever topic was chosen
-  const list = PROJECTS.filter(it => (q ? `${it.name} ${it.sub}`.toLowerCase().includes(q) : topic === 'all' || it.cat === topic))
+  const [kind, setKind] = useState<Kind>('projects')
+  const [topic, setTopic] = useTopic(() => { setQuery(''); setKind('projects') })
+  const { items, text } = KINDS[kind]
+  // a search looks through every program and project, whatever was chosen
+  const list = q ? [...PROGRAMS, ...PROJECTS].filter(it => `${it.name} ${it.sub}`.toLowerCase().includes(q))
+    : items.filter(it => topic === 'all' || it.cat === topic)
   return (
     <section className="fx-init all" id="initiatives" aria-labelledby="in-title">
       <div className="fx-init-in">
         <div className="fx-init-head reveal">
           <h2 id="in-title" className="fx-split fx-in"><Words t="Ways to create" /><em><Words t="change" start={3} /></em></h2>
-          <p>Our projects across health, food, child welfare, education, women, justice, livelihoods and the environment.</p>
+          <p>{text}</p>
         </div>
         <div className="fx-init-body">
-          <TopicFilter items={PROJECTS} value={q ? 'all' : topic} set={t => { setQuery(''); setTopic(t) }} label="Filter projects by topic" />
-          {q && <p className="fx-found" role="status">{list.length ? `${list.length} project${list.length > 1 ? 's' : ''} for “${query.trim()}”` : `Nothing found for “${query.trim()}”.`} <button type="button" onClick={() => setQuery('')}>Show all</button></p>}
-          <ul className="fx-track fx-in grid">
+          <div className="fx-init-bar">
+            <div className="fx-kinds" role="group" aria-label="Show programs or projects">
+              {(Object.keys(KINDS) as Kind[]).map(x => (
+                <button key={x} type="button" className={!q && kind === x ? 'on' : ''} aria-pressed={!q && kind === x}
+                  onClick={() => { setQuery(''); setKind(x); setTopic('all') }}>{KINDS[x].name}<small>{KINDS[x].items.length}</small></button>
+              ))}
+            </div>
+            <TopicFilter items={items} value={q ? 'all' : topic} set={t => { setQuery(''); setTopic(t) }} label={`Filter ${kind} by topic`} />
+          </div>
+          {q && <p className="fx-found" role="status">{list.length ? `${list.length} result${list.length > 1 ? 's' : ''} for “${query.trim()}”` : `Nothing found for “${query.trim()}”.`} <button type="button" onClick={() => setQuery('')}>Show all</button></p>}
+          <ul className="fx-track fx-in grid" data-kind={q ? 'search' : kind}>
             {list.map((it, k) => {
-              const n = String(PROJECTS.indexOf(it) + 1).padStart(2, '0')
+              const prog = PROGRAMS.indexOf(it), no = prog < 0 ? PROJECTS.indexOf(it) : prog
+              const n = String(no + 1).padStart(2, '0')
               return (
-                <li key={it.name} id={slug(it.name)} className={`fx-slant${it.photo ? '' : ' plain'}`} style={{ '--i': k % 5 } as CSSProperties}>
+                <li key={it.name} id={prog < 0 ? slug(it.name) : undefined} className={`fx-slant${it.photo ? '' : ' plain'}`} style={{ '--i': k % 5 } as CSSProperties}>
                   <div className="fx-slant-in">
                     {it.photo
                       ? <img className={it.crop ? 'crop' : undefined} src={img(it.photo)} alt="" loading="lazy" style={it.pos ? { objectPosition: it.pos } : undefined} />
@@ -315,7 +336,7 @@ function Initiatives({ query, setQuery, openInit }: { query: string; setQuery: (
                     </div>
                     <span className="fx-slant-more" aria-hidden="true"><I n="plus" size={20} stroke={2.2} /></span>
                     <button type="button" className="fx-slant-open" aria-haspopup="dialog" aria-label={`${it.name}: ${it.sub}. Read more`}
-                      onClick={() => openInit(PROJECTS.indexOf(it))} />
+                      onClick={() => (prog < 0 ? openInit : openProg)(no)} />
                   </div>
                 </li>
               )
@@ -331,11 +352,13 @@ function Initiatives({ query, setQuery, openInit }: { query: string; setQuery: (
    Each card sticks a little lower than the one before, so the name tab of every
    card already passed stays in view. The card underneath dims and sinks back a
    touch as the next one slides over it (--cover, 0 to 1). */
+/** Give Hope has its own banner lower down, so it has no card here. */
+const CONCEPTS = PROGRAMS.filter(p => p.name !== 'Give Hope')
 const PG_TONES = ['yellow', 'cream', 'dark', 'white', 'yellow', 'cream']
 function Programmes({ open }: { open: (k: number) => void }) {
   const ref = useRef<HTMLOListElement>(null)
   const [topic, setTopic] = useTopic()
-  const list = PROGRAMS.filter(p => topic === 'all' || p.cat === topic)
+  const list = CONCEPTS.filter(p => topic === 'all' || p.cat === topic)
   useEffect(() => {
     const ol = ref.current
     if (!ol || !canMove()) return
@@ -361,12 +384,12 @@ function Programmes({ open }: { open: (k: number) => void }) {
   return (
     <section className="fx-pg" id="programmes" aria-labelledby="pg-title">
       <div className="fx-pg-head">
-        <p className="fx-label light"><i aria-hidden="true" />Our programmes</p>
+        <p className="fx-label light"><i aria-hidden="true" />Our concepts</p>
         <h2 id="pg-title" className="fx-split fx-in"><Words t="Programmes" /><em><Words t="anyone can join" start={1} /></em></h2>
         <p>Programmes running all year round. Join one as a volunteer, support it as a donor, or bring it to your school, office or street.</p>
       </div>
-      <TopicFilter items={PROGRAMS} value={topic} set={setTopic} label="Filter programmes by topic" />
-      <ol className="fx-pg-list" ref={ref} style={{ '--n': PROGRAMS.length } as CSSProperties}>
+      <TopicFilter items={CONCEPTS} value={topic} set={setTopic} label="Filter programmes by topic" />
+      <ol className="fx-pg-list" ref={ref} style={{ '--n': CONCEPTS.length } as CSSProperties}>
         {list.map((p, k) => (
           <li key={p.name} id={slug(p.name)} className={`fx-pg-card ${PG_TONES[PROGRAMS.indexOf(p) % PG_TONES.length]}`} style={{ '--k': k } as CSSProperties}>
             <article className="fx-pg-in" aria-labelledby={`pg-${k}`}>
@@ -383,9 +406,7 @@ function Programmes({ open }: { open: (k: number) => void }) {
                     <button type="button" className="fx-dc-btn" aria-haspopup="dialog" onClick={() => open(PROGRAMS.indexOf(p))}>
                       <span>Read more</span><I n="arrow" size={18} stroke={2.2} />
                     </button>
-                    {p.name === 'Give Hope'
-                      ? <a className="fx-dc-btn ghost" href="#give-hope"><span>Donate</span></a>
-                      : <a className="fx-dc-btn ghost" href={LINKS.volunteer}><span>Join in</span></a>}
+                    <a className="fx-dc-btn ghost" href={LINKS.volunteer}><span>Join in</span></a>
                   </div>
                 </div>
                 <figure className="fx-pg-ph">
@@ -495,6 +516,7 @@ function Founder() {
           <blockquote className="reveal">
             <p className="big fx-lit"><LitWords t="Change is not a single act," /> <em><LitWords t="but a collective journey." /></em></p>
           </blockquote>
+          <LogoGlobe world />
         </div>
         <div className="fx-fd-stage">
           <div ref={show} className={`fx-fd-show${seen ? ' go' : ''}`} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}
@@ -1074,7 +1096,7 @@ export function Footer({ base = '' }: { base?: string }) {
             <nav key={title} className={`fx-foot-work ${title.toLowerCase()}`} aria-label={`All ${title.toLowerCase()}`}>
               <h2><a href={at(base, all)}>{title}</a></h2>
               <ul>{items.map(p => {
-                const h = '#' + slug(p.name)
+                const h = cardHref(p)
                 return <li key={p.name}><a href={at(base, h)} onClick={e => { if (!base && goToCard(h)) e.preventDefault() }}>{p.name}</a></li>
               })}</ul>
             </nav>
@@ -1085,6 +1107,7 @@ export function Footer({ base = '' }: { base?: string }) {
           <p className="certs">80G · 12A · NITI Aayog · CSR · ISO 9001:2015</p>
           <p className="tag">People · Programs · Impact</p>
         </div>
+        {!base && <FilmCredits />}
       </div>
     </footer>
   )
@@ -1206,20 +1229,21 @@ export default function Home() {
         <Certifications />
         <Numbers />
         <DistrictTeam />
-        <Initiatives query={query} setQuery={setQuery} openInit={setInitK} />
+        <Initiatives query={query} setQuery={setQuery} openInit={setInitK} openProg={setProgK} />
         <Programmes open={setProgK} />
-        <GiveHope />
         <Causes />
+        <GiveHope />
         <ImpactWall watch={() => setStory(true)} play={setFilm} />
         <Reels />
         <YouTube />
-        <WorkPhotos open={(kind, k) => (kind === 'program' ? setProgK(k) : setInitK(k))} />
+        <Inspiration openProject={setInitK} />
       </main>
       <Footer />
       <ToTop />
       <WhatsApp />
       <TabBar openMenu={() => setOpen(true)} />
       <DonateForm />
+      <JoinForm />
       <StoryModal open={story} close={closeStory} />
       <InitModal items={PROJECTS} kind="Project" k={initK} setK={setInitK} />
       <FilmModal film={film} close={closeFilm} />

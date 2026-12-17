@@ -1,12 +1,14 @@
 /* ============================================================
-   The people in each district of Andhra Pradesh (28 districts since 31 December 2025).
+   The people in each district: Andhra Pradesh (28 districts since 31 December 2025),
+   Tamil Nadu (38) and Karnataka (31). Andhra Pradesh has a map; the others a list of names.
 
    TO ADD A PERSON, put them in DISTRICT_PEOPLE below, for example:
      ntr: [{ name: 'Full name', role: 'District Coordinator', phone: '+91 …', photo: 'file-name' }],
+   In Tamil Nadu and Karnataka the id is 'tn-' or 'ka-' and the name: 'tn-chennai', 'ka-mysuru', 'ka-bengaluru-urban'.
    phone and photo are optional; photo is a .webp in public/images, without ".webp".
    A district can have more than one person. Districts not listed say "To be announced".
 
-   The shapes come from udit-001/india-maps-data (from census data, simplified), from before the change
+   The shapes of Andhra Pradesh come from udit-001/india-maps-data (from census data, simplified), from before the change
    of December 2025. The two new districts, Markapuram and Polavaram, are therefore shown as points at
    Markapur and Rampachodavaram, not with made-up borders.
    ============================================================ */
@@ -17,8 +19,8 @@ export const DISTRICT_PEOPLE: Record<string, Person[]> = {
 /** Ten units per map pixel, so the paths stay whole numbers. */
 export const MAP_W = 6000
 export const MAP_H = 5130
-export type District = { id: string; name: string; x: number; y: number; d?: string }
-export const DISTRICTS: District[] = [
+export type District = { id: string; name: string; x?: number; y?: number; d?: string }
+const ANDHRA: District[] = [
   { id: 'srikakulam', name: 'Srikakulam', x: 5452, y: 510, d: 'M5224 682l3-22-18-13 5-28-22-26 11-26-14 2-9-20 5-21 13-6-7 11 51 43 18-17 19 17-3-23 16-9-61-80-1-31 20-14 18 10-17-28-25-10 39-13-7-15 22-6 28 15 63-4 40 43 97-32 70 6 31-39-13-4-1-23 21 11 4-11-14-12 23 10-13-20 23 7 23-20-4-33 16-8-14-14-9-20 40 24 29-44 48-19-1 32 14 5 14-31 36-8-7-13-23 6-23-35 51 1 4-27 29 6-7 30 45 31-8 12-115 137-31 66-133 148-10 29-146 136-19 47-337 179-39-49-3-44 23-14 13 9 15-55 26-11-75-25-12-27 12-19 70 2-1-43 10-5 1 17 10-3 30 41 43-13z' },
   { id: 'manyam', name: 'Parvathipuram Manyam', x: 5018, y: 412, d: 'M5269 363l-11 0 7 15-39 17 25 6 17 28-18-10-20 14 0 18 62 93-16 9 10 16-8 7-18-17-22 16-47-42 5-12-16 28-15-12-21 12-42-10-67-87-20-8 13 32-8 55 15 3-28 20 4 26-16 6-30-37 13-29-28-31-16 31-14-12-37 23-15-38-12 1-57 42 18 11-2 23-30 21-4 35-16-5 9 41-22 24 13 3-32 32-54-4 18-49-29 3 2-16-17 4-16-21 53-71-36 2-11-23 17-18-21 7-17-23 10-24 30-11 41-78 17-12 27 10 27 30 8-33 38 8 9-24 32-7 26-25 27 1 7-26-42-42 9-25-11-2-12 30-17-55 17 1 8-17 18 13 21-6 43 41 4-28-12-13 23-1-9-62 22 23 9-6 5 31-14-3 1 10 25 7 16-35-7-17 10-5 1 21 16 0 0-20 19-8-9-26 20-24 54 103 21 3-13 16 49 68 4-13-27-45 35-23 21 75 17 4-3 30 36 42z' },
   { id: 'vizianagaram', name: 'Vizianagaram', x: 4959, y: 771, d: 'M4809 770l-35-6 7-37-36 16-16-12 36-42-13-3 22-24-9-41 16 5 4-35 25-12 7-32-18-11 26-30 42-13 16 38 37-23 14 12 16-31 27 30-12 30 30 37 20-13-11-10 12-22 19-7-15-3 8-55-14-14 4-18 55 53 18 36 40 16 36-11 22 31 13-4-10 28 22 26 10 67-43 9-30-41-10 3-1-17-10 5 1 43-70-2-14 25 14 21 75 24-26 12-15 55-13-9-23 14 3 44 39 49-68 51-27 44-48-12-20 15 7 17-29-29 12-28-22-14 8-29-33-6-39 26 7 19-29-2-35 46 25 22-23 32-13-5-3 25-33 5-25-28-12-45-74-29 1-44 28-27 59-21-18-8 14-6-16-12 12-16-9-25 20 10 30-40 25 29 12-2-4-23 16 15-7-25 24 15-5-46z' },
@@ -47,4 +49,28 @@ export const DISTRICTS: District[] = [
   { id: 'chittoor', name: 'Chittoor', x: 1726, y: 4594, d: 'M2190 4528l-9 16-25-12-9 21-33-11-2-49 31-24 50 12 13-11-5-25 23-3-1-23 18-1 14 66 20 24-20 28 44 40-26 15-17-21-15 14-3-24-20 0 9-13-9-22-10 12-18-9zM1180 4854l59-12-6-19 23-30 24 24 41-4 15 34 0-28-21-18-13 5-6-17 19-13-1-15 24 6-4-52 38-16-4-21 20-11-15-18 44-28-20-23 20-11-8-12 15-33-15-30-26 33-38-26 34-78-17-15 6-17-24-6 16-21 33-1 29-44 3 18 54 15 2 32 20-33 28-13 12-53 39 3-5-21 37-24 4-25 21 13-6 47 58 10 14-13-4-19 21-6-14-17 13-8-11-38 42-21-1-20 37-7 5 42-31 81 88 11 5 42-25 19-44 6-7-22-25-8 2 11-43 22-1 14 35 14 15 24 29-1 1 13 37 4 13 16 48-2-15-15 37 0-30-11 40-30 47-10-6 13 12 6 104-35 21 12-30 17 6 12 34 4-37 30 0 20 40-13 5 13-17 11-6 28-52-11-39 26 4 15 41-4-26 27 31 33-12 3 1 22-47 0 10 7-21 11-1 32-11-12-32 23 10-15-19 2-4-23-15-4-10 16-6-25-19 18 16 8 1 24-38 16 7 29-20 19-35-13-26 8-65-47-47 7-15 26 24 10-33 0 2-48-10-3-94 33-26-10-8 40-34-11-26 31 26 44-17 0-30 112-26 20 3 36-19 13 4-16-34-25 19 23-16 9 1 21-22 1-2 37-69-2-51-30-24-30-17-1-5 16-27-5 29-28-7-23 15-73z' },
   { id: 'markapuram', name: 'Markapuram', x: 1919, y: 2675 },
   { id: 'polavaram', name: 'Polavaram', x: 3732, y: 1383 },
+]
+
+const named = (pre: string, names: string[]): District[] =>
+  names.map(name => ({ id: `${pre}-${name.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, '')}`, name }))
+
+export type State = { id: string; name: string; start: string; map?: boolean; list: District[] }
+/** The state buttons. To add a state, add a line here with its districts. */
+export const STATES: State[] = [
+  { id: 'ap', name: 'Andhra Pradesh', start: 'ntr', map: true, list: ANDHRA },
+  { id: 'tn', name: 'Tamil Nadu', start: 'tn-chennai', list: named('tn', [
+  'Ariyalur', 'Chengalpattu', 'Chennai', 'Coimbatore', 'Cuddalore', 'Dharmapuri',
+  'Dindigul', 'Erode', 'Kallakurichi', 'Kancheepuram', 'Kanniyakumari', 'Karur',
+  'Krishnagiri', 'Madurai', 'Mayiladuthurai', 'Nagapattinam', 'Namakkal', 'Nilgiris',
+  'Perambalur', 'Pudukkottai', 'Ramanathapuram', 'Ranipet', 'Salem', 'Sivaganga',
+  'Tenkasi', 'Thanjavur', 'Theni', 'Thoothukudi', 'Tiruchirappalli', 'Tirunelveli',
+  'Tirupathur', 'Tiruppur', 'Tiruvallur', 'Tiruvannamalai', 'Tiruvarur', 'Vellore',
+  'Viluppuram', 'Virudhunagar']) },
+  { id: 'ka', name: 'Karnataka', start: 'ka-bengaluru-urban', list: named('ka', [
+  'Bagalkote', 'Ballari', 'Belagavi', 'Bengaluru North (Rural)', 'Bengaluru South (Ramanagara)', 'Bengaluru Urban',
+  'Bidar', 'Chamarajanagar', 'Chikkaballapura', 'Chikkamagaluru', 'Chitradurga', 'Dakshina Kannada',
+  'Davanagere', 'Dharwad', 'Gadag', 'Hassan', 'Haveri', 'Kalaburagi',
+  'Kodagu', 'Kolar', 'Koppal', 'Mandya', 'Mysuru', 'Raichur',
+  'Shivamogga', 'Tumakuru', 'Udupi', 'Uttara Kannada', 'Vijayanagara', 'Vijayapura',
+  'Yadgir']) },
 ]

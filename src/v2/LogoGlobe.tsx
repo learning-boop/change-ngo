@@ -1,9 +1,11 @@
 import { useEffect, useRef } from 'react'
+import { img } from '../shared'
 import { canMove } from './motion'
 
 /* ============================================================
-   The "C" of the Change logo, large, with a round Earth turning
-   inside it. The Earth is drawn here in code (no picture file):
+   The "C" of the Change logo with a round Earth turning inside it;
+   with world, the whole logo on the world map (the client's picture),
+   its Earth turning too. The Earth is drawn here in code (no picture file):
    simplified coastlines are painted on a flat map once, and each
    frame wraps that map round a ball.
    ============================================================ */
@@ -69,7 +71,7 @@ function map() {
 const TILT = 14 * D          // leans towards us a little, so India sits near the middle
 const TURN = 360 / 26        // degrees a second
 
-export default function LogoGlobe() {
+export default function LogoGlobe({ world = false }: { world?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const cv = ref.current, g = cv?.getContext('2d')
@@ -143,10 +145,16 @@ export default function LogoGlobe() {
     io.observe(cv)
     return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect() }
   }, [])
-  return (
-    <div className="fx-cglobe" aria-hidden="true">
+  if (!world) return (
+    <div className="fx-cmark" aria-hidden="true">
       <svg viewBox="0 0 300 400"><path d="M292 41A190 190 0 1 0 292 359L250 293A108 108 0 1 1 250 107Z" /></svg>
       <canvas ref={ref} />
+    </div>
+  )
+  return (
+    <div className="fx-cglobe">
+      <img src={img('change-world-logo')} alt="The Change logo on a map of the world. Registration number 54/2023 BK4." width={1050} height={600} />
+      <canvas ref={ref} aria-hidden="true" />
     </div>
   )
 }
