@@ -67,7 +67,7 @@ export const MENU: Menu[] = [
     ['Give on an occasion', `${PAGE.give}#occasion`], ['Donate in honour or memory', `${PAGE.give}#honour`], ['Fundraise with us', `${PAGE.give}#fundraise`]] },
   { label: 'Get involved', items: [['Become a Changer', `${PAGE.involved}#changer`], ['Individual support', `${PAGE.involved}#individual`], ['Volunteers & internships', LINKS.volunteer], ['Corporate partnerships', LINKS.partner], ['School partnerships', `${PAGE.involved}#schools`],
     ['Start a chapter', `${PAGE.involved}#chapter`], ['Nominate a hero', LINKS.nominate], ['Careers', `${PAGE.involved}#careers`]] },
-  { label: 'Media & gallery', items: [['Photo stories', '#stories'], ['Instagram reels', '#instagram'], ['Videos & Shorts', '#youtube'], ['News & updates', '#news']] },
+  { label: 'Media & gallery', items: [['Photo gallery', PAGE.gallery], ['Video gallery', `${PAGE.gallery}#films`], ['Press & media', PAGE.press], ['News & updates', '#news'], ['Photo stories', '#stories'], ['Instagram reels', '#instagram'], ['Videos & Shorts', '#youtube']] },
   { label: 'Contact us', href: PAGE.contact, small: true },
 ]
 
@@ -596,8 +596,8 @@ const GAL: [string, string, string?][] = [
 const W_COLS = 9, W_ROWS = 3, W_STEP = 23
 /* Films from Change NGO's own YouTube channel (@changengo). Each wall tile shows a
    still from one of them; click it and the film plays. `short` films are upright. */
-type Film = { id: string; title: string; short?: boolean }
-const FILMS: Film[] = [
+export type Film = { id: string; title: string; short?: boolean }
+export const FILMS: Film[] = [
   { id: 'Ia77hx2fh2M', title: 'Reaching families on the street' },
   { id: '4TuijrXfZxk', title: 'Medical camp and fruit distribution in the district jail, Vijayawada' },
   { id: 'MSV8nWd_4pM', title: 'Help for mothers and children' },
@@ -944,8 +944,8 @@ function GiveHope() {
 
 /* ---------------- news: a newspaper's front page, the latest story in the middle; each opens to read in full ----------------
    The articles from Change NGO's own news page. Newest first; add a story at the top of NEWS. */
-type News = { date: string; tag: string; title: string; photo: string; pos?: string; text: string[] }
-const NEWS: News[] = [
+export type News = { date: string; tag: string; title: string; photo: string; pos?: string; text: string[] }
+export const NEWS: News[] = [
   { date: '2026-10-23', tag: 'Education', title: 'Empowering rural girls through STEM education in 2026', photo: 'news-photo-education', pos: '50% 42%', text: [
     'Bridging the digital divide in rural schools requires more than just hardware. It requires inspiring young girls to embrace STEM subjects with curiosity and confidence. In our recent initiative across 15 government schools, over 800 girl students participated in hands-on robotics and coding bootcamps.'] },
   { date: '2026-10-23', tag: 'Health', title: 'Grassroots healthcare: bringing diagnostic care to doorsteps', photo: 'news-photo-health', pos: '45% 30%', text: [
@@ -956,7 +956,7 @@ const NEWS: News[] = [
     'ASER is an annual source of data on children’s learning outcomes for India, and is often credited with changing the focus of discussions on education from inputs to outcomes. The ASER model has been adapted for use by organisations in 14 other countries across three continents. These organisations came together organically to form the People’s Action for Learning (PAL) Network, with a secretariat housed in Nairobi.',
     'In addition, ASER Centre implements large- and small-scale research studies addressing a variety of domains. Conducted in collaboration with institutions such as UNICEF, the World Bank, the MacArthur Foundation, the University of Cambridge, Ambedkar University Delhi, and others, these studies seek to generate evidence that is actionable by both policy makers and practitioners.'] },
 ]
-const newsDate = (d: string) => new Date(`${d}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
+export const newsDate = (d: string) => new Date(`${d}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
 function NewsSection() {
   const [k, setK] = useState<number | null>(null)
   const dlg = useRef<HTMLDialogElement>(null)
@@ -1156,7 +1156,7 @@ export function WhatsApp() {
 }
 
 /* ---------------- footer ---------------- */
-const QUICK: [string, string][] = [['About us', ABOUT_PAGE], ['Stories', '#stories'], ['Inspiration', '#inspiration'], ['District teams', '#districts'], ['Certifications', LINKS.certificates]]
+const QUICK: [string, string][] = [['About us', ABOUT_PAGE], ['Stories', '#stories'], ['Photo gallery', PAGE.gallery], ['Press & media', PAGE.press], ['Inspiration', '#inspiration'], ['District teams', '#districts'], ['Certifications', LINKS.certificates]]
 const INVOLVED: [string, string][] = [['Ways to give', PAGE.give], ['Ways to help', PAGE.involved], ['Volunteer with us', LINKS.volunteer], ['Partner with us (CSR)', LINKS.partner], ['Nominate a hero', LINKS.nominate]]
 /** The footer's lists, the same groups as "Our work" in the menu: the heading, its class, where the heading goes,
     and every name with its link (a click goes to its card). */
@@ -1266,7 +1266,7 @@ function StoryModal({ open, close }: { open: boolean; close: () => void }) {
 }
 
 /* ---------------- a film from our YouTube channel, opened from the wall ---------------- */
-function FilmModal({ film, close }: { film: Film | null; close: () => void }) {
+export function FilmModal({ film, close }: { film: Film | null; close: () => void }) {
   const btn = useRef<HTMLButtonElement>(null)
   useEffect(() => {
     if (!film) return

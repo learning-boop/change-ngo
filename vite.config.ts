@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 
 /** Every page besides the home page: one .html file each, visited without ".html".
     A new page also needs a line in public/sitemap.xml. */
-const PAGES = ['about', 'get-involved', 'give', 'contact', 'privacy', 'terms', 'credits', 'sitemap']
+const PAGES = ['about', 'get-involved', 'give', 'contact', 'gallery', 'press', 'privacy', 'terms', 'credits', 'sitemap']
 const clean = new RegExp(`^/(${PAGES.join('|')})/?(?=\\?|#|$)`)
 
 /** Pages are visited without ".html" (/about). Vercel does this with cleanUrls in vercel.json;

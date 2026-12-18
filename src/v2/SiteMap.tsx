@@ -11,7 +11,7 @@ const COLS: [string, string, MenuItem[]][] = [
   ['Change network', '#districts', menu('Change network').items!],
   ['Give for change', PAGE.give, menu('Give for change').items!],
   ['Get involved', PAGE.involved, menu('Get involved').items!],
-  ['Media & gallery', '#stories', menu('Media & gallery').items!],
+  ['Media & gallery', PAGE.gallery, menu('Media & gallery').items!],
   ['Contact us', PAGE.contact, [['Write to us', `${PAGE.contact}#general`], ['Partnership enquiries', `${PAGE.contact}#partnership`], ['Volunteer enquiries', `${PAGE.contact}#volunteer`], ['Donations & receipts', `${PAGE.contact}#donation`]]],
   ['This website', HOME, [['Home', HOME], ['Privacy policy', PAGE.privacy], ['Terms of use', PAGE.terms], ['Credits & copyright', PAGE.credits]]],
 ]
