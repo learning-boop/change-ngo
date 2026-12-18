@@ -13,7 +13,7 @@ const COLS: [string, string, MenuItem[]][] = [
   ['Get involved', PAGE.involved, menu('Get involved').items!],
   ['Media & gallery', PAGE.gallery, menu('Media & gallery').items!],
   ['Contact us', PAGE.contact, [['Write to us', `${PAGE.contact}#general`], ['Partnership enquiries', `${PAGE.contact}#partnership`], ['Volunteer enquiries', `${PAGE.contact}#volunteer`], ['Donations & receipts', `${PAGE.contact}#donation`]]],
-  ['This website', HOME, [['Home', HOME], ['Privacy policy', PAGE.privacy], ['Terms of use', PAGE.terms], ['Credits & copyright', PAGE.credits]]],
+  ['This website', HOME, [['Home', HOME], ['Guidelines', PAGE.guidelines], ['Privacy policy', PAGE.privacy], ['Terms of use', PAGE.terms], ['Credits & copyright', PAGE.credits]]],
 ]
 
 export default function SiteMap() {

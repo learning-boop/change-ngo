@@ -115,3 +115,15 @@ export const CAUSES: Cause[] = [
   { id: 'food', tag: 'Food', icon: 'bowl', title: 'Food and essentials for families in need', photo: 'news-stem', pos: '50% 55%', raised: 32000, goal: 80000 },
   { id: 'school-kits', tag: 'Education', icon: 'book', title: 'Slates, books and lessons for village children', photo: 'ananya', pos: '50% 35%', raised: 45000, goal: 120000 },
 ]
+
+/** What each registration means for a donor or partner. */
+export const CERT_NOTES: Record<string, string> = {
+  '80G': 'Donors can claim a tax deduction on their gift.',
+  '12A': 'Registered as a charitable organisation for income-tax exemption.',
+  'NITI Aayog': 'Listed on the government’s NGO Darpan portal.',
+  'CSR': 'Eligible to receive companies’ CSR funds.',
+  'ISO': 'Certified management standards.',
+  'UDYAM': 'Registered on the government’s Udyam portal.',
+  'e-Anudaan': 'Registered to apply for government grants.',
+  'TAN': 'Tax deduction account number for compliant accounts.',
+}

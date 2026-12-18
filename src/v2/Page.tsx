@@ -7,7 +7,8 @@ import { Cursor, Words, settleOn, useMotion } from './motion'
 
 /* ============================================================
    The frame of every smaller page (Get involved, Ways to give,
-   Contact, Photo gallery, Press, Privacy, Terms, Credits, Sitemap): the header, footer,
+   Contact, Photo gallery, Press, People, Awards, Partners,
+   Transparency, Guidelines, Privacy, Terms, Credits, Sitemap): the header, footer,
    phone tab bar and the two forms, with the page's own words between.
    Styles: pages.css. To add a page: an .html file in the project
    folder, a line in src/pages-main.tsx and one in vite.config.ts.

@@ -2,9 +2,9 @@
    then the founders one by one, the people behind the work, what we run, what guides us, our numbers and our
    stories), in Change NGO's own colours and type. Header, footer and phone tab bar are shared with the home page. */
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { CERTS, Counter, HOME, LINKS, img, useReveal, useTouchColour } from '../shared'
+import { CERTS, Counter, HOME, LINKS, PAGE, img, useReveal, useTouchColour } from '../shared'
 import { I } from './icons'
-import { INIT_DESC, PROGRAMMES } from './data'
+import { CERT_NOTES, INIT_DESC, PROGRAMMES } from './data'
 import { CHANGE_MAKERS, FOUNDERS, Footer, Header, TabBar, ToTop, WALL_STORIES, WhatsApp } from './Home'
 import { DonateForm } from './Donate'
 import { JoinForm } from './Join'
@@ -46,18 +46,6 @@ const STATS: { n: number | string; suffix?: string; label: string; text: string 
   { n: 4, label: 'Countries', text: 'Rooted in India, with founders and supporters in the United Kingdom, Canada and the UAE.' },
 ]
 
-/** What each registration means for a donor or partner. */
-const CERT_NOTES: Record<string, string> = {
-  '80G': 'Donors can claim a tax deduction on their gift.',
-  '12A': 'Registered as a charitable organisation for income-tax exemption.',
-  'NITI Aayog': 'Listed on the government’s NGO Darpan portal.',
-  'CSR': 'Eligible to receive companies’ CSR funds.',
-  'ISO': 'Certified management standards.',
-  'UDYAM': 'Registered on the government’s Udyam portal.',
-  'e-Anudaan': 'Registered to apply for government grants.',
-  'TAN': 'Tax deduction account number for compliant accounts.',
-}
-
 const FAQ: [string, ReactNode][] = [
   ['Is Change NGO a registered non-profit?',
     <>Yes. Change NGO is a non-profit founded in 2023 and based in Vijayawada, Andhra Pradesh. It holds 80G and 12A registrations, is listed with NITI Aayog and is registered to receive CSR funds. <a href="#transparency">See our registrations</a>.</>],
@@ -70,7 +58,7 @@ const FAQ: [string, ReactNode][] = [
   ['Can my company partner with you on CSR?',
     <>Yes. Change NGO is registered to receive CSR funds and works with companies on CSR, grants and employee volunteering. <a href={LINKS.partner}>See how we partner with companies</a>.</>],
   ['How do I nominate someone for an award?',
-    <>Every year we present the Life Changer, Life Saver and Swachh Maan awards. <a href={LINKS.nominate}>Email us your nomination</a>.</>],
+    <>Every year we present the Life Changer, Life Saver and Swachh Maan awards. <a href={LINKS.nominate}>Nominate someone</a>.</>],
 ]
 
 /* ---------------- a row of cards you can move with arrows, swipe or scroll ---------------- */
@@ -448,7 +436,7 @@ function Transparency() {
             <li key={c} className="reveal" style={{ transitionDelay: `${(k % 4) * 0.06}s` }}><b>{c}</b><span>{CERT_NOTES[c]}</span></li>
           ))}
         </ul>
-        <a className="fx-link" href={LINKS.certificates}>View our certificates <I n="arrow" size={18} stroke={2.2} /></a>
+        <a className="fx-link" href={PAGE.transparency}>More about transparency <I n="arrow" size={18} stroke={2.2} /></a>
       </div>
     </section>
   )

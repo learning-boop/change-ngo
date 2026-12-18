@@ -50,11 +50,11 @@ type Menu = { label: string; href?: string; items?: MenuItem[]; groups?: [string
 const toItem = (p: Init): [string, string] => [p.name, '#' + slug(p.name)]
 const OUR_OWN: [string, string][] = [['Give Hope', '#give-hope'], ['NGO Navigator', '#our-initiatives'], ['IndiaNGOs', '#our-initiatives']]
 /** The small links along the bottom of every page. */
-const LEGAL: [string, string][] = [['Privacy policy', PAGE.privacy], ['Terms of use', PAGE.terms], ['Credits & copyright', PAGE.credits], ['Sitemap', PAGE.sitemap]]
-/** The top menu, following Change NGO's site plan. Pages in the plan that have no content yet are left out. */
+const LEGAL: [string, string][] = [['Guidelines', PAGE.guidelines], ['Privacy policy', PAGE.privacy], ['Terms of use', PAGE.terms], ['Credits & copyright', PAGE.credits], ['Sitemap', PAGE.sitemap]]
+/** The top menu, following Change NGO's site plan. */
 export const MENU: Menu[] = [
-  { label: 'About us', items: [['About Change NGO', `${ABOUT_PAGE}#who`], ['Our founders', `${ABOUT_PAGE}#founders`], ['Our people', `${ABOUT_PAGE}#people`], ['Vision & mission', `${ABOUT_PAGE}#purpose`],
-    ['Our impact', `${ABOUT_PAGE}#impact`], ['Certifications', LINKS.certificates], ['Questions', `${ABOUT_PAGE}#faq`], ['Contact us', PAGE.contact]] },
+  { label: 'About us', items: [['About Change NGO', `${ABOUT_PAGE}#who`], ['Our founders', `${ABOUT_PAGE}#founders`], ['Leadership & people', PAGE.people], ['Vision & mission', `${ABOUT_PAGE}#purpose`],
+    ['Our impact', `${ABOUT_PAGE}#impact`], ['Recognition & awards', PAGE.awards], ['Our partners', PAGE.partners], ['Financials & transparency', PAGE.transparency], ['Certifications', LINKS.certificates], ['Questions', `${ABOUT_PAGE}#faq`], ['Contact us', PAGE.contact]] },
   { label: 'Our work', groups: [
     ['Projects', '#all-projects', PROJECTS.map(toItem)],
     ['Programmes', '#all-programmes', PROGRAMMES.map(toItem)],
@@ -62,7 +62,7 @@ export const MENU: Menu[] = [
     ['Initiatives', '#our-initiatives', OUR_OWN],
     ['Inspiration', '#inspiration', [['Stories that inspire us', '#inspiration'], ['Stories of change', '#stories']]],
   ] },
-  { label: 'Change network', items: [['District teams', '#districts'], ['Join the network', () => openJoin()], ['NGO network', '#our-initiatives'], ['Partners & collaborations', LINKS.partner]] },
+  { label: 'Change network', items: [['District teams', '#districts'], ['Join the network', () => openJoin()], ['NGO network', '#our-initiatives'], ['Partners & collaborations', PAGE.partners]] },
   { label: 'Give for change', hot: true, items: [['Ways to give', PAGE.give], ['Donate online', () => openDonate()], ['Active campaigns', '#donate'], ['Give Hope', '#give-hope'], ['Sponsor a child', `${PAGE.give}#child`], ['Sponsor a school', `${PAGE.give}#school`],
     ['Give on an occasion', `${PAGE.give}#occasion`], ['Donate in honour or memory', `${PAGE.give}#honour`], ['Fundraise with us', `${PAGE.give}#fundraise`]] },
   { label: 'Get involved', items: [['Become a Changer', `${PAGE.involved}#changer`], ['Individual support', `${PAGE.involved}#individual`], ['Volunteers & internships', LINKS.volunteer], ['Corporate partnerships', LINKS.partner], ['School partnerships', `${PAGE.involved}#schools`],
@@ -1156,7 +1156,7 @@ export function WhatsApp() {
 }
 
 /* ---------------- footer ---------------- */
-const QUICK: [string, string][] = [['About us', ABOUT_PAGE], ['Stories', '#stories'], ['Photo gallery', PAGE.gallery], ['Press & media', PAGE.press], ['Inspiration', '#inspiration'], ['District teams', '#districts'], ['Certifications', LINKS.certificates]]
+const QUICK: [string, string][] = [['About us', ABOUT_PAGE], ['Leadership & people', PAGE.people], ['Partners', PAGE.partners], ['Transparency', PAGE.transparency], ['Stories', '#stories'], ['Photo gallery', PAGE.gallery], ['Press & media', PAGE.press], ['Inspiration', '#inspiration'], ['District teams', '#districts']]
 const INVOLVED: [string, string][] = [['Ways to give', PAGE.give], ['Ways to help', PAGE.involved], ['Volunteer with us', LINKS.volunteer], ['Partner with us (CSR)', LINKS.partner], ['Nominate a hero', LINKS.nominate]]
 /** The footer's lists, the same groups as "Our work" in the menu: the heading, its class, where the heading goes,
     and every name with its link (a click goes to its card). */

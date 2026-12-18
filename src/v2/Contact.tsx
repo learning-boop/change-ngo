@@ -16,6 +16,9 @@ const TOPICS: [string, string, string][] = [
   ['fundraise', 'Fundraising for Change NGO', 'Your idea, the date, and how we can help'],
   ['donation', 'A donation or receipt', 'The date and amount of your gift, and your question. Please don’t write card or bank details here.'],
   ['media', 'Press and media', 'Your publication, your question and your deadline'],
+  ['award', 'An award nomination', 'Which award, who you are nominating, where they live and what they have done'],
+  ['people', 'Joining as a member, mentor or ambassador', 'Which one, a few lines about you, and where you live'],
+  ['accounts', 'Our accounts and reports', 'What you would like to know'],
   ['careers', 'Careers', 'The work you do, and the work you are looking for'],
 ]
 const ENQUIRIES: [string, string, string][] = [

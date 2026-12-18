@@ -16,8 +16,8 @@ const Mail = () => <a href="mailto:info@change.ngo">info@change.ngo</a>
 const Tel = () => <a href="tel:08666666660">0866 666 6660</a>
 const Out = ({ to, children }: { to: string; children: ReactNode }) => <a href={to} target="_blank" rel="noopener noreferrer">{children}</a>
 
-type Part = [string, string, ReactNode]   // id, heading, words
-function Doc({ here, title, mark, lede, parts, dated }: { here: string; title: string; mark: string; lede: string; parts: Part[]; dated?: boolean }) {
+export type Part = [string, string, ReactNode]   // id, heading, words
+export function Doc({ here, title, mark, lede, parts, dated }: { here: string; title: string; mark: string; lede: string; parts: Part[]; dated?: boolean }) {
   return (
     <Page>
       <PageHead here={here} title={title} mark={mark}>

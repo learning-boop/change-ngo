@@ -7,6 +7,11 @@
   <url><loc>https://change-ngo.vercel.app/contact</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://change-ngo.vercel.app/gallery</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://change-ngo.vercel.app/press</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://change-ngo.vercel.app/people</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://change-ngo.vercel.app/awards</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://change-ngo.vercel.app/partners</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://change-ngo.vercel.app/transparency</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://change-ngo.vercel.app/guidelines</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://change-ngo.vercel.app/privacy</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
   <url><loc>https://change-ngo.vercel.app/terms</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
   <url><loc>https://change-ngo.vercel.app/credits</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
