@@ -49,7 +49,7 @@
 .fx-split em .w>span{background:linear-gradient(var(--cn-yellow),var(--cn-yellow)) 0 88%/100% 34% no-repeat}
 .fx-split em{color:#000}
 /* founder: white panel with black words; the highlighted words get the yellow marker stroke */
-.fx-founder{background:#fff;color:#000;border-top:1px solid var(--f-line);border-bottom:1px solid var(--f-line)}
+.fx-founder{background:#fff;color:#000;border-top:1px solid var(--f-line)}
 .fx-founder :focus-visible{outline-color:#000}
 .fx-founder .big{color:#000}
 .fx-founder .big em{color:#000}
@@ -384,32 +384,6 @@ html.mo .fx-hero.in .fx-hero-proof:hover{transform:translateY(-3px);transition-d
 .fx-foot .fx-foot-contact h2 a{display:inline;color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none}
 .fx-foot .fx-foot-contact h2 a:hover{text-decoration:underline;text-decoration-color:var(--cn-yellow-d);text-decoration-thickness:3px;text-underline-offset:6px}
 
-/* ---------- the news line above the numbers ---------- */
-.fx-newsline{display:flex;align-items:stretch;background:#000;color:#fff;height:56px;overflow:hidden}
-.fx-newsline .lb{flex:none;display:flex;align-items:center;gap:10px;margin:0;padding:0 clamp(16px,2vw,28px) 0 max(var(--f-pad),calc((100vw - 1440px) / 2 + 48px));background:var(--cn-yellow);color:#000;
-  font-size:13px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
-.fx-newsline .lb i{width:8px;height:8px;border-radius:50%;background:#000}
-.fx-newsline .vw{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;display:flex;align-items:center}
-.fx-newsline .vw::-webkit-scrollbar{display:none}
-.fx-newsline .run{display:flex;width:max-content}
-.fx-newsline ul{display:flex;flex:none;list-style:none;margin:0;padding:0}
-.fx-newsline li{display:flex;align-items:center;gap:14px;padding:0 32px;font-size:15.5px;font-weight:600;white-space:nowrap;border-right:1px solid rgba(255,255,255,.28)}
-.fx-newsline li b{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cn-yellow)}
-.fx-newsline button{display:none;flex:none;width:56px;border:0;background:#000;color:#fff;cursor:pointer;place-items:center}
-.fx-newsline button:hover{color:var(--cn-yellow)}
-.fx-newsline button:focus-visible{outline:3px solid var(--cn-yellow);outline-offset:-5px}
-html.mo .fx-newsline .vw{overflow:hidden}
-html.mo .fx-newsline .run{animation:fx-marq 48s linear infinite}
-html.mo .fx-newsline .vw:hover .run,html.mo .fx-newsline.paused .run{animation-play-state:paused}
-html.mo .fx-newsline button{display:grid}
-html:not(.mo) .fx-newsline ul[aria-hidden]{display:none}
-@media (max-width:640px){
-  .fx-newsline{height:50px}
-  .fx-newsline .lb{padding:0 14px;font-size:12px;letter-spacing:.12em}
-  .fx-newsline li{padding:0 22px;font-size:14.5px;gap:10px}
-  .fx-newsline button{width:46px}
-}
-
 /* ---------- impact stories: the wall turns slowly by itself ----------
    --a belongs to the tile alone, so turning the wall does not restyle everything inside it */
 @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
@@ -425,7 +399,7 @@ html.mo .fx-wall:not(.merged) .fx-wall-cyl .t{will-change:transform}
 .fx-wall:not([data-join]) .fx-wall-btn:hover{background:#fff}
 
 /* ---------- tighter gaps between the sections ---------- */
-.fx-founder{padding:clamp(16px,1.4vw,22px) 0 clamp(36px,3.4vw,50px)}
+.fx-founder{padding:clamp(16px,1.4vw,22px) 0 clamp(16px,1.4vw,22px)}
 .fx-founder .fx-fd-top{margin-bottom:clamp(10px,.8vw,14px)}
 .fx-fd-show .fx-fd-who{margin:40px 0 8px}
 .fx-init{padding-top:clamp(40px,4vw,58px);padding-bottom:clamp(36px,3.4vw,48px)}
@@ -551,9 +525,9 @@ html.mo .fx-cv-name > div{animation:fx-cv-in .5s var(--ease)}
 .fx-init.all .fx-init-head{padding-left:0;padding-right:0}
 
 /* ---------- our own initiatives, with their logos, under the founders ---------- */
-.fx-own{display:flex;align-items:center;gap:clamp(20px,4vw,64px);margin-top:clamp(22px,2.4vw,34px);padding-top:clamp(20px,2vw,28px);border-top:1px solid var(--f-line)}
+.fx-own{display:flex;align-items:center;gap:clamp(20px,4vw,64px);margin-top:clamp(22px,2.4vw,34px);padding-block:clamp(20px,2vw,28px);border-block:1px solid var(--f-line)}
 .fx-own h3{flex:none;margin:0;font-size:clamp(20px,1.9vw,28px);font-weight:900;line-height:1.05;letter-spacing:-.01em;text-transform:uppercase;color:#000}
-.fx-own ul{flex:1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1.6fr 1.5fr;align-items:center}
+.fx-own ul{flex:1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1.1fr .9fr 1.5fr 1.4fr;align-items:center}
 .fx-own li{display:flex;align-items:center;justify-content:center;height:clamp(54px,5.4vw,78px);padding:0 clamp(10px,2vw,32px)}
 .fx-own li + li{border-left:1px solid var(--f-line)}
 /* black and white until you point at a logo; on phones, until the row reaches the middle of the screen */
@@ -561,6 +535,12 @@ html.mo .fx-cv-name > div{animation:fx-cv-in .5s var(--ease)}
 @media (hover:hover){ .fx-main > section .fx-own li:hover img{filter:grayscale(0) contrast(1) !important} }
 @media (hover:none){ .fx-main > section .fx-own.in-focus img{filter:grayscale(0) contrast(1) !important} }
 @media (max-width:900px){ .fx-own{flex-direction:column;align-items:stretch;gap:14px} }
+/* phones: two rows of two */
+@media (max-width:600px){
+  .fx-own ul{grid-template-columns:1fr 1fr;row-gap:14px}
+  .fx-own li{height:62px}
+  .fx-own li:nth-child(odd){border-left:0}
+}
 @media (max-width:350px){ .fx-cm .fx-label{margin-left:20px;font-size:9.5px;letter-spacing:.06em} }
 
 /* ---------- the state buttons, and Join Change NGO beside them ---------- */

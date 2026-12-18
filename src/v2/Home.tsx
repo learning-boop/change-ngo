@@ -47,7 +47,7 @@ export type MenuItem = [string, string | (() => void)]
 /** `groups`: the wide panel, with a heading over each list. `small`: shown in the phone menu only. */
 type Menu = { label: string; href?: string; items?: MenuItem[]; groups?: [string, string, MenuItem[]][]; hot?: boolean; small?: boolean }
 const toItem = (p: Init): [string, string] => [p.name, '#' + slug(p.name)]
-const OUR_OWN: [string, string][] = [['Give Hope', '#give-hope'], ['NGO Navigator', '#our-initiatives'], ['IndiaNGOs', '#our-initiatives']]
+const OUR_OWN: [string, string][] = [['Change Action Network', '#our-initiatives'], ['Give Hope', '#give-hope'], ['NGO Navigator', '#our-initiatives'], ['IndiaNGOs', '#our-initiatives']]
 /** The small links along the bottom of every page. */
 const LEGAL: [string, string][] = [['Guidelines', PAGE.guidelines], ['Privacy policy', PAGE.privacy], ['Terms of use', PAGE.terms], ['Credits & copyright', PAGE.credits], ['Sitemap', PAGE.sitemap]]
 /** The top menu, following Change NGO's site plan. */
@@ -240,38 +240,11 @@ function Hero({ watch }: { watch: () => void }) {
   )
 }
 
-/* ---------------- the news line that runs across the black band ----------------
-   From Change NGO's own news and stories. Newest first; add a line at the top of HEADLINES. */
-const HEADLINES: [string, string][] = [
-  ['Education', 'Over 800 girls join robotics and coding bootcamps across 15 government schools'],
-  ['Health', 'Mobile medical vans screen over 3,200 senior citizens and pregnant women in 40+ remote hamlets'],
-  ['Environment', 'Green Andhra campaign: over 10,000 trees planted along canals and around schools'],
-  ['Water', 'A water plant for Vijay Mary School for the Blind'],
-]
-function NewsLine() {
-  const [paused, setPaused] = useState(false)
-  const line = (copy: boolean) => (
-    <ul aria-hidden={copy || undefined}>
-      {HEADLINES.map(([tag, t]) => <li key={t}><b>{tag}</b>{t}</li>)}
-    </ul>
-  )
-  return (
-    <div className={`fx-newsline${paused ? ' paused' : ''}`} role="region" aria-label="Latest news">
-      <p className="lb"><i aria-hidden="true" />News</p>
-      <div className="vw"><div className="run">{line(false)}{line(true)}</div></div>
-      <button type="button" onClick={() => setPaused(p => !p)} aria-label={paused ? 'Play the news line' : 'Pause the news line'}>
-        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d={paused ? 'M8 5.5v13l11-6.5Z' : 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z'} fill="currentColor" /></svg>
-      </button>
-    </div>
-  )
-}
-
-/* ---------------- news line + numbers + panorama ---------------- */
+/* ---------------- the film of Vijayawada ---------------- */
 function Numbers() {
   return (
     <section className="fx-numbers" id="vijayawada" aria-labelledby="nu-title">
-      <NewsLine />
-      <h2 id="nu-title" className="fx-sr">News from Vijayawada</h2>
+      <h2 id="nu-title" className="fx-sr">Vijayawada, our home city</h2>
       <CityFilm />
     </section>
   )
@@ -504,6 +477,7 @@ function ChangeMakers() {
 }
 /** Change NGO's own initiatives, under the founders: name, logo file in public/images, width, height. */
 const OWN: [string, string, number, number][] = [
+  ['CAN, Change Action Network', 'logo-can', 640, 272],
   ['Give Hope', 'logo-givehope', 203, 134],
   ['NGO Navigator', 'logo-ngo-navigator', 640, 99],
   ['IndiaNGOs, NGO Directory', 'logo-india-ngos', 640, 134],

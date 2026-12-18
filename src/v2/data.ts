@@ -35,7 +35,7 @@ export const INITS: Init[] = [
 export const PROJECTS: Init[] = [
   { name: 'Annapurna', sub: 'Food Distribution', icon: 'bowl', cat: 'com', photo: 'master-sai', pos: '38% 35%' },
   { name: 'Arogya', sub: 'Health for All', icon: 'pulse', cat: 'hea', photo: 'child-health', pos: '70% 40%' },
-  { name: 'Ekatha', sub: 'Unity', icon: 'people', cat: 'com', photo: null, soon: true },
+  { name: 'Ekatha', sub: 'Unity', icon: 'people', cat: 'com', photo: 'ekatha', pos: '50% 50%', soon: true },
   { name: 'Haritha', sub: 'Green India', icon: 'leaf', cat: 'env', photo: 'news-green-andhra' },
   { name: 'Jeeva', sub: 'For Animals', icon: 'paw', cat: 'env', photo: 'jeeva', pos: '30% 45%' },
   { name: 'Nyaya', sub: 'Justice for All', icon: 'shield', cat: 'com', photo: 'hero-reach', pos: '55% 50%' },
