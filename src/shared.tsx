@@ -22,13 +22,15 @@ export const img = (name: string) => `/images/${name}.webp`
 /** Pages built in this project. Nothing links to the old change.ngo website. */
 export const HOME = '/'
 export const ABOUT_PAGE = '/about'
+/** The other pages: one .html file each in the project folder, all drawn by src/pages-main.tsx. */
+export const PAGE = { involved: '/get-involved', give: '/give', contact: '/contact', privacy: '/privacy', terms: '/terms', credits: '/credits', sitemap: '/sitemap' }
 
 /** Where each call to action goes. Pages that don't exist here yet point to a section or an email instead. */
 export const mail = (subject: string) => `mailto:info@change.ngo?subject=${encodeURIComponent(subject)}`
 export const LINKS = {
   donate: '/#donate',              // the donation box on the home page
-  volunteer: mail('I would like to volunteer'),
-  partner: mail('Partnering with Change NGO (CSR)'),
+  volunteer: `${PAGE.involved}#volunteer`,
+  partner: `${PAGE.involved}#corporate`,
   nominate: mail('Award nomination'),
   contact: '#contact',             // contact details in the footer of every page
   programs: '/#programs',

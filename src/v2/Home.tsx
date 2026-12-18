@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
-import { ABOUT_PAGE, Counter, HOME, LINKS, Logo, SOCIAL, STORY_VIDEO, img, inr, mail, useReveal, useTouchColour } from '../shared'
+import { ABOUT_PAGE, Counter, HOME, LINKS, Logo, PAGE, SOCIAL, STORY_VIDEO, img, inr, mail, useReveal, useTouchColour } from '../shared'
 import { I } from './icons'
 import { useFilmLoop } from './FilmHero'
 import LogoGlobe from './LogoGlobe'
@@ -44,16 +44,17 @@ export const at = (base: string, h: string) => (h.startsWith('#') ? base + h : h
 const ext = (h: string) => (h.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})
 
 /** A menu line: its name, and an address or something to do (open the donate form or the join form). */
-type MenuItem = [string, string | (() => void)]
+export type MenuItem = [string, string | (() => void)]
 /** `groups`: the wide panel, with a heading over each list. `small`: shown in the phone menu only. */
 type Menu = { label: string; href?: string; items?: MenuItem[]; groups?: [string, string, MenuItem[]][]; hot?: boolean; small?: boolean }
 const toItem = (p: Init): [string, string] => [p.name, '#' + slug(p.name)]
 const OUR_OWN: [string, string][] = [['Give Hope', '#give-hope'], ['NGO Navigator', '#our-initiatives'], ['IndiaNGOs', '#our-initiatives']]
-/** The top menu, following Change NGO's site plan. Pages in the plan that have no content yet are left out;
-    requests we have no form for open an email to Change NGO with the subject filled in. */
-const MENU: Menu[] = [
+/** The small links along the bottom of every page. */
+const LEGAL: [string, string][] = [['Privacy policy', PAGE.privacy], ['Terms of use', PAGE.terms], ['Credits & copyright', PAGE.credits], ['Sitemap', PAGE.sitemap]]
+/** The top menu, following Change NGO's site plan. Pages in the plan that have no content yet are left out. */
+export const MENU: Menu[] = [
   { label: 'About us', items: [['About Change NGO', `${ABOUT_PAGE}#who`], ['Our founders', `${ABOUT_PAGE}#founders`], ['Our people', `${ABOUT_PAGE}#people`], ['Vision & mission', `${ABOUT_PAGE}#purpose`],
-    ['Our impact', `${ABOUT_PAGE}#impact`], ['Certifications', LINKS.certificates], ['Questions', `${ABOUT_PAGE}#faq`]] },
+    ['Our impact', `${ABOUT_PAGE}#impact`], ['Certifications', LINKS.certificates], ['Questions', `${ABOUT_PAGE}#faq`], ['Contact us', PAGE.contact]] },
   { label: 'Our work', groups: [
     ['Projects', '#all-projects', PROJECTS.map(toItem)],
     ['Programmes', '#all-programmes', PROGRAMMES.map(toItem)],
@@ -62,12 +63,12 @@ const MENU: Menu[] = [
     ['Inspiration', '#inspiration', [['Stories that inspire us', '#inspiration'], ['Stories of change', '#stories']]],
   ] },
   { label: 'Change network', items: [['District teams', '#districts'], ['Join the network', () => openJoin()], ['NGO network', '#our-initiatives'], ['Partners & collaborations', LINKS.partner]] },
-  { label: 'Give for change', hot: true, items: [['Donate online', () => openDonate()], ['Active campaigns', '#donate'], ['Give Hope', '#give-hope'], ['Sponsor a child', () => openDonate('Sponsor a child')], ['Sponsor a school', () => openDonate('Sponsor a school')],
-    ['Donate in honour or memory', () => openDonate('A gift in honour or memory of someone')], ['Fundraise with us', mail('I would like to fundraise for Change NGO')]] },
-  { label: 'Get involved', items: [['Become a Changer', () => openJoin()], ['Volunteers & internships', LINKS.volunteer], ['Corporate partnerships', LINKS.partner], ['School partnerships', mail('School partnership with Change NGO')],
-    ['Start a chapter', mail('I would like to start a Change NGO chapter')], ['Nominate a hero', LINKS.nominate], ['Careers', mail('Careers at Change NGO')]] },
+  { label: 'Give for change', hot: true, items: [['Ways to give', PAGE.give], ['Donate online', () => openDonate()], ['Active campaigns', '#donate'], ['Give Hope', '#give-hope'], ['Sponsor a child', `${PAGE.give}#child`], ['Sponsor a school', `${PAGE.give}#school`],
+    ['Give on an occasion', `${PAGE.give}#occasion`], ['Donate in honour or memory', `${PAGE.give}#honour`], ['Fundraise with us', `${PAGE.give}#fundraise`]] },
+  { label: 'Get involved', items: [['Become a Changer', `${PAGE.involved}#changer`], ['Individual support', `${PAGE.involved}#individual`], ['Volunteers & internships', LINKS.volunteer], ['Corporate partnerships', LINKS.partner], ['School partnerships', `${PAGE.involved}#schools`],
+    ['Start a chapter', `${PAGE.involved}#chapter`], ['Nominate a hero', LINKS.nominate], ['Careers', `${PAGE.involved}#careers`]] },
   { label: 'Media & gallery', items: [['Photo stories', '#stories'], ['Instagram reels', '#instagram'], ['Videos & Shorts', '#youtube'], ['News & updates', '#news']] },
-  { label: 'Contact us', href: '#contact', small: true },
+  { label: 'Contact us', href: PAGE.contact, small: true },
 ]
 
 /** Go to a programme card. The cards stick and stack, so once one has been passed the browser thinks it is
@@ -1156,10 +1157,10 @@ export function WhatsApp() {
 
 /* ---------------- footer ---------------- */
 const QUICK: [string, string][] = [['About us', ABOUT_PAGE], ['Stories', '#stories'], ['Inspiration', '#inspiration'], ['District teams', '#districts'], ['Certifications', LINKS.certificates]]
-const INVOLVED: [string, string][] = [['Donate to a cause', '#donate'], ['Give Hope', '#give-hope'], ['Volunteer with us', LINKS.volunteer], ['Partner with us (CSR)', LINKS.partner], ['Nominate a hero', LINKS.nominate]]
+const INVOLVED: [string, string][] = [['Ways to give', PAGE.give], ['Ways to help', PAGE.involved], ['Volunteer with us', LINKS.volunteer], ['Partner with us (CSR)', LINKS.partner], ['Nominate a hero', LINKS.nominate]]
 /** The footer's lists, the same groups as "Our work" in the menu: the heading, its class, where the heading goes,
     and every name with its link (a click goes to its card). */
-const FOOT_WORK: [string, string, string, [string, string][]][] = [
+export const FOOT_WORK: [string, string, string, [string, string][]][] = [
   ['Projects', 'projects', '#all-projects', PROJECTS.map(toItem)],
   ['Programmes', 'progs', '#all-programmes', PROGRAMMES.map(toItem)],
   ['Concepts', 'concepts', '#programmes', CONCEPTS.map(toItem)],
@@ -1209,7 +1210,7 @@ export function Footer({ base = '' }: { base?: string }) {
             <ul>{INVOLVED.map(([l, h]) => <li key={l}><a href={at(base, h)}>{l}</a></li>)}</ul>
           </nav>
           <div className="fx-foot-contact fx-foot-more">
-            <h2>Contact</h2>
+            <h2><a href={PAGE.contact}>Contact</a></h2>
             <address><I n="pin" size={20} stroke={1.8} /><span>30-20-31/A, Nehru Street, Sitaramapuram,<br />Vijayawada – 520004, Andhra Pradesh</span></address>
             <a href="mailto:info@change.ngo"><I n="mail" size={20} stroke={1.8} /><span>info@change.ngo</span></a>
             <a href="tel:08666666660"><I n="phone" size={20} stroke={1.8} /><span>0866 666 6660</span></a>
@@ -1224,6 +1225,7 @@ export function Footer({ base = '' }: { base?: string }) {
         </div>
         <div className="fx-foot-base">
           <p>© {new Date().getFullYear()} Change NGO. All rights reserved.</p>
+          <nav aria-label="About this site"><ul>{LEGAL.map(([l, h]) => <li key={l}><a href={h}>{l}</a></li>)}</ul></nav>
           <p className="certs">80G · 12A · NITI Aayog · CSR · ISO 9001:2015</p>
           <p className="tag">People · Programmes · Impact</p>
         </div>
@@ -1296,8 +1298,9 @@ function FilmModal({ film, close }: { film: Film | null; close: () => void }) {
 /* ---------------- phone tab bar ---------------- */
 const TABS: [string, string, string][] = [['top', 'Home', 'home'], ['initiatives', 'Our work', 'grid'], ['give-hope', 'Donate', 'donate'], ['stories', 'Impact', 'chart']]
 export function TabBar({ openMenu, base = '' }: { openMenu: () => void; base?: string }) {
-  const [active, setActive] = useState('top')
+  const [active, setActive] = useState(base ? '' : 'top')   // on other pages no home section is marked
   useEffect(() => {
+    if (base) return
     const els = TABS.map(([id]) => document.getElementById(id)).filter(Boolean) as HTMLElement[]
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setActive(e.target.id === 'give-hope' ? 'stories' : e.target.id) }), { rootMargin: '-45% 0px -50% 0px' })
     els.forEach(el => io.observe(el))

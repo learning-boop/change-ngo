@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { I } from './icons'
 import { STATES } from './districts'
+import { PAGE } from '../shared'
 
 /* ============================================================
    The "Join Change NGO" form. openJoin(state, district) opens it,
@@ -11,10 +12,10 @@ import { STATES } from './districts'
    ============================================================ */
 const WHATSAPP = '919885933339'
 const OTHER = 'Another place'
-const ROLES = ['Volunteer', 'District Coordinator', 'Partner or CSR', 'Something else']
+const ROLES = ['Volunteer', 'Intern', 'District Coordinator', 'Partner or CSR', 'Something else']
 const NOTE_MAX = 200
 
-export const openJoin = (state?: string, district?: string) => window.dispatchEvent(new CustomEvent('cn-join', { detail: { state, district } }))
+export const openJoin = (state?: string, district?: string, role?: 'Volunteer' | 'Intern' | 'District Coordinator') => window.dispatchEvent(new CustomEvent('cn-join', { detail: { state, district, role } }))
 
 type Key = 'name' | 'phone' | 'email' | 'district'
 export function JoinForm() {
@@ -31,8 +32,9 @@ export function JoinForm() {
 
   useEffect(() => {
     const on = (e: Event) => {
-      const d = (e as CustomEvent<{ state?: string; district?: string }>).detail
+      const d = (e as CustomEvent<{ state?: string; district?: string; role?: string }>).detail
       if (d?.state) { setState(d.state); setDistrict(d.district ?? '') }
+      if (d?.role) setRole(d.role)
       setErrs({}); setSent(false)
       document.querySelector('.fx-cursor')?.classList.remove('on')
       dlg.current?.showModal()
@@ -129,7 +131,7 @@ export function JoinForm() {
               <small className="dn-count" aria-live="polite">{note.length} / {NOTE_MAX}</small>
             </label>
             <button type="submit" className="dn-go"><I n="whatsapp" size={20} stroke={1.8} />Send on WhatsApp</button>
-            <p className="dn-small"><I n="shield" size={16} stroke={2} />Your details go only to the Change NGO team, in your own WhatsApp message.</p>
+            <p className="dn-small"><I n="shield" size={16} stroke={2} /><span>Your details go only to the Change NGO team, in your own WhatsApp message. <a href={PAGE.privacy}>Privacy policy</a></span></p>
           </form>
         )}
       </div>

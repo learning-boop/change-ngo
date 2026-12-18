@@ -68,6 +68,7 @@
 .dn-go:disabled{opacity:.6;cursor:progress}
 .dn-small{display:flex;align-items:flex-start;gap:8px;margin:14px 0 0;font-size:12.5px;line-height:1.5;color:var(--f-body,#555)}
 .dn-small svg{flex:none;margin-top:1px}
+.dn-small a{color:#000;font-weight:700;white-space:nowrap}
 
 .dn-msg{text-align:center;padding:10px 0 4px}
 .dn-msg h2{padding:0 20px;margin-bottom:14px}

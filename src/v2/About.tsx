@@ -66,9 +66,9 @@ const FAQ: [string, ReactNode][] = [
   ['Where does Change NGO work?',
     <>Our headquarters and most of our work are in Andhra Pradesh, India. Founders and supporters in the United Kingdom, Canada and the UAE help us reach further.</>],
   ['How can I volunteer?',
-    <><a href={LINKS.volunteer}>Email us</a> or call <a href="tel:08666666660">0866 666 6660</a> and tell us where you’d like to help.</>],
+    <>See <a href={LINKS.volunteer}>how to volunteer</a>, or call <a href="tel:08666666660">0866 666 6660</a> and tell us where you’d like to help.</>],
   ['Can my company partner with you on CSR?',
-    <>Yes. Change NGO is registered to receive CSR funds and works with companies on CSR, grants and employee volunteering. <a href={LINKS.partner}>Write to us about a partnership</a>.</>],
+    <>Yes. Change NGO is registered to receive CSR funds and works with companies on CSR, grants and employee volunteering. <a href={LINKS.partner}>See how we partner with companies</a>.</>],
   ['How do I nominate someone for an award?',
     <>Every year we present the Life Changer, Life Saver and Swachh Maan awards. <a href={LINKS.nominate}>Email us your nomination</a>.</>],
 ]

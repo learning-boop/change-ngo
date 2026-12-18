@@ -125,6 +125,7 @@ const LIC = {
   cc0: ['CC0', 'https://creativecommons.org/publicdomain/zero/1.0/'],
   pd: ['public domain', ''],
 }
+export const INSPIRATION_PHOTOS = STORIES.map(s => ({ what: s.name, by: s.by, file: s.file, lic: LIC[s.lic][0], url: LIC[s.lic][1] }))
 export function InspirationCredits() {
   return (
     <p>

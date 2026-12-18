@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { I } from './icons'
 import { CAUSES } from './data'
+import { PAGE } from '../shared'
 
 /* ============================================================
    The donate form. Every Donate button opens it (openDonate()).
@@ -16,7 +17,9 @@ import { CAUSES } from './data'
    Until a key is set, the form still takes the details and offers to
    send them to the team on WhatsApp, so no gift is lost.
    ============================================================ */
-const RAZORPAY_KEY = ''
+const RAZORPAY_KEY: string = ''
+/** True once online payment is switched on. The Give and Privacy pages choose their words by it. */
+export const PAY_ON = RAZORPAY_KEY !== ''
 const WHATSAPP = '919885933339'
 
 const AMOUNTS = [500, 1000, 2500, 5000]
@@ -250,7 +253,7 @@ export function DonateForm() {
             <button type="submit" className="dn-go" disabled={step === 'paying'}>
               {step === 'paying' ? 'Opening payment…' : <>Donate {amount >= MIN ? inr(amount) : ''} <I n="arrow" size={20} stroke={2.2} /></>}
             </button>
-            <p className="dn-small"><I n="shield" size={16} stroke={2} />Secure payment by UPI, card or net banking. Donations are eligible for tax benefit under Section 80G.</p>
+            <p className="dn-small"><I n="shield" size={16} stroke={2} /><span>Secure payment by UPI, card or net banking. Donations are eligible for tax benefit under Section 80G. <a href={PAGE.privacy}>Privacy policy</a></span></p>
           </form>
         )}
       </div>

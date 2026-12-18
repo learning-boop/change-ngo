@@ -27,6 +27,10 @@ const PLACES: [string, string, string, string[]][] = [
   ['The city and Ambedkar statue', 'Saiphani02', 'Aerial_view_of_Vijayawada_city_and_Ambedkar_statue.jpg', BY],
 ]
 
+/** One photograph to credit, for the Credits page. */
+export type Credit = { what: string; by: string; file: string; lic: string; url: string }
+export const FILM_PHOTOS: Credit[] = PLACES.map(([what, by, file, [lic, url]]) => ({ what, by, file, lic, url }))
+
 export default function CityFilm() {
   const ref = useRef<HTMLVideoElement>(null)
   const [src, setSrc] = useState('')
