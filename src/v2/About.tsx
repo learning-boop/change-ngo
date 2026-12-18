@@ -21,6 +21,14 @@ const FOUNDER_WORDS: Record<string, { label: string; text: string; quote?: boole
   'M. Chandra Sekhar': { label: 'Founder',
     text: 'One of the three founders who started Change NGO in 2023, helping the work reach further, so that more families in need find care close to home.' },
 }
+/* A saying by a well-known person on each founder's card, always with that person's name so it is not read as
+   the founder's own words. Sources: Gurajada's poem "Desamunu Preminchumanna" (our English); Vivekananda's letter
+   to the Maharaja of Mysore, 23 June 1894; the moral of Aesop's "The Lion and the Mouse". */
+const SAYINGS: Record<string, { q: string; by: string; who: string }> = {
+  'M. Tirumala Rao': { q: 'A country is not its soil. A country is its people.', by: 'Gurajada Apparao', who: 'Telugu poet' },
+  'M. Sri Hari Krishna': { q: 'They alone live who live for others.', by: 'Swami Vivekananda', who: 'Letter, 1894' },
+  'M. Chandra Sekhar': { q: 'A kindness is never wasted.', by: 'Aesop', who: 'The Lion and the Mouse' },
+}
 const FOUNDER_ORDER = ['M. Tirumala Rao', 'M. Sri Hari Krishna', 'M. Chandra Sekhar']
 
 const VALUES: [string, string, string][] = [
@@ -199,6 +207,10 @@ function Founders() {
             <article key={f.name} className={`ab2-fs-say${n === k ? ' on' : ''}`} aria-hidden={n !== k}>
               <p className="ab2-fs-label">{f.label} · {f.country}</p>
               <h3>{f.name}</h3>
+              <figure className="ab2-fs-saying">
+                <blockquote>“{SAYINGS[f.name].q}”</blockquote>
+                <figcaption><b>{SAYINGS[f.name].by}</b><span>{SAYINGS[f.name].who}</span></figcaption>
+              </figure>
               {f.quote ? <span className="ab2-fs-mark" aria-hidden="true">”</span> : <span className="ab2-fs-gap" aria-hidden="true" />}
               <p className="ab2-fs-text">
                 {f.text.split(' ').map((w, i) => <span key={i} style={{ '--i': i } as CSSProperties}>{w} </span>)}

@@ -57,6 +57,10 @@
 .ab2-fs-say.on{opacity:1;visibility:visible;transition:opacity .6s ease .25s,visibility 0s}
 .ab2-fs-label{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--f-body)}
 .ab2-fs-say h3{margin:0;font-family:var(--f-sans);font-weight:700;font-size:clamp(26px,2.4vw,38px);line-height:1.15;letter-spacing:-.01em;color:#000}
+.ab2-fs-saying{margin:auto 0 0;padding-left:clamp(18px,1.5vw,24px);border-left:4px solid var(--cn-yellow)}
+.ab2-fs-saying blockquote{margin:0;font-weight:800;font-size:clamp(24px,2.15vw,34px);line-height:1.2;letter-spacing:-.015em;color:#000;text-wrap:balance}
+.ab2-fs-saying figcaption{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:14px;font-size:13px;line-height:1.4;color:var(--f-body)}
+.ab2-fs-saying figcaption b{font-weight:700;color:#000}
 .ab2-fs-mark{display:block;margin:auto 0 0;font-family:Georgia,serif;font-weight:700;font-size:96px;line-height:.5;color:var(--cn-yellow);padding-top:20px}
 .ab2-fs-gap{display:block;margin:auto 0 8px;width:56px;border-bottom:2px solid var(--cn-yellow)}
 .ab2-fs-text{margin:26px 0 0;font-size:clamp(17px,1.35vw,21px);line-height:1.62;color:#1a1a1a}
@@ -78,11 +82,20 @@
   .ab2-fs-card{left:14px;right:14px;width:auto;top:auto;bottom:calc(84px + env(safe-area-inset-bottom));height:42svh;border-radius:12px}
   .ab2-fs-say{padding:22px 22px 20px}
   .ab2-fs-say h3{font-size:24px}
+  .ab2-fs-saying{padding-left:12px;border-left-width:3px}
+  .ab2-fs-saying blockquote{font-size:17px}
+  .ab2-fs-saying figcaption{margin-top:5px;font-size:12px}
   .ab2-fs-mark{font-size:70px;padding-top:8px}
   .ab2-fs-text{margin-top:14px;font-size:15px;line-height:1.55}
   .ab2-fs-steps{left:auto;right:14px;bottom:auto;top:78px;padding:6px 10px}
   .ab2-fs-steps button{width:30px}
 }
+/* the saying: larger on tablets, tighter on phones and short screens, and left out where there is no room for it */
+@media (min-width:601px) and (max-width:900px){ .ab2-fs-saying{padding-left:18px} .ab2-fs-saying blockquote{font-size:27px} .ab2-fs-saying figcaption{margin-top:10px;font-size:13px} }
+@media (max-width:600px){ .ab2-fs-say{padding-bottom:16px} .ab2-fs-mark{font-size:44px;padding-top:0} .ab2-fs-text{margin-top:6px} }
+@media (max-width:600px) and (max-height:779px){ .ab2-fs-saying{display:none} }
+@media (min-width:901px) and (max-height:760px){ .ab2-fs-say{padding-top:28px;padding-bottom:26px} .ab2-fs-saying blockquote{font-size:23px} .ab2-fs-saying figcaption{margin-top:8px} .ab2-fs-mark{font-size:60px;padding-top:0} .ab2-fs-text{margin-top:12px;font-size:17px;line-height:1.5} }
+@media (min-width:901px) and (max-height:580px){ .ab2-fs-saying{display:none} }
 
 /* ---------- 4. the faces behind our work ---------- */
 .ab2-faces{background:var(--f-paper)}
