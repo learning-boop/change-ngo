@@ -19,7 +19,7 @@ import { JoinForm } from './Join'
    serif for "lives." and the founder's words, photos cut on a
    slant. Order: hero (our film in a slanted frame), red band,
    numbers, panorama, all the initiatives as slanted cards,
-   founder, stories + gallery, certifications, Give Hope, footer.
+   founder, stories + gallery, Give Hope, footer.
    The earlier designs: HomeE.tsx (model E), FilmHero.tsx.
    ============================================================ */
 
@@ -53,7 +53,7 @@ const MENU: Menu[] = [
   { label: 'Programs', items: [['All programs', '#programmes'], ...PROGRAMS.map(toItem)] },
   { label: 'Projects', items: [['All projects', '#initiatives'], ...PROJECTS.map(toItem)] },
   { label: 'Stories', href: '#stories' },
-  { label: 'Get Involved', items: [['Volunteer with us', LINKS.volunteer], ['Partner with us (CSR)', LINKS.partner], ['Donate on Give Hope', '#give-hope'], ['Certifications', '#certifications']] },
+  { label: 'Get Involved', items: [['Volunteer with us', LINKS.volunteer], ['Partner with us (CSR)', LINKS.partner], ['Donate on Give Hope', '#give-hope'], ['Certifications', LINKS.certificates]] },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -149,7 +149,7 @@ export function Header({ open, setOpen, query, setQuery, base = '' }: { open: bo
   )
 }
 
-/** The registrations under the hero buttons, in short (the full list is in the certifications section). */
+/** The registrations under the hero buttons, in short (the full list is on the About page). */
 const HERO_TRUST = [['Reg. No.', '54/2023 BK4'], ['CSR', 'CSR00059755'], ['80G', 'Tax benefit'], ['NITI Aayog', 'AP/2023/0379920'], ['ISO', '9001:2015'], ['12A', 'Registered']] as const
 
 /* ---------------- hero: words on paper, our film in a slanted frame ---------------- */
@@ -186,7 +186,7 @@ function Hero({ watch }: { watch: () => void }) {
           </ul>
         </div>
       </div>
-      <a className="fx-hero-proof" href="#impact" aria-label="50,000+ lives touched across Andhra Pradesh. See our impact">
+      <a className="fx-hero-proof" href="#stories" aria-label="50,000+ lives touched across Andhra Pradesh. See our impact">
         <span className="av" aria-hidden="true">{['campaign-girl', 'ankur', 'vikas-grandmother'].map(n => <img key={n} src={img(n)} alt="" />)}</span>
         <span className="tx"><b><Counter to={50000} suffix="+" /></b><small>lives touched across Andhra Pradesh</small></span>
       </a>
@@ -234,24 +234,11 @@ function NewsLine() {
 }
 
 /* ---------------- news line + numbers + panorama ---------------- */
-const SMALL: [number, string][] = [[500, 'Volunteers'], [100, 'Schools engaged'], [25, 'Ongoing projects'], [10, 'Communities']]
 function Numbers() {
   return (
     <section className="fx-numbers" id="impact" aria-labelledby="nu-title">
       <NewsLine />
-      <h2 id="nu-title" className="fx-sr">Our impact</h2>
-      <div className="h2-wrap fx-num-in">
-        <div className="fx-big reveal">
-          <b><Counter to={50000} suffix="+" /></b>
-          <span><i aria-hidden="true" />Lives touched</span>
-          <i className="pg" aria-hidden="true" />
-        </div>
-        <ul className="fx-small">
-          {SMALL.map(([v, l], k) => (
-            <li key={l} className="reveal" style={{ transitionDelay: `${k * 0.08}s`, '--k': k } as CSSProperties}><b><Counter to={v} suffix="+" /></b><span>{l}</span><i className="pg" aria-hidden="true" /></li>
-          ))}
-        </ul>
-      </div>
+      <h2 id="nu-title" className="fx-sr">News from Vijayawada</h2>
       <CityFilm />
     </section>
   )
@@ -900,25 +887,6 @@ function YouTube() {
   )
 }
 
-/* ---------------- certifications ---------------- */
-const CERTS: [string, string][] = [['12A', 'Registered · Income Tax'], ['80G', 'Donation tax exemption'], ['NITI Aayog', 'DARPAN registered'], ['CSR', 'Implementation partner'], ['ISO 9001:2015', 'Organisation management']]
-function Certifications() {
-  return (
-    <section className="fx-certs" id="certifications" aria-labelledby="ce-title">
-      <div className="h2-wrap fx-certs-in">
-        <div className="fx-certs-head">
-          <p className="fx-label"><i aria-hidden="true" />Trusted &amp; transparent</p>
-          <h2 id="ce-title" className="fx-split fx-in"><Words t="Certified to" /><em><Words t="serve" start={2} /></em></h2>
-          <a className="fx-link" href={LINKS.certificates}>View details <I n="arrow" size={18} stroke={2.2} /></a>
-        </div>
-        <ul className="fx-in">
-          {CERTS.map(([b, s], k) => <li key={b} className="reveal" style={{ transitionDelay: `${k * 0.06}s` }}><b>{b}</b><span>{s}</span></li>)}
-        </ul>
-      </div>
-    </section>
-  )
-}
-
 /* ---------------- give hope ---------------- */
 function GiveHope() {
   return (
@@ -1076,7 +1044,7 @@ export function WhatsApp() {
 }
 
 /* ---------------- footer ---------------- */
-const QUICK: [string, string][] = [['Our story', ABOUT_PAGE], ['Impact', '#impact'], ['Stories', '#stories'], ['Certifications', '#certifications']]
+const QUICK: [string, string][] = [['Our story', ABOUT_PAGE], ['Stories', '#stories'], ['Certifications', LINKS.certificates]]
 const INVOLVED: [string, string][] = [['Donate to a cause', '#donate'], ['Give Hope', '#give-hope'], ['Volunteer with us', LINKS.volunteer], ['Partner with us (CSR)', LINKS.partner], ['Nominate a hero', LINKS.nominate]]
 /** Every programme and project by name; a click goes to its card. */
 /** The footer's three lists: the heading, its class, where the heading goes, and the names with their links. */
@@ -1215,12 +1183,12 @@ function FilmModal({ film, close }: { film: Film | null; close: () => void }) {
 }
 
 /* ---------------- phone tab bar ---------------- */
-const TABS: [string, string, string][] = [['top', 'Home', 'home'], ['initiatives', 'Initiatives', 'grid'], ['give-hope', 'Donate', 'donate'], ['impact', 'Impact', 'chart']]
+const TABS: [string, string, string][] = [['top', 'Home', 'home'], ['initiatives', 'Initiatives', 'grid'], ['give-hope', 'Donate', 'donate'], ['stories', 'Impact', 'chart']]
 export function TabBar({ openMenu, base = '' }: { openMenu: () => void; base?: string }) {
   const [active, setActive] = useState('top')
   useEffect(() => {
     const els = TABS.map(([id]) => document.getElementById(id)).filter(Boolean) as HTMLElement[]
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setActive(e.target.id === 'give-hope' ? 'impact' : e.target.id) }), { rootMargin: '-45% 0px -50% 0px' })
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setActive(e.target.id === 'give-hope' ? 'stories' : e.target.id) }), { rootMargin: '-45% 0px -50% 0px' })
     els.forEach(el => io.observe(el))
     return () => io.disconnect()
   }, [])
@@ -1268,7 +1236,6 @@ export default function Home() {
       <main id="main" className="fx-main">
         <Hero watch={() => setStory(true)} />
         <Founder />
-        <Certifications />
         <Numbers />
         <Initiatives query={query} setQuery={setQuery} openInit={setInitK} openProg={setProgK} />
         <Programmes open={setProgK} />

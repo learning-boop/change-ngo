@@ -18,12 +18,10 @@
 .fx-pano img{filter:grayscale(1) contrast(1.08)}
 
 /* the italic words: mid grey, so they still stand out from the black */
-.fx-hero h1 em,.fx-init-head h2 em,.fx-head h2 em,.fx-certs-head h2 em{color:var(--f-soft)}
+.fx-hero h1 em,.fx-init-head h2 em,.fx-head h2 em{color:var(--f-soft)}
 
 /* warm lines become neutral */
-.fx-small{border-left-color:#C9C9C9}
 .fx-foot-row>*{border-left-color:#C9C9C9}
-@media (max-width:900px){ .fx-small{border-top-color:#C9C9C9} }
 
 /* black band: keep a little air between it and the black founder and Give Hope panels */
 
@@ -61,13 +59,12 @@
 :focus-visible{outline-color:var(--g-dk)}
 
 /* italic words and small labels */
-.fx-hero h1 em,.fx-init-head h2 em,.fx-head h2 em,.fx-certs-head h2 em{color:var(--g-text)}
+.fx-hero h1 em,.fx-init-head h2 em,.fx-head h2 em{color:var(--g-text)}
 .fx-story .tg,.fx-found button{color:var(--g-small)}
 
 /* lines and rules */
-.fx-label i,.fx-rule,.fx-big>span i,.fx-hero .fx-rule{background:var(--g)}
+.fx-label i,.fx-rule,.fx-hero .fx-rule{background:var(--g)}
 .fx-hero .fx-rule{opacity:1}
-.fx-certs ul::before{background:var(--g-grad)}
 .fx-progress{background:var(--g-grad)}
 .fx-cue i::after{background:var(--g-dk)}
 .fx-slant-txt::after{background:var(--g)}

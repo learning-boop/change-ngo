@@ -16,6 +16,23 @@ import { Fragment, useEffect, useRef, type CSSProperties, type RefObject } from 
 export const canMove = () => typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 if (canMove()) document.documentElement.classList.add('mo')
 
+/** Go to a section and stay on it while the page above it is still growing (pictures loading),
+    until the visitor scrolls, taps or types, or after 5 seconds. Returns a stop function. */
+export function settleOn(id: string) {
+  const until = performance.now() + 5000, ev = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const
+  let t = 0
+  const stop = () => { clearTimeout(t); ev.forEach(e => window.removeEventListener(e, stop)) }
+  const step = () => {
+    const el = document.getElementById(id)
+    if (!el || performance.now() > until) return stop()
+    el.scrollIntoView({ behavior: 'instant' })   // does nothing when it is already there
+    t = window.setTimeout(step, 80)
+  }
+  ev.forEach(e => window.addEventListener(e, stop, { passive: true }))
+  step()
+  return stop
+}
+
 export function useMotion() {
   useEffect(() => {
     if (!canMove()) return

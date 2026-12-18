@@ -67,8 +67,6 @@ html.mo .fx-cue i::after{animation:fx-drip 1.9s var(--ease) infinite}
 @media (max-height:720px),(max-width:900px){ .fx-cue{display:none} }
 
 /* ---------- numbers + the barrage drifting sideways ---------- */
-html.mo .fx-big>span i{transform:scaleX(0);transform-origin:left}
-html.mo .fx-big.in>span i{transform:none;transition:transform 1s var(--ease) .45s}
 html.mo .fx-pano img{width:112%;max-width:none;margin-left:-6%;transform:translate3d(calc(var(--par,0) * 5%),0,0);will-change:transform}
 
 /* ---------- initiatives: cards slide in, drag the row, livelier hover ---------- */
@@ -118,12 +116,6 @@ html.mo .fx-gal:hover ul{animation-play-state:paused}
 html.mo .fx-gal-item,html.mo .fx-gal-item:last-child{display:block;flex:none;width:clamp(200px,19vw,300px);height:clamp(150px,15vw,230px);margin-right:-26px}
 
 /* ---------- certifications: the rule draws across ---------- */
-.fx-certs ul{position:relative;border-top:0;padding-top:2px}
-.fx-certs ul::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--f-ink);transform-origin:left}
-html.mo .fx-certs ul::before{transform:scaleX(0)}
-html.mo .fx-certs ul.in::before{transform:none;transition:transform 1.4s var(--ease)}
-.fx-certs b{transition:transform .45s var(--ease)}
-.fx-certs li:hover b{transform:translateX(6px)}
 
 /* ---------- give hope: the photo wipes in and drifts ---------- */
 html.mo .fx-cta-ph{clip-path:inset(0 100% 0 0)}

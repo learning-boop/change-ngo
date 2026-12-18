@@ -7,7 +7,7 @@ import { I } from './icons'
 import { INIT_DESC, PROGRAMS } from './data'
 import { CHANGE_MAKERS, FOUNDERS, Footer, Header, TabBar, ToTop, WALL_STORIES, WhatsApp } from './Home'
 import { DonateForm } from './Donate'
-import { Cursor, LitWords, Words, canMove, useMotion } from './motion'
+import { Cursor, LitWords, Words, canMove, settleOn, useMotion } from './motion'
 
 const FILM = '/video/hero-community.mp4'
 
@@ -475,6 +475,16 @@ export default function About() {
   useReveal()
   useTouchColour()
   useMotion()
+  // arriving with an address like /about#transparency: go there once the page is drawn
+  useEffect(() => {
+    const h = window.location.hash
+    if (h.length < 2) return
+    let stop = () => {}
+    const go = () => { stop = settleOn(h.slice(1)) }
+    const t = document.readyState === 'complete' ? window.setTimeout(go, 60) : 0
+    if (!t) window.addEventListener('load', go, { once: true })
+    return () => { clearTimeout(t); window.removeEventListener('load', go); stop() }
+  }, [])
   return (
     <>
       <div className="fx-progress" aria-hidden="true" />

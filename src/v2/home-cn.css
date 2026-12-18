@@ -39,13 +39,13 @@
 .h2-logo img,.fx-foot img{filter:none !important}
 
 /* ---------- section backgrounds: white, off-white, black ---------- */
-.fx-hero,.fx-numbers,.fx-pano,.fx-certs{background:#fff}
+.fx-hero,.fx-numbers,.fx-pano{background:#fff}
 .fx-init,.fx-stories{background:var(--f-paper)}
 .fx-cta,.fx-cta-panel{background:#000}
 
 /* ---------- highlighted words ---------- */
 /* on white and off-white: black words over a yellow marker stroke */
-.fx-hero h1 em,.fx-init-head h2 em,.fx-head h2 em,.fx-certs-head h2 em{color:#000}
+.fx-hero h1 em,.fx-init-head h2 em,.fx-head h2 em{color:#000}
 .fx-split em .w>span{background:linear-gradient(var(--cn-yellow),var(--cn-yellow)) 0 88%/100% 34% no-repeat}
 .fx-split em{color:#000}
 /* founder: white panel with black words; the highlighted words get the yellow marker stroke */
@@ -70,12 +70,9 @@
 .fx-story .tg,.fx-found button{color:#000}
 
 /* ---------- lines ---------- */
-.fx-label i,.fx-rule,.fx-big>span i,.fx-hero .fx-rule{background:var(--cn-yellow)}
-.fx-certs ul::before{background:#000}
+.fx-label i,.fx-rule,.fx-hero .fx-rule{background:var(--cn-yellow)}
 .fx-progress{background:var(--cn-yellow)}
 .fx-cue i::after{background:#000}
-.fx-small{border-left-color:var(--f-line)}
-@media (max-width:900px){ .fx-small{border-top-color:var(--f-line)} }
 
 /* ---------- buttons ---------- */
 /* Donate: yellow with black text, as on the main site */
@@ -377,7 +374,6 @@ html.mo .fx-wall:not(.merged) .fx-wall-cyl .t{will-change:transform}
 .fx-founder{padding:clamp(16px,1.4vw,22px) 0 clamp(36px,3.4vw,50px)}
 .fx-founder .fx-fd-top{margin-bottom:clamp(10px,.8vw,14px)}
 .fx-fd-show .fx-fd-who{margin:40px 0 8px}
-.fx-certs{padding-top:clamp(36px,3.6vw,52px);padding-bottom:clamp(36px,3.4vw,48px)}
 .fx-init{padding-top:clamp(40px,4vw,58px);padding-bottom:clamp(36px,3.4vw,48px)}
 .fx-pg{padding-top:clamp(48px,5vw,72px);padding-bottom:clamp(44px,4.4vw,64px)}
 .fx-causes{padding-top:clamp(44px,4.6vw,66px);padding-bottom:clamp(44px,4.6vw,66px)}
@@ -577,7 +573,7 @@ html.mo .fx-cv-name > div{animation:fx-cv-in .5s var(--ease)}
 
 /* ---------- Vijayawada: the film of the city's places under the numbers ---------- */
 .fx-city{margin:0;background:#fff}
-.fx-city-film{--fade:clamp(84px,13vw,230px);position:relative;height:clamp(235px,36vw,650px);margin-top:calc(var(--fade) * -.2);overflow:hidden;background:#fff}
+.fx-city-film{--fade:clamp(84px,13vw,230px);position:relative;height:clamp(235px,36vw,650px);overflow:hidden;background:#fff}
 /* the top of the film melts into the white page, with no hard line */
 .fx-city-film::before{content:"";position:absolute;left:0;right:0;top:-1px;height:var(--fade);z-index:1;pointer-events:none;background:linear-gradient(180deg,#fff 0%,#fff 6%,rgba(255,255,255,.95) 14%,rgba(255,255,255,.84) 27%,rgba(255,255,255,.62) 44%,rgba(255,255,255,.36) 62%,rgba(255,255,255,.14) 80%,rgba(255,255,255,0) 100%)}
 .fx-main > section .fx-city-film video{filter:none !important;display:block;width:100%;height:calc(100% - 4px);margin-top:4px;object-fit:cover;object-position:50% 50%}
