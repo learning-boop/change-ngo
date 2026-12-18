@@ -44,29 +44,42 @@ const ext = (h: string) => (h.startsWith('http') ? { target: '_blank', rel: 'noo
 
 /** A menu line: its name, and an address or something to do (open the donate form or the join form). */
 export type MenuItem = [string, string | (() => void)]
-/** `groups`: the wide panel, with a heading over each list. `small`: shown in the phone menu only. */
-type Menu = { label: string; href?: string; items?: MenuItem[]; groups?: [string, string, MenuItem[]][]; hot?: boolean; small?: boolean }
+/** A heading, where it goes, and the list under it (which may be empty). */
+export type MenuGroup = [string, string, MenuItem[]]
+/** `groups`: the wide panel, with a heading over each list. `tree`: one list, where a line may open a list of its own beside it.
+    `small`: shown in the phone menu only. */
+type Menu = { label: string; href?: string; items?: MenuItem[]; groups?: MenuGroup[]; tree?: MenuGroup[]; hot?: boolean; small?: boolean }
 const toItem = (p: Init): [string, string] => [p.name, '#' + slug(p.name)]
 const OUR_OWN: [string, string][] = [['Change Action Network', '#our-initiatives'], ['Give Hope', '#give-hope'], ['NGO Navigator', '#our-initiatives'], ['IndiaNGOs', '#our-initiatives']]
 /** The small links along the bottom of every page. */
 const LEGAL: [string, string][] = [['Guidelines', PAGE.guidelines], ['Privacy policy', PAGE.privacy], ['Terms of use', PAGE.terms], ['Credits & copyright', PAGE.credits], ['Sitemap', PAGE.sitemap]]
 /** The top menu, following Change NGO's site plan. */
 export const MENU: Menu[] = [
-  { label: 'About us', items: [['About Change NGO', `${ABOUT_PAGE}#who`], ['Our founders', `${ABOUT_PAGE}#founders`], ['Leadership & people', PAGE.people], ['Vision & mission', `${ABOUT_PAGE}#purpose`],
-    ['Our impact', `${ABOUT_PAGE}#impact`], ['Recognition & awards', PAGE.awards], ['Our partners', PAGE.partners], ['Financials & transparency', PAGE.transparency], ['Certifications', LINKS.certificates], ['Questions', `${ABOUT_PAGE}#faq`], ['Contact us', PAGE.contact]] },
+  { label: 'About us', tree: [
+    ['About CHANGE', `${ABOUT_PAGE}#who`, []],
+    ['Vision & Mission', `${ABOUT_PAGE}#purpose`, []],
+    ['Our Inspiration', '#inspiration', []],
+    ['Leadership & Governance', `${PAGE.people}#committees`, [['Founders', `${PAGE.people}#founders`], ['President', `${PAGE.people}#president`], ['Vice Presidents', `${PAGE.people}#vice-presidents`], ['Executive Committee', `${PAGE.people}#executive-committee`],
+      ['Advisory Committee', `${PAGE.people}#advisory-committee`], ['Organising Committee', `${PAGE.people}#organising-committee`], ['Award Jury Committee', `${PAGE.people}#award-jury-committee`], ['Leadership Team', `${PAGE.people}#leadership-team`]]],
+    ['Our People', `${PAGE.people}#join`, [['Members', `${PAGE.people}#members`], ['Changers', `${PAGE.people}#changers`], ['Mentors', `${PAGE.people}#mentors`], ['Goodwill Ambassadors', `${PAGE.people}#goodwill-ambassadors`]]],
+    ['Certifications', LINKS.certificates, []],
+    ['Recognition & Awards', PAGE.awards, []],
+    ['Our Impact', `${ABOUT_PAGE}#impact`, []],
+    ['Our Partners', PAGE.partners, [['Corporate Partners', `${PAGE.partners}#corporate`], ['Government Partners', `${PAGE.partners}#government`], ['NGO Partners', `${PAGE.partners}#ngo`]]],
+    ['Financials & Transparency', PAGE.transparency, [['How Your Money Is Spent', `${PAGE.transparency}#money`], ['Financial Reports', `${PAGE.transparency}#reports`], ['Transparency', `${PAGE.transparency}#registrations`]]],
+  ] },
   { label: 'Our work', groups: [
     ['Projects', '#all-projects', PROJECTS.map(toItem)],
     ['Programmes', '#all-programmes', PROGRAMMES.map(toItem)],
     ['Concepts', '#programmes', CONCEPTS.map(toItem)],
     ['Initiatives', '#our-initiatives', OUR_OWN],
-    ['Inspiration', '#inspiration', [['Stories that inspire us', '#inspiration'], ['Stories of change', '#stories']]],
   ] },
   { label: 'Change network', items: [['District teams', '#districts'], ['Join the network', () => openJoin()], ['NGO network', '#our-initiatives'], ['Partners & collaborations', PAGE.partners]] },
   { label: 'Give for change', hot: true, items: [['Ways to give', PAGE.give], ['Donate online', () => openDonate()], ['Active campaigns', '#donate'], ['Give Hope', '#give-hope'], ['Sponsor a child', `${PAGE.give}#child`], ['Sponsor a school', `${PAGE.give}#school`],
     ['Give on an occasion', `${PAGE.give}#occasion`], ['Donate in honour or memory', `${PAGE.give}#honour`], ['Fundraise with us', `${PAGE.give}#fundraise`]] },
   { label: 'Get involved', items: [['Become a Changer', `${PAGE.involved}#changer`], ['Individual support', `${PAGE.involved}#individual`], ['Volunteers & internships', LINKS.volunteer], ['Corporate partnerships', LINKS.partner], ['School partnerships', `${PAGE.involved}#schools`],
-    ['Start a chapter', `${PAGE.involved}#chapter`], ['Nominate a hero', LINKS.nominate], ['Careers', `${PAGE.involved}#careers`]] },
-  { label: 'Media & gallery', items: [['Photo gallery', PAGE.gallery], ['Video gallery', `${PAGE.gallery}#films`], ['Press & media', PAGE.press], ['Photo stories', '#stories'], ['Instagram reels', '#instagram'], ['Videos & Shorts', '#youtube']] },
+    ['Start a chapter', `${PAGE.involved}#chapter`], ['Nominate a hero', LINKS.nominate], ['Careers', `${PAGE.involved}#careers`], ['Contact us', PAGE.contact]] },
+  { label: 'Media & gallery', items: [['Photo Gallery', PAGE.gallery], ['Video Gallery', `${PAGE.gallery}#films`], ['Press & Media', PAGE.press], ['News & Updates', `${PAGE.press}#news`]] },
   { label: 'Contact us', href: PAGE.contact, small: true },
 ]
 
@@ -103,6 +116,7 @@ export function Header({ open, setOpen, query, setQuery, base = '' }: { open: bo
   const [hidden, setHidden] = useState(false)
   const [searching, setSearching] = useState(false)
   const [sub, setSub] = useState('')   // phone menu: the heading that is open
+  const [sub2, setSub2] = useState('')   // and the line inside it that is open
   const searchRef = useRef<HTMLInputElement>(null)
   useEffect(() => {
     let last = window.scrollY
@@ -117,7 +131,7 @@ export function Header({ open, setOpen, query, setQuery, base = '' }: { open: bo
   useEffect(() => { if (searching) searchRef.current?.focus() }, [searching])
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
-    if (!open) setSub('')
+    if (!open) { setSub(''); setSub2('') }
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); setSearching(false) } }
     window.addEventListener('keydown', esc)
     return () => window.removeEventListener('keydown', esc)
@@ -139,11 +153,24 @@ export function Header({ open, setOpen, query, setQuery, base = '' }: { open: bo
         <nav className="h2-nav" id="h2-nav" aria-label="Main">
           <ul>
             {MENU.map(m => (
-              <li key={m.label} className={`${m.items || m.groups ? 'has-dd' : ''}${m.groups ? ' mega' : ''}${m.hot ? ' hot' : ''}${m.small ? ' small' : ''}${sub === m.label ? ' on' : ''}`}>
-                {m.items || m.groups ? (
+              <li key={m.label} className={`${m.href ? '' : 'has-dd'}${m.groups ? ' mega' : ''}${m.hot ? ' hot' : ''}${m.small ? ' small' : ''}${sub === m.label ? ' on' : ''}`}>
+                {!m.href ? (
                   <>
                     <button type="button" aria-haspopup="true" aria-expanded={sub === m.label} onClick={() => setSub(sub === m.label ? '' : m.label)}>{m.label} <I n="down" size={14} stroke={2.4} /></button>
                     {m.items && <ul className="h2-dd">{m.items.map(line)}</ul>}
+                    {m.tree && (
+                      <ul className="h2-dd">
+                        {m.tree.map(([name, h, list]) => list.length === 0 ? line([name, h]) : (
+                          <li key={name} className={`has-sub${sub2 === name ? ' on' : ''}`}>
+                            <a href={at(base, h)} aria-haspopup="true" aria-expanded={sub2 === name} onClick={e => {
+                              if (window.matchMedia('(max-width:1080px)').matches) { e.preventDefault(); setSub2(sub2 === name ? '' : name) }   // phones: a tap opens the list
+                              else e.currentTarget.blur()
+                            }}>{name}<I n="right" size={14} stroke={2.4} /></a>
+                            <ul className="h2-sub">{list.map(line)}</ul>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                     {m.groups && (
                       <div className="h2-dd h2-mega">
                         {m.groups.map(([name, h, list]) => (
@@ -156,7 +183,7 @@ export function Header({ open, setOpen, query, setQuery, base = '' }: { open: bo
                     )}
                   </>
                 ) : (
-                  <a href={at(base, m.href!)} onClick={() => setOpen(false)}>{m.label}</a>
+                  <a href={at(base, m.href)} onClick={() => setOpen(false)}>{m.label}</a>
                 )}
               </li>
             ))}

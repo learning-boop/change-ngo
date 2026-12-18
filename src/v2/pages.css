@@ -295,8 +295,11 @@
 .pr-top{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px 30px;margin-bottom:clamp(24px,2.8vw,40px)}
 .pr-photos ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,.7vw,12px)}
 .pr-photos img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
-.pr-news{padding:0 0 clamp(60px,7vw,110px)}
-.pr-news ol{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--f-line)}
+.pr-news{padding:clamp(54px,6vw,96px) 0;background:var(--f-paper)}
+.pr-news .none{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px 48px;margin-top:20px}
+.pr-news .none p{max-width:34em;font-size:18px;line-height:1.6;color:var(--pg-text)}
+.pr-news .none div{display:flex;flex-wrap:wrap;gap:12px}
+.pr-news ol{list-style:none;margin:clamp(24px,2.8vw,40px) 0 0;padding:0;border-bottom:1px solid var(--f-line)}
 .pr-news li{border-top:1px solid var(--f-line)}
 .pr-news li a{display:grid;grid-template-columns:170px minmax(0,1fr) 140px;gap:6px 24px;align-items:baseline;padding:20px 0;color:#000;text-decoration:none}
 .pr-news li b{font-size:clamp(17px,1.4vw,20px);font-weight:700;line-height:1.35}
@@ -415,3 +418,7 @@
   .pgr-spend i{grid-column:1 / -1;grid-row:2}
 }
 @media (max-width:440px){ .pg .pgp-roles ul{grid-template-columns:1fr} }
+
+/* arriving from the menu at one committee, one role or one kind of partner: its name gets the yellow stroke */
+.pgp-groups dl>div,.pgp-roles li{scroll-margin-top:clamp(60px,12vh,130px)}
+:is(.pgp-groups dl>div,.pgp-roles li,.pgt-kinds li):target :is(dt,h3){text-decoration:underline;text-decoration-color:var(--cn-yellow);text-decoration-thickness:.32em;text-underline-offset:-.02em;text-decoration-skip-ink:none}

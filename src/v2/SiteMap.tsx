@@ -4,10 +4,13 @@ import { Page, PageHead } from './Page'
 
 /* Every page and section in one list. It is built from the top menu and the footer, so it stays right by itself. */
 const menu = (label: string) => MENU.find(m => m.label === label)!
+/** About us: its single pages in one list, then each group of pages as a list of its own. */
+const ABOUT = menu('About us').tree!
 const COLS: [string, string, MenuItem[]][] = [
-  ['About us', ABOUT_PAGE, menu('About us').items!],
+  ['About us', ABOUT_PAGE, [...ABOUT.filter(g => !g[2].length).map(([l, h]): MenuItem => [l, h]), ['Questions', `${ABOUT_PAGE}#faq`]]],
+  ...ABOUT.filter(g => g[2].length),
   ...FOOT_WORK.map(([name, , to, items]): [string, string, MenuItem[]] => [name, to, items]),
-  ['Inspiration', '#inspiration', menu('Our work').groups!.find(g => g[0] === 'Inspiration')![2]],
+  ['Inspiration', '#inspiration', [['Stories that inspire us', '#inspiration'], ['Stories of change', '#stories']]],
   ['Change network', '#districts', menu('Change network').items!],
   ['Give for change', PAGE.give, menu('Give for change').items!],
   ['Get involved', PAGE.involved, menu('Get involved').items!],

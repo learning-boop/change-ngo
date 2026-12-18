@@ -40,7 +40,7 @@ export const PROJECTS: Init[] = [
   { name: 'Jeeva', sub: 'For Animals', icon: 'paw', cat: 'env', photo: 'jeeva', pos: '30% 45%' },
   { name: 'Nyaya', sub: 'Justice for All', icon: 'shield', cat: 'com', photo: 'hero-reach', pos: '55% 50%' },
   { name: 'Naari', sub: 'Women Empowerment', icon: 'star', cat: 'com', photo: 'aashraya', pos: '33% 35%' },
-  { name: 'Mukthi', sub: 'Freedom', icon: 'heart', cat: 'com', photo: null, soon: true },
+  { name: 'Mukthi', sub: 'Freedom', icon: 'heart', cat: 'com', photo: 'mukthi', pos: '62% 50%', soon: true },
   { name: 'Suraksha', sub: 'Child Welfare', icon: 'shield', cat: 'com', photo: 'suraksha', pos: '65% 40%' },
   { name: 'Sahaya', sub: 'Livelihood Initiative', icon: 'brief', cat: 'com', photo: 'news-stem' },
   { name: 'Vidya', sub: 'Education for Every Child', icon: 'book', cat: 'edu', photo: 'ananya' },
@@ -52,7 +52,7 @@ export const PROGRAMMES: Init[] = [
   { name: 'Ankur', sub: 'Autism · Down Syndrome · Speech', icon: 'sprout', cat: 'hea', photo: 'ankur', pos: '45% 40%' },
   { name: 'Smile', sub: 'Spreading Smiles', icon: 'star', cat: 'com', photo: 'campaign-girl', pos: '75% 35%' },
   { name: 'Rare', sub: 'Rare Conditions', icon: 'heart', cat: 'hea', photo: 'hands-together', pos: '70% 50%' },
-  { name: 'WISH', sub: 'Details coming soon', icon: 'star', cat: 'com', photo: null, soon: true },
+  { name: 'WISH', sub: 'Details coming soon', icon: 'star', cat: 'com', photo: 'wish', pos: '30% 50%', soon: true },
   { name: 'Support My School', sub: 'Better Schools for Children', icon: 'school', cat: 'edu', photo: 'digital-classroom' },
 ]
 /** The concepts: ideas anyone can join or bring to their own street (their own section). */

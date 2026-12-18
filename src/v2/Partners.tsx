@@ -9,11 +9,11 @@ const WORKED: { name: string; what: string; photo: string; alt: string; link: [s
     what: 'Its dental team joined our medical camp at the district jail in Vijayawada and checked people’s teeth there.', link: ['See the photos', `${PAGE.gallery}#camp`] },
 ]
 const KINDS: { id: string; name: string; text: string; points: string[]; btn: string }[] = [
-  { id: 'corporate', name: 'Companies', text: 'Put your CSR funds behind a project, or bring your people along for the day.',
+  { id: 'corporate', name: 'Corporate partners', text: 'Put your CSR funds behind a project, or bring your people along for the day.',
     points: ['CSR projects and grants', 'Employee volunteering days', 'Goods, services or equipment'], btn: 'Plan a CSR project' },
-  { id: 'government', name: 'Government', text: 'Work with us to reach people through schools, hospitals, local bodies and other public places.',
+  { id: 'government', name: 'Government partners', text: 'Work with us to reach people through schools, hospitals, local bodies and other public places.',
     points: ['Health and dental camps', 'CPR and awareness sessions', 'Planting and clean-up drives'], btn: 'Invite us' },
-  { id: 'ngo', name: 'NGOs and community groups', text: 'Share what you know, join hands for an event, or ask us to support work you already do.',
+  { id: 'ngo', name: 'NGO partners', text: 'Share what you know, join hands for an event, or ask us to support work you already do.',
     points: ['Joint camps and drives', 'Shared volunteers', 'A place in the Change network'], btn: 'Join hands with us' },
 ]
 const CHECKS: [string, string][] = [['Registration', '54/2023 BK4'], ['CSR', 'CSR00059755'], ['NITI Aayog', 'AP/2023/0379920'], ['Tax', '80G and 12A']]

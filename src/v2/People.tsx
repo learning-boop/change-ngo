@@ -9,7 +9,8 @@ import { Page, PageHead } from './Page'
    CHECK WITH THE CLIENT: the lines saying what each group does are ours. */
 type Group = { name: string; does: string; members: [string, string][] }
 const GROUPS: Group[] = [
-  { name: 'President and Vice Presidents', does: 'Represent Change NGO and lead its work.', members: [] },
+  { name: 'President', does: 'Represents Change NGO and leads its work.', members: [] },
+  { name: 'Vice Presidents', does: 'Support the President and share the work of leading.', members: [] },
   { name: 'Executive Committee', does: 'Decides on plans and budgets, and sees that they are carried out.', members: [] },
   { name: 'Advisory Committee', does: 'Shares experience and advice on our plans.', members: [] },
   { name: 'Organising Committee', does: 'Plans camps, food drives and events, and brings the volunteers together.', members: [] },
@@ -22,6 +23,9 @@ const ROLES: [string, string, string, 'join' | 'write'][] = [
   ['Mentors', 'Guide students, young people and new volunteers.', 'Offer to mentor', 'write'],
   ['Goodwill Ambassadors', 'Use their voice to bring more people to a good cause.', 'Talk to us', 'write'],
 ]
+
+/** 'Award Jury Committee' → award-jury-committee: the address the menu uses. */
+const idOf = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-')
 
 export default function People() {
   const named = GROUPS.some(g => g.members.length)
@@ -52,13 +56,13 @@ export default function People() {
       <section className="pgp-groups" id="committees" aria-labelledby="pp-g">
         <div className="h2-wrap pgp-groups-in">
           <div>
-            <h2 id="pp-g" className="pg-h">How we are guided</h2>
+            <h2 id="pp-g" className="pg-h">Leadership and governance</h2>
             {!named && <p>The members of each group are not listed on this website yet. To reach one of them, write to us and we will pass your message on.</p>}
             <a className="fx-dc-btn" href={`${PAGE.contact}#general`}><span>Write to us</span></a>
           </div>
           <dl>
             {GROUPS.map(g => (
-              <div key={g.name}>
+              <div key={g.name} id={idOf(g.name)}>
                 <dt>{g.name}</dt>
                 <dd>{g.does}
                   {g.members.length > 0 && <ul>{g.members.map(([n, r]) => <li key={n}><b>{n}</b>{r}</li>)}</ul>}
@@ -71,10 +75,10 @@ export default function People() {
 
       <section className="pgp-roles" id="join" aria-labelledby="pp-r">
         <div className="h2-wrap">
-          <h2 id="pp-r" className="pg-h">There is room for you</h2>
+          <h2 id="pp-r" className="pg-h">Our people</h2>
           <ul>
             {ROLES.map(([name, does, btn, how]) => (
-              <li key={name}>
+              <li key={name} id={idOf(name)}>
                 <h3>{name}</h3>
                 <p>{does}</p>
                 {how === 'join'

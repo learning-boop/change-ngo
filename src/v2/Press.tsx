@@ -1,14 +1,16 @@
 import { useState } from 'react'
-import { ABOUT_PAGE, PAGE, img } from '../shared'
+import { ABOUT_PAGE, PAGE, SOCIAL, img } from '../shared'
 import { I } from './icons'
 import { Page, PageHead } from './Page'
 
 /* Press and media: who to ask, the facts, words ready to use, logos and photos. */
 
 const day = (d: string) => new Date(`${d}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
-/** Newspaper, TV or web reports about Change NGO, newest first. The list shows by itself once there is one:
-    { date: '2026-12-01', paper: 'The Hindu', title: '…', url: 'https://…' } */
-const COVERAGE: { date: string; paper: string; title: string; url: string }[] = []
+/** News & updates, newest first: our own posts, and newspaper, TV or web reports about Change NGO. `from` is who published it.
+    { date: '2026-12-01', from: 'The Hindu', title: '…', url: 'https://…' }
+    While the list is empty, the section points to Instagram and YouTube. */
+const NEWS: { date: string; from: string; title: string; url: string }[] = []
+const social = (name: string) => SOCIAL.find(s => s[0] === name)![1]
 
 const SHORT = 'Change NGO is a non-profit based in Vijayawada, Andhra Pradesh. Founded in 2023, it works on food, health, education and safety for people in need.'
 const LONG = `Change NGO is a non-profit based in Vijayawada, Andhra Pradesh, working for a better, safer and more equitable society, especially for those in need. It was founded in 2023 by M. Tirumala Rao (UK), M. Sri Hari Krishna (India) and M. Chandra Sekhar (Canada).
@@ -119,14 +121,20 @@ export default function Press() {
         </div>
       </section>
 
-      {COVERAGE.length > 0 && (
-        <section className="pr-news" id="coverage" aria-labelledby="pr-cov">
-          <div className="h2-wrap">
-            <h2 id="pr-cov">In the news</h2>
-            <ol>{COVERAGE.map(c => <li key={c.url}><a href={c.url} target="_blank" rel="noopener noreferrer"><time dateTime={c.date}>{day(c.date)}</time><b>{c.title}</b><span>{c.paper}</span></a></li>)}</ol>
-          </div>
-        </section>
-      )}
+      <section className="pr-news" id="news" aria-labelledby="pr-news-t">
+        <div className="h2-wrap">
+          <h2 id="pr-news-t">News & updates</h2>
+          {NEWS.length > 0
+            ? <ol>{NEWS.map(c => <li key={c.url}><a href={c.url} target="_blank" rel="noopener noreferrer"><time dateTime={c.date}>{day(c.date)}</time><b>{c.title}</b><span>{c.from}</span></a></li>)}</ol>
+            : <div className="none">
+                <p>See our camps, food drives and events on Instagram and YouTube.</p>
+                <div>
+                  <a className="fx-dc-btn" href={social('Instagram')} target="_blank" rel="noopener noreferrer"><span>See Instagram</span></a>
+                  <a className="fx-dc-btn ghost" href={social('YouTube')} target="_blank" rel="noopener noreferrer"><span>See YouTube</span></a>
+                </div>
+              </div>}
+        </div>
+      </section>
     </Page>
   )
 }

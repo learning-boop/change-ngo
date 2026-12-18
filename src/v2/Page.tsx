@@ -24,7 +24,11 @@ export function Page({ children, className = '' }: { children: ReactNode; classN
     const id = window.location.hash.slice(1)
     if (!id || !document.getElementById(id)) return
     let stop = () => {}
-    const go = () => { stop = settleOn(id) }
+    const go = () => {
+      // the browser looked for this place before the page was drawn: ask again, so its :target style shows
+      if (!document.getElementById(id)?.matches(':target')) window.location.replace(`#${id}`)
+      stop = settleOn(id)
+    }
     const t = document.readyState === 'complete' ? window.setTimeout(go, 60) : 0
     if (!t) window.addEventListener('load', go, { once: true })
     return () => { clearTimeout(t); window.removeEventListener('load', go); stop() }
