@@ -3,7 +3,6 @@ import { PAGE } from '../shared'
 import { FILM_PHOTOS, type Credit } from './CityFilm'
 import { PAY_ON } from './Donate'
 import { INSPIRATION_PHOTOS } from './Inspiration'
-import { NEWS_PHOTOS } from './newsPhotos'
 import { Page, PageHead } from './Page'
 
 /* Privacy policy, Terms of use, and Credits & copyright.
@@ -99,7 +98,6 @@ const CREDITS: Part[] = [
     <p>© {new Date().getFullYear()} Change NGO. Our words, design and logo may not be used to raise money, or to suggest that we support something, without our written permission.</p>
     <p>Want to use something from this site in a school project, a news story or a post? You are welcome to ask: <Mail />.</p>
   </>],
-  ['news', 'Photographs in Latest news', <><p>Cropped to fit. They illustrate the stories and were not taken at our events.</p><Photos list={Object.values(NEWS_PHOTOS)} /></>],
   ['inspiration', 'Photographs in Our inspiration', <><p>Cropped to fit.</p><Photos list={INSPIRATION_PHOTOS} /></>],
   ['film', 'The film of Vijayawada', <><p>Made from these photographs, cropped and set in motion. The film is shared under <Out to="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</Out>.</p><Photos list={FILM_PHOTOS} /></>],
   ['other', 'Lettering and maps', <p>The lettering is Montserrat and Caveat, from Google Fonts. The district shapes of Tamil Nadu and Karnataka are simplified from the open project <Out to="https://github.com/udit-001/india-maps-data">india-maps-data</Out>.</p>],

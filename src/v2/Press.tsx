@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { ABOUT_PAGE, HOME, PAGE, img } from '../shared'
-import { NEWS, newsDate } from './Home'
+import { ABOUT_PAGE, PAGE, img } from '../shared'
 import { I } from './icons'
 import { Page, PageHead } from './Page'
 
 /* Press and media: who to ask, the facts, words ready to use, logos and photos. */
 
+const day = (d: string) => new Date(`${d}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
 /** Newspaper, TV or web reports about Change NGO, newest first. The list shows by itself once there is one:
     { date: '2026-12-01', paper: 'The Hindu', title: '…', url: 'https://…' } */
 const COVERAGE: { date: string; paper: string; title: string; url: string }[] = []
@@ -123,20 +123,10 @@ export default function Press() {
         <section className="pr-news" id="coverage" aria-labelledby="pr-cov">
           <div className="h2-wrap">
             <h2 id="pr-cov">In the news</h2>
-            <ol>{COVERAGE.map(c => <li key={c.url}><a href={c.url} target="_blank" rel="noopener noreferrer"><time dateTime={c.date}>{newsDate(c.date)}</time><b>{c.title}</b><span>{c.paper}</span></a></li>)}</ol>
+            <ol>{COVERAGE.map(c => <li key={c.url}><a href={c.url} target="_blank" rel="noopener noreferrer"><time dateTime={c.date}>{day(c.date)}</time><b>{c.title}</b><span>{c.paper}</span></a></li>)}</ol>
           </div>
         </section>
       )}
-
-      <section className="pr-news" aria-labelledby="pr-news-t">
-        <div className="h2-wrap">
-          <div className="pr-top">
-            <h2 id="pr-news-t">Our latest news</h2>
-            <a className="fx-link" href={`${HOME}#news`}>Read the stories <I n="arrow" size={18} stroke={2.2} /></a>
-          </div>
-          <ol>{NEWS.map(n => <li key={n.title}><a href={`${HOME}#news`}><time dateTime={n.date}>{newsDate(n.date)}</time><b>{n.title}</b><span>{n.tag}</span></a></li>)}</ol>
-        </div>
-      </section>
     </Page>
   )
 }

@@ -1,5 +1,4 @@
 import { InspirationCredits } from './Inspiration'
-import { NewsCredits } from './newsPhotos'
 import { useEffect, useRef, useState } from 'react'
 import { img } from '../shared'
 import { canMove } from './motion'
@@ -87,7 +86,6 @@ export function FilmCredits() {
         ))}
       </p>
       <InspirationCredits />
-      <NewsCredits />
     </details>
   )
 }

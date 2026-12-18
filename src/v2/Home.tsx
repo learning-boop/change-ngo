@@ -7,7 +7,6 @@ import { COPIES, useDrift } from './useDrift'
 import Inspiration from './Inspiration'
 import DistrictTeam from './DistrictTeam'
 import CityFilm, { FilmCredits } from './CityFilm'
-import { PhotoBy } from './newsPhotos'
 import { CATS, CAUSES, CONCEPTS, INIT_DESC, PROGRAMMES, PROJECTS, type Cat, type Init } from './data'
 import { Cursor, LitWords, Words, canMove, useMotion } from './motion'
 import { DonateForm, openDonate } from './Donate'
@@ -67,7 +66,7 @@ export const MENU: Menu[] = [
     ['Give on an occasion', `${PAGE.give}#occasion`], ['Donate in honour or memory', `${PAGE.give}#honour`], ['Fundraise with us', `${PAGE.give}#fundraise`]] },
   { label: 'Get involved', items: [['Become a Changer', `${PAGE.involved}#changer`], ['Individual support', `${PAGE.involved}#individual`], ['Volunteers & internships', LINKS.volunteer], ['Corporate partnerships', LINKS.partner], ['School partnerships', `${PAGE.involved}#schools`],
     ['Start a chapter', `${PAGE.involved}#chapter`], ['Nominate a hero', LINKS.nominate], ['Careers', `${PAGE.involved}#careers`]] },
-  { label: 'Media & gallery', items: [['Photo gallery', PAGE.gallery], ['Video gallery', `${PAGE.gallery}#films`], ['Press & media', PAGE.press], ['News & updates', '#news'], ['Photo stories', '#stories'], ['Instagram reels', '#instagram'], ['Videos & Shorts', '#youtube']] },
+  { label: 'Media & gallery', items: [['Photo gallery', PAGE.gallery], ['Video gallery', `${PAGE.gallery}#films`], ['Press & media', PAGE.press], ['Photo stories', '#stories'], ['Instagram reels', '#instagram'], ['Videos & Shorts', '#youtube']] },
   { label: 'Contact us', href: PAGE.contact, small: true },
 ]
 
@@ -942,81 +941,6 @@ function GiveHope() {
   )
 }
 
-/* ---------------- news: a newspaper's front page, the latest story in the middle; each opens to read in full ----------------
-   The articles from Change NGO's own news page. Newest first; add a story at the top of NEWS. */
-export type News = { date: string; tag: string; title: string; photo: string; pos?: string; text: string[] }
-export const NEWS: News[] = [
-  { date: '2026-10-23', tag: 'Education', title: 'Empowering rural girls through STEM education in 2026', photo: 'news-photo-education', pos: '50% 42%', text: [
-    'Bridging the digital divide in rural schools requires more than just hardware. It requires inspiring young girls to embrace STEM subjects with curiosity and confidence. In our recent initiative across 15 government schools, over 800 girl students participated in hands-on robotics and coding bootcamps.'] },
-  { date: '2026-10-23', tag: 'Health', title: 'Grassroots healthcare: bringing diagnostic care to doorsteps', photo: 'news-photo-health', pos: '45% 30%', text: [
-    'Preventative health checkups save lives. Our mobile medical vans equipped with digital ECG, blood analysis, and telemedicine support visited over 40 remote hamlets this quarter, screening over 3,200 senior citizens and pregnant women.'] },
-  { date: '2026-10-23', tag: 'Environment', title: 'Green Andhra campaign: planting 10,000 native trees', photo: 'news-photo-trees', pos: '60% 60%', text: [
-    'Environmental sustainability is deeply tied to community well-being. Our Haritha project volunteers joined hands with local village panchayats to plant over 10,000 fruit-bearing and shade trees along canals and school perimeters.'] },
-  { date: '2026-08-20', tag: 'Report', title: 'Annual Status of Education Report', photo: 'news-photo-classroom', pos: '60% 60%', text: [
-    'ASER is an annual source of data on children’s learning outcomes for India, and is often credited with changing the focus of discussions on education from inputs to outcomes. The ASER model has been adapted for use by organisations in 14 other countries across three continents. These organisations came together organically to form the People’s Action for Learning (PAL) Network, with a secretariat housed in Nairobi.',
-    'In addition, ASER Centre implements large- and small-scale research studies addressing a variety of domains. Conducted in collaboration with institutions such as UNICEF, the World Bank, the MacArthur Foundation, the University of Cambridge, Ambedkar University Delhi, and others, these studies seek to generate evidence that is actionable by both policy makers and practitioners.'] },
-]
-export const newsDate = (d: string) => new Date(`${d}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
-function NewsSection() {
-  const [k, setK] = useState<number | null>(null)
-  const dlg = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
-    const d = dlg.current
-    if (!d) return
-    if (k !== null && !d.open) { document.querySelector('.fx-cursor')?.classList.remove('on'); d.showModal() }
-    if (k === null && d.open) d.close()
-  }, [k])
-  const n = k !== null ? NEWS[k] : null
-  return (
-    <section className="fx-news" id="news" aria-labelledby="nw-title">
-      <div className="h2-wrap">
-        <div className="fx-paper">
-          <header className="fx-mast">
-            <h2 id="nw-title">Latest news</h2>
-            <p><span>Vijayawada, Andhra Pradesh</span><span>Stories and updates from our work</span><time dateTime={NEWS[0].date}>{newsDate(NEWS[0].date)}</time></p>
-          </header>
-          <ol className="fx-news-cols">
-            {NEWS.map((it, i) => (
-              <li key={it.title}>
-                <button type="button" className="fx-news-item" onClick={() => setK(i)} aria-haspopup="dialog" data-cursor="Read">
-                  <span className="meta"><b>{it.tag}</b><time dateTime={it.date}>{newsDate(it.date)}</time></span>
-                  <strong>{it.title}</strong>
-                  <span className="ph" aria-hidden="true"><img src={img(it.photo)} alt="" loading="lazy" style={it.pos ? { objectPosition: it.pos } : undefined} /></span>
-                  <span className="ex">{it.text[0]}</span>
-                  <span className="more">Read and share <I n="arrow" size={16} stroke={2.4} /></span>
-                </button>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
-      <dialog ref={dlg} className="fx-news-read" aria-labelledby="nw-read-title" onClose={() => setK(null)}
-        onClick={e => { if (e.target === dlg.current) setK(null) }}>
-        {n && (
-          <article className="in">
-            <button type="button" className="x" aria-label="Close" onClick={() => setK(null)}><I n="close" size={22} stroke={2} /></button>
-            <figure><img src={img(n.photo)} alt="" style={n.pos ? { objectPosition: n.pos } : undefined} /></figure>
-            <div className="tx">
-              <p className="meta"><span>{n.tag}</span><time dateTime={n.date}>{newsDate(n.date)}</time></p>
-              <h3 id="nw-read-title">{n.title}</h3>
-              {n.text.map(t => <p key={t.slice(0, 24)}>{t}</p>)}
-              <PhotoBy name={n.photo} />
-              <div className="act">
-                <a className="fx-dc-btn" href={`https://wa.me/?text=${encodeURIComponent(`${n.title} – Change NGO`)}`} target="_blank" rel="noopener noreferrer"><span>Share on WhatsApp</span><I n="arrow" size={18} stroke={2.2} /></a>
-                <nav aria-label="More stories">
-                  <button type="button" aria-label="Previous story" onClick={() => setK((k! + NEWS.length - 1) % NEWS.length)}><I n="left" size={20} stroke={2.2} /></button>
-                  <span>{k! + 1} / {NEWS.length}</span>
-                  <button type="button" aria-label="Next story" onClick={() => setK((k! + 1) % NEWS.length)}><I n="right" size={20} stroke={2.2} /></button>
-                </nav>
-              </div>
-            </div>
-          </article>
-        )}
-      </dialog>
-    </section>
-  )
-}
-
 /* ---------------- donation cards: causes you can give to today, in a row that moves slowly by itself ---------------- */
 const CAUSE_TAGS = ['All', ...new Set(CAUSES.map(c => c.tag))]
 function Causes() {
@@ -1354,7 +1278,6 @@ export default function Home() {
         <Concepts open={setItem} />
         <Causes />
         <GiveHope />
-        <NewsSection />
         <DistrictTeam />
         <ImpactWall watch={() => setStory(true)} play={setFilm} />
         <Reels />
