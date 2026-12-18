@@ -576,7 +576,7 @@ html.mo .fx-init.all .fx-track.in .fx-slant{transform:none}
 /* ---------- programmes: cards that stack up like folders as you scroll ----------
    Black section. Every card sticks --tab lower than the one before, so the name
    tabs of the cards already passed stay in view above the current one. */
-.fx-pg{--top0:96px;--tab:56px;--cardh:max(400px,calc(100svh - var(--top0) - (var(--n,4) - 1) * var(--tab) - 28px));
+.fx-pg{--top0:92px;--tab:46px;--cardh:max(400px,calc(100svh - var(--top0) - (var(--n,4) - 1) * var(--tab) - 28px));
   position:relative;background:#000;color:#fff;padding:clamp(72px,8vw,120px) var(--f-pad) clamp(60px,6vw,96px)}
 .fx-pg-head{max-width:1180px;margin:0 auto clamp(36px,4vw,56px);display:grid;grid-template-columns:1fr minmax(0,420px);gap:12px 48px;align-items:end}
 .fx-pg-head .fx-label{grid-column:1/-1;margin:0}
@@ -584,7 +584,7 @@ html.mo .fx-init.all .fx-track.in .fx-slant{transform:none}
 .fx-pg-head h2 em{display:block;font-style:normal;color:var(--cn-yellow)}
 .fx-pg-head h2 em .w>span{background:none !important}
 .fx-pg-head > p:last-child{margin:0;font-size:16px;line-height:1.6;color:#bdbab5}
-.fx-pg-list{--n:4;list-style:none;margin:0 auto;padding:0;max-width:1180px}
+.fx-pg-list{list-style:none;margin:0 auto;padding:0;max-width:1180px}
 .fx-pg-card{position:sticky;top:calc(var(--top0) + var(--k) * var(--tab));margin:0 0 18px;height:var(--cardh)}
 .fx-pg-card:last-child{margin-bottom:0}
 .fx-pg-in{--bg:var(--cn-yellow);--fg:#000;--soft:rgba(0,0,0,.66);--rule:rgba(0,0,0,.14);
@@ -617,7 +617,7 @@ html.mo .fx-init.all .fx-track.in .fx-slant{transform:none}
 .fx-pg-card:hover .fx-pg-ph img{transform:scale(1.09)}
 
 @media (max-width:820px){
-  .fx-pg{--top0:76px;--tab:46px;--cardh:max(440px,calc(100svh - var(--top0) - (var(--n,4) - 1) * var(--tab) - 96px))}
+  .fx-pg{--top0:76px;--tab:38px;--cardh:max(440px,calc(100svh - var(--top0) - (var(--n,4) - 1) * var(--tab) - 96px))}
   .fx-pg-head{grid-template-columns:1fr}
   .fx-pg-card{margin-bottom:14px}
   .fx-pg-in{border-radius:18px}

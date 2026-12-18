@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
-import { ABOUT_PAGE, Counter, HOME, LINKS, Logo, SOCIAL, STORY_VIDEO, img, inr, useReveal, useTouchColour } from '../shared'
+import { ABOUT_PAGE, Counter, HOME, LINKS, Logo, SOCIAL, STORY_VIDEO, img, inr, mail, useReveal, useTouchColour } from '../shared'
 import { I } from './icons'
 import { useFilmLoop } from './FilmHero'
 import LogoGlobe from './LogoGlobe'
@@ -7,11 +7,12 @@ import { COPIES, useDrift } from './useDrift'
 import Inspiration from './Inspiration'
 import DistrictTeam from './DistrictTeam'
 import CityFilm, { FilmCredits } from './CityFilm'
-import { CATS, CAUSES, INIT_DESC, PROGRAMS, PROJECTS, type Cat, type Init } from './data'
+import { PhotoBy } from './newsPhotos'
+import { CATS, CAUSES, CONCEPTS, INIT_DESC, PROGRAMMES, PROJECTS, type Cat, type Init } from './data'
 import { Cursor, LitWords, Words, canMove, useMotion } from './motion'
 import { DonateForm, openDonate } from './Donate'
 import { ShareCard, openShare, useSharedCause } from './Share'
-import { JoinForm } from './Join'
+import { JoinForm, openJoin } from './Join'
 
 /* ============================================================
    Change NGO — home page, editorial style (client mockup 3).
@@ -42,29 +43,47 @@ const slug = (s: string) => 'i-' + s.toLowerCase().replace(/[^a-z]+/g, '-')
 export const at = (base: string, h: string) => (h.startsWith('#') ? base + h : h)
 const ext = (h: string) => (h.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})
 
-/** A menu line: name, address, and (programs and projects) a short line saying what it is. */
-type MenuItem = [string, string, string?]
-type Menu = { label: string; href?: string; items?: MenuItem[] }
-/** Where a program or project's link goes: its card, or, for Give Hope, its own banner. */
-const cardHref = (p: Init) => (p.name === 'Give Hope' ? '#give-hope' : '#' + slug(p.name))
-const toItem = (p: Init): MenuItem => [p.name, cardHref(p), p.sub]
+/** A menu line: its name, and an address or something to do (open the donate form or the join form). */
+type MenuItem = [string, string | (() => void)]
+/** `groups`: the wide panel, with a heading over each list. `small`: shown in the phone menu only. */
+type Menu = { label: string; href?: string; items?: MenuItem[]; groups?: [string, string, MenuItem[]][]; hot?: boolean; small?: boolean }
+const toItem = (p: Init): [string, string] => [p.name, '#' + slug(p.name)]
+const OUR_OWN: [string, string][] = [['Give Hope', '#give-hope'], ['NGO Navigator', '#our-initiatives'], ['IndiaNGOs', '#our-initiatives']]
+/** The top menu, following Change NGO's site plan. Pages in the plan that have no content yet are left out;
+    requests we have no form for open an email to Change NGO with the subject filled in. */
 const MENU: Menu[] = [
-  { label: 'Our Story', items: [['Who we are', `${ABOUT_PAGE}#who`], ['Our founders', `${ABOUT_PAGE}#founders`], ['Transparency', `${ABOUT_PAGE}#transparency`], ['FAQ', `${ABOUT_PAGE}#faq`]] },
-  { label: 'Programs', items: [['All programs', '#programmes'], ...PROGRAMS.map(toItem)] },
-  { label: 'Projects', items: [['All projects', '#initiatives'], ...PROJECTS.map(toItem)] },
-  { label: 'Stories', href: '#stories' },
-  { label: 'Get Involved', items: [['Volunteer with us', LINKS.volunteer], ['Partner with us (CSR)', LINKS.partner], ['Donate on Give Hope', '#give-hope'], ['Certifications', LINKS.certificates]] },
-  { label: 'Contact', href: '#contact' },
+  { label: 'About us', items: [['About Change NGO', `${ABOUT_PAGE}#who`], ['Our founders', `${ABOUT_PAGE}#founders`], ['Our people', `${ABOUT_PAGE}#people`], ['Vision & mission', `${ABOUT_PAGE}#purpose`],
+    ['Our impact', `${ABOUT_PAGE}#impact`], ['Certifications', LINKS.certificates], ['Questions', `${ABOUT_PAGE}#faq`]] },
+  { label: 'Our work', groups: [
+    ['Projects', '#all-projects', PROJECTS.map(toItem)],
+    ['Programmes', '#all-programmes', PROGRAMMES.map(toItem)],
+    ['Concepts', '#programmes', CONCEPTS.map(toItem)],
+    ['Initiatives', '#our-initiatives', OUR_OWN],
+    ['Inspiration', '#inspiration', [['Stories that inspire us', '#inspiration'], ['Stories of change', '#stories']]],
+  ] },
+  { label: 'Change network', items: [['District teams', '#districts'], ['Join the network', () => openJoin()], ['NGO network', '#our-initiatives'], ['Partners & collaborations', LINKS.partner]] },
+  { label: 'Give for change', hot: true, items: [['Donate online', () => openDonate()], ['Active campaigns', '#donate'], ['Give Hope', '#give-hope'], ['Sponsor a child', () => openDonate('Sponsor a child')], ['Sponsor a school', () => openDonate('Sponsor a school')],
+    ['Donate in honour or memory', () => openDonate('A gift in honour or memory of someone')], ['Fundraise with us', mail('I would like to fundraise for Change NGO')]] },
+  { label: 'Get involved', items: [['Become a Changer', () => openJoin()], ['Volunteers & internships', LINKS.volunteer], ['Corporate partnerships', LINKS.partner], ['School partnerships', mail('School partnership with Change NGO')],
+    ['Start a chapter', mail('I would like to start a Change NGO chapter')], ['Nominate a hero', LINKS.nominate], ['Careers', mail('Careers at Change NGO')]] },
+  { label: 'Media & gallery', items: [['Photo stories', '#stories'], ['Instagram reels', '#instagram'], ['Videos & Shorts', '#youtube'], ['News & updates', '#news']] },
+  { label: 'Contact us', href: '#contact', small: true },
 ]
 
 /** Go to a programme card. The cards stick and stack, so once one has been passed the browser thinks it is
     already in view and doesn't move; measure where the card really sits in the page and scroll there. */
 function goToCard(h: string, click = true) {
+  const all = ({ '#all-projects': 'projects', '#all-programmes': 'programmes' } as Record<string, Kind>)[h]
+  if (all) {   // the whole list: choose it above the cards, then go there
+    window.dispatchEvent(new CustomEvent(SHOW_ALL, { detail: all }))
+    setTimeout(() => document.getElementById('initiatives')?.scrollIntoView({ behavior: click ? 'smooth' : 'instant' }), 60)
+    return true
+  }
   const find = () => (h.startsWith('#') ? document.getElementById(h.slice(1)) : null)
   const el = find()
   if (!el && h.startsWith('#i-')) {   // hidden by a filter: show everything, then go
-    window.dispatchEvent(new Event(SHOW_ALL))
-    setTimeout(() => { if (find() && !goToCard(h, click)) { history.pushState(null, '', h); find()!.scrollIntoView() } }, 60)
+    window.dispatchEvent(new CustomEvent(SHOW_ALL, { detail: PROGRAMMES.some(p => '#' + slug(p.name) === h) ? 'programmes' : 'projects' }))
+    setTimeout(() => { if (find() && !goToCard(h, click)) { if (click) history.pushState(null, '', h); find()!.scrollIntoView(click ? undefined : { behavior: 'instant' }) } }, 60)
     return true
   }
   if (!el?.classList.contains('fx-pg-card')) return false
@@ -83,6 +102,7 @@ export function Header({ open, setOpen, query, setQuery, base = '' }: { open: bo
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
   const [searching, setSearching] = useState(false)
+  const [sub, setSub] = useState('')   // phone menu: the heading that is open
   const searchRef = useRef<HTMLInputElement>(null)
   useEffect(() => {
     let last = window.scrollY
@@ -97,10 +117,17 @@ export function Header({ open, setOpen, query, setQuery, base = '' }: { open: bo
   useEffect(() => { if (searching) searchRef.current?.focus() }, [searching])
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
+    if (!open) setSub('')
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); setSearching(false) } }
     window.addEventListener('keydown', esc)
     return () => window.removeEventListener('keydown', esc)
   }, [open, setOpen])
+
+  // a menu line goes to its place, or opens a form; on phones the menu closes first
+  const link = (l: string, h: string | (() => void)) => typeof h === 'string'
+    ? <a href={at(base, h)} onClick={e => { setOpen(false); e.currentTarget.blur(); if (!base && goToCard(h)) e.preventDefault() }} {...ext(h)}>{l}</a>
+    : <button type="button" aria-haspopup="dialog" onClick={e => { setOpen(false); e.currentTarget.blur(); h() }}>{l}</button>
+  const line = ([l, h]: MenuItem) => <li key={l}>{link(l, h)}</li>
 
   return (
     <header className={`h2-head${scrolled ? ' scrolled' : ''}${open ? ' open' : ''}${hidden && !open && !searching ? ' hide' : ''}`}>
@@ -112,15 +139,21 @@ export function Header({ open, setOpen, query, setQuery, base = '' }: { open: bo
         <nav className="h2-nav" id="h2-nav" aria-label="Main">
           <ul>
             {MENU.map(m => (
-              <li key={m.label} className={m.items ? 'has-dd' : ''}>
-                {m.items ? (
+              <li key={m.label} className={`${m.items || m.groups ? 'has-dd' : ''}${m.groups ? ' mega' : ''}${m.hot ? ' hot' : ''}${m.small ? ' small' : ''}${sub === m.label ? ' on' : ''}`}>
+                {m.items || m.groups ? (
                   <>
-                    <button type="button" aria-haspopup="true">{m.label} <I n="down" size={14} stroke={2.4} /></button>
-                    <ul className={`h2-dd${m.items.length > 5 ? ' wide' : ''}`}>
-                      {m.items.map(([l, h, sub]) => (
-                        <li key={l}><a href={at(base, h)} onClick={e => { setOpen(false); e.currentTarget.blur(); if (!base && goToCard(h)) e.preventDefault() }} {...ext(h)}>{l}{sub && <small>{sub}</small>}</a></li>
-                      ))}
-                    </ul>
+                    <button type="button" aria-haspopup="true" aria-expanded={sub === m.label} onClick={() => setSub(sub === m.label ? '' : m.label)}>{m.label} <I n="down" size={14} stroke={2.4} /></button>
+                    {m.items && <ul className="h2-dd">{m.items.map(line)}</ul>}
+                    {m.groups && (
+                      <div className="h2-dd h2-mega">
+                        {m.groups.map(([name, h, list]) => (
+                          <div key={name} className={name.toLowerCase()}>
+                            <p>{link(name, h)}</p>
+                            <ul>{list.map(line)}</ul>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </>
                 ) : (
                   <a href={at(base, m.href!)} onClick={() => setOpen(false)}>{m.label}</a>
@@ -236,7 +269,7 @@ function NewsLine() {
 /* ---------------- news line + numbers + panorama ---------------- */
 function Numbers() {
   return (
-    <section className="fx-numbers" id="impact" aria-labelledby="nu-title">
+    <section className="fx-numbers" id="vijayawada" aria-labelledby="nu-title">
       <NewsLine />
       <h2 id="nu-title" className="fx-sr">News from Vijayawada</h2>
       <CityFilm />
@@ -260,31 +293,34 @@ function TopicFilter({ items, value, set, label }: { items: Init[]; value: Topic
 }
 /** A menu link may point at a card the filter is hiding: it sends SHOW_ALL first, which clears the filters. */
 const SHOW_ALL = 'cn-show-all'
-function useTopic(clear?: () => void) {
+function useTopic(clear?: (kind?: Kind) => void) {
   const [topic, setTopic] = useState<Topic>('all')
   const c = useRef(clear)
   c.current = clear
   useEffect(() => {
-    const on = () => { setTopic('all'); c.current?.() }
+    const on = (e: Event) => { setTopic('all'); c.current?.((e as CustomEvent<Kind>).detail) }
     window.addEventListener(SHOW_ALL, on)
     return () => window.removeEventListener(SHOW_ALL, on)
   }, [])
   return [topic, setTopic] as const
 }
 
-/* ---------------- the programs and the projects, as slanted cards: Projects | Programs on the left, topics on the right ---------------- */
-type Kind = 'programs' | 'projects'
+/* ---------------- the projects and the programmes, as slanted cards: Projects | Programmes on the left, topics on the right ---------------- */
+type Kind = 'programmes' | 'projects'
 const KINDS: Record<Kind, { name: string; items: Init[]; text: string }> = {
   projects: { name: 'Projects', items: PROJECTS, text: 'Our projects across health, food, child welfare, education, women, justice, livelihoods and the environment.' },
-  programs: { name: 'Programs', items: PROGRAMS, text: 'Our programs run all year round. Join as a volunteer, support as a donor, or bring one to your school, office or street.' },
+  programmes: { name: 'Programmes', items: PROGRAMMES, text: 'Our programmes care for children, elders, families and schools. Join as a volunteer or support as a donor.' },
 }
-function Initiatives({ query, setQuery, openInit, openProg }: { query: string; setQuery: (v: string) => void; openInit: (k: number) => void; openProg: (k: number) => void }) {
+/** Everything that has a card, by group: the pop-up's Previous and Next stay inside the group. */
+const GROUPS = [{ kind: 'Project', items: PROJECTS }, { kind: 'Programme', items: PROGRAMMES }, { kind: 'Concept', items: CONCEPTS }]
+const groupOf = (it: Init) => GROUPS.find(g => g.items.includes(it))!
+function Initiatives({ query, setQuery, open }: { query: string; setQuery: (v: string) => void; open: (it: Init) => void }) {
   const q = query.trim().toLowerCase()
   const [kind, setKind] = useState<Kind>('projects')
-  const [topic, setTopic] = useTopic(() => { setQuery(''); setKind('projects') })
+  const [topic, setTopic] = useTopic(k => { setQuery(''); setKind(k ?? 'projects') })
   const { items, text } = KINDS[kind]
-  // a search looks through every program and project, whatever was chosen
-  const list = q ? [...PROGRAMS, ...PROJECTS].filter(it => `${it.name} ${it.sub}`.toLowerCase().includes(q))
+  // a search looks through every project, programme and concept, whatever was chosen
+  const list = q ? GROUPS.flatMap(g => g.items).filter(it => `${it.name} ${it.sub}`.toLowerCase().includes(q))
     : items.filter(it => topic === 'all' || it.cat === topic)
   return (
     <section className="fx-init all" id="initiatives" aria-labelledby="in-title">
@@ -295,7 +331,7 @@ function Initiatives({ query, setQuery, openInit, openProg }: { query: string; s
         </div>
         <div className="fx-init-body">
           <div className="fx-init-bar">
-            <div className="fx-kinds" role="group" aria-label="Show programs or projects">
+            <div className="fx-kinds" role="group" aria-label="Show projects or programmes">
               {(Object.keys(KINDS) as Kind[]).map(x => (
                 <button key={x} type="button" className={!q && kind === x ? 'on' : ''} aria-pressed={!q && kind === x}
                   onClick={() => { setQuery(''); setKind(x); setTopic('all') }}>{KINDS[x].name}<small>{KINDS[x].items.length}</small></button>
@@ -306,10 +342,9 @@ function Initiatives({ query, setQuery, openInit, openProg }: { query: string; s
           {q && <p className="fx-found" role="status">{list.length ? `${list.length} result${list.length > 1 ? 's' : ''} for “${query.trim()}”` : `Nothing found for “${query.trim()}”.`} <button type="button" onClick={() => setQuery('')}>Show all</button></p>}
           <ul className="fx-track fx-in grid" data-kind={q ? 'search' : kind}>
             {list.map((it, k) => {
-              const prog = PROGRAMS.indexOf(it), no = prog < 0 ? PROJECTS.indexOf(it) : prog
-              const n = String(no + 1).padStart(2, '0')
+              const g = groupOf(it).items, n = String(g.indexOf(it) + 1).padStart(2, '0')
               return (
-                <li key={it.name} id={prog < 0 ? slug(it.name) : undefined} className={`fx-slant${it.photo ? '' : ' plain'}`} style={{ '--i': k % 5 } as CSSProperties}>
+                <li key={it.name} id={g === CONCEPTS ? undefined : slug(it.name)} className={`fx-slant${it.photo ? '' : ' plain'}`} style={{ '--i': k % 5 } as CSSProperties}>
                   <div className="fx-slant-in">
                     {it.photo
                       ? <img className={it.crop ? 'crop' : undefined} src={img(it.photo)} alt="" loading="lazy" style={it.pos ? { objectPosition: it.pos } : undefined} />
@@ -321,7 +356,7 @@ function Initiatives({ query, setQuery, openInit, openProg }: { query: string; s
                     </div>
                     <span className="fx-slant-more" aria-hidden="true"><I n="plus" size={20} stroke={2.2} /></span>
                     <button type="button" className="fx-slant-open" aria-haspopup="dialog" aria-label={`${it.name}: ${it.sub}. Read more`}
-                      onClick={() => (prog < 0 ? openInit : openProg)(no)} />
+                      onClick={() => open(it)} />
                   </div>
                 </li>
               )
@@ -333,14 +368,12 @@ function Initiatives({ query, setQuery, openInit, openProg }: { query: string; s
   )
 }
 
-/* ---------------- the programmes: cards that stack up like folders as you scroll ----------------
+/* ---------------- the concepts: cards that stack up like folders as you scroll ----------------
    Each card sticks a little lower than the one before, so the name tab of every
    card already passed stays in view. The card underneath dims and sinks back a
    touch as the next one slides over it (--cover, 0 to 1). */
-/** Give Hope has its own banner lower down, so it has no card here. */
-const CONCEPTS = PROGRAMS.filter(p => p.name !== 'Give Hope')
 const PG_TONES = ['yellow', 'cream', 'dark', 'white', 'yellow', 'cream']
-function Programmes({ open }: { open: (k: number) => void }) {
+function Concepts({ open }: { open: (it: Init) => void }) {
   const ref = useRef<HTMLOListElement>(null)
   const [topic, setTopic] = useTopic()
   const list = CONCEPTS.filter(p => topic === 'all' || p.cat === topic)
@@ -367,16 +400,16 @@ function Programmes({ open }: { open: (k: number) => void }) {
     return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf) }
   }, [topic])
   return (
-    <section className="fx-pg" id="programmes" aria-labelledby="pg-title">
+    <section className="fx-pg" id="programmes" aria-labelledby="pg-title" style={{ '--n': CONCEPTS.length } as CSSProperties}>
       <div className="fx-pg-head">
         <p className="fx-label light"><i aria-hidden="true" />Our concepts</p>
         <h2 id="pg-title" className="fx-split fx-in"><Words t="Concepts" /><em><Words t="anyone can join" start={1} /></em></h2>
-        <p>Programmes running all year round. Join one as a volunteer, support it as a donor, or bring it to your school, office or street.</p>
+        <p>Concepts that run all year round. Join one as a volunteer, support it as a donor, or bring it to your school, office or street.</p>
       </div>
-      <TopicFilter items={CONCEPTS} value={topic} set={setTopic} label="Filter programmes by topic" />
-      <ol className="fx-pg-list" ref={ref} style={{ '--n': CONCEPTS.length } as CSSProperties}>
+      <TopicFilter items={CONCEPTS} value={topic} set={setTopic} label="Filter concepts by topic" />
+      <ol className="fx-pg-list" ref={ref}>
         {list.map((p, k) => (
-          <li key={p.name} id={slug(p.name)} className={`fx-pg-card ${PG_TONES[PROGRAMS.indexOf(p) % PG_TONES.length]}`} style={{ '--k': k } as CSSProperties}>
+          <li key={p.name} id={slug(p.name)} className={`fx-pg-card ${PG_TONES[CONCEPTS.indexOf(p) % PG_TONES.length]}`} style={{ '--k': k } as CSSProperties}>
             <article className="fx-pg-in" aria-labelledby={`pg-${k}`}>
               <header className="fx-pg-tab">
                 <span className="ic" aria-hidden="true"><I n={p.icon} size={20} stroke={1.8} /></span>
@@ -388,7 +421,7 @@ function Programmes({ open }: { open: (k: number) => void }) {
                   <p className="big" aria-hidden="true">{p.name}</p>
                   <p className="desc">{INIT_DESC[p.name]}</p>
                   <div className="btns">
-                    <button type="button" className="fx-dc-btn" aria-haspopup="dialog" onClick={() => open(PROGRAMS.indexOf(p))}>
+                    <button type="button" className="fx-dc-btn" aria-haspopup="dialog" onClick={() => open(p)}>
                       <span>Read more</span><I n="arrow" size={18} stroke={2.2} />
                     </button>
                     <a className="fx-dc-btn ghost" href={LINKS.volunteer}><span>Join in</span></a>
@@ -527,7 +560,7 @@ function Founder() {
           </div>
           <ChangeMakers />
         </div>
-        <div className="fx-own">
+        <div className="fx-own" id="our-initiatives">
           <h3>Our initiatives</h3>
           <ul>
             {OWN.map(([name, logo, w, h]) => (
@@ -908,6 +941,81 @@ function GiveHope() {
   )
 }
 
+/* ---------------- news: a newspaper's front page, the latest story in the middle; each opens to read in full ----------------
+   The articles from Change NGO's own news page. Newest first; add a story at the top of NEWS. */
+type News = { date: string; tag: string; title: string; photo: string; pos?: string; text: string[] }
+const NEWS: News[] = [
+  { date: '2026-10-23', tag: 'Education', title: 'Empowering rural girls through STEM education in 2026', photo: 'news-photo-education', pos: '50% 42%', text: [
+    'Bridging the digital divide in rural schools requires more than just hardware. It requires inspiring young girls to embrace STEM subjects with curiosity and confidence. In our recent initiative across 15 government schools, over 800 girl students participated in hands-on robotics and coding bootcamps.'] },
+  { date: '2026-10-23', tag: 'Health', title: 'Grassroots healthcare: bringing diagnostic care to doorsteps', photo: 'news-photo-health', pos: '45% 30%', text: [
+    'Preventative health checkups save lives. Our mobile medical vans equipped with digital ECG, blood analysis, and telemedicine support visited over 40 remote hamlets this quarter, screening over 3,200 senior citizens and pregnant women.'] },
+  { date: '2026-10-23', tag: 'Environment', title: 'Green Andhra campaign: planting 10,000 native trees', photo: 'news-photo-trees', pos: '60% 60%', text: [
+    'Environmental sustainability is deeply tied to community well-being. Our Haritha project volunteers joined hands with local village panchayats to plant over 10,000 fruit-bearing and shade trees along canals and school perimeters.'] },
+  { date: '2026-08-20', tag: 'Report', title: 'Annual Status of Education Report', photo: 'news-photo-classroom', pos: '60% 60%', text: [
+    'ASER is an annual source of data on children’s learning outcomes for India, and is often credited with changing the focus of discussions on education from inputs to outcomes. The ASER model has been adapted for use by organisations in 14 other countries across three continents. These organisations came together organically to form the People’s Action for Learning (PAL) Network, with a secretariat housed in Nairobi.',
+    'In addition, ASER Centre implements large- and small-scale research studies addressing a variety of domains. Conducted in collaboration with institutions such as UNICEF, the World Bank, the MacArthur Foundation, the University of Cambridge, Ambedkar University Delhi, and others, these studies seek to generate evidence that is actionable by both policy makers and practitioners.'] },
+]
+const newsDate = (d: string) => new Date(`${d}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
+function NewsSection() {
+  const [k, setK] = useState<number | null>(null)
+  const dlg = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    const d = dlg.current
+    if (!d) return
+    if (k !== null && !d.open) { document.querySelector('.fx-cursor')?.classList.remove('on'); d.showModal() }
+    if (k === null && d.open) d.close()
+  }, [k])
+  const n = k !== null ? NEWS[k] : null
+  return (
+    <section className="fx-news" id="news" aria-labelledby="nw-title">
+      <div className="h2-wrap">
+        <div className="fx-paper">
+          <header className="fx-mast">
+            <h2 id="nw-title">Latest news</h2>
+            <p><span>Vijayawada, Andhra Pradesh</span><span>Stories and updates from our work</span><time dateTime={NEWS[0].date}>{newsDate(NEWS[0].date)}</time></p>
+          </header>
+          <ol className="fx-news-cols">
+            {NEWS.map((it, i) => (
+              <li key={it.title}>
+                <button type="button" className="fx-news-item" onClick={() => setK(i)} aria-haspopup="dialog" data-cursor="Read">
+                  <span className="meta"><b>{it.tag}</b><time dateTime={it.date}>{newsDate(it.date)}</time></span>
+                  <strong>{it.title}</strong>
+                  <span className="ph" aria-hidden="true"><img src={img(it.photo)} alt="" loading="lazy" style={it.pos ? { objectPosition: it.pos } : undefined} /></span>
+                  <span className="ex">{it.text[0]}</span>
+                  <span className="more">Read and share <I n="arrow" size={16} stroke={2.4} /></span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+      <dialog ref={dlg} className="fx-news-read" aria-labelledby="nw-read-title" onClose={() => setK(null)}
+        onClick={e => { if (e.target === dlg.current) setK(null) }}>
+        {n && (
+          <article className="in">
+            <button type="button" className="x" aria-label="Close" onClick={() => setK(null)}><I n="close" size={22} stroke={2} /></button>
+            <figure><img src={img(n.photo)} alt="" style={n.pos ? { objectPosition: n.pos } : undefined} /></figure>
+            <div className="tx">
+              <p className="meta"><span>{n.tag}</span><time dateTime={n.date}>{newsDate(n.date)}</time></p>
+              <h3 id="nw-read-title">{n.title}</h3>
+              {n.text.map(t => <p key={t.slice(0, 24)}>{t}</p>)}
+              <PhotoBy name={n.photo} />
+              <div className="act">
+                <a className="fx-dc-btn" href={`https://wa.me/?text=${encodeURIComponent(`${n.title} – Change NGO`)}`} target="_blank" rel="noopener noreferrer"><span>Share on WhatsApp</span><I n="arrow" size={18} stroke={2.2} /></a>
+                <nav aria-label="More stories">
+                  <button type="button" aria-label="Previous story" onClick={() => setK((k! + NEWS.length - 1) % NEWS.length)}><I n="left" size={20} stroke={2.2} /></button>
+                  <span>{k! + 1} / {NEWS.length}</span>
+                  <button type="button" aria-label="Next story" onClick={() => setK((k! + 1) % NEWS.length)}><I n="right" size={20} stroke={2.2} /></button>
+                </nav>
+              </div>
+            </div>
+          </article>
+        )}
+      </dialog>
+    </section>
+  )
+}
+
 /* ---------------- donation cards: causes you can give to today, in a row that moves slowly by itself ---------------- */
 const CAUSE_TAGS = ['All', ...new Set(CAUSES.map(c => c.tag))]
 function Causes() {
@@ -982,7 +1090,9 @@ function Causes() {
 }
 
 /* ---------------- one initiative, opened from its card ---------------- */
-function InitModal({ items, kind, k, setK }: { items: Init[]; kind: string; k: number | null; setK: (k: number | null) => void }) {
+function InitModal({ it, setIt }: { it: Init | null; setIt: (it: Init | null) => void }) {
+  const { items, kind } = it ? groupOf(it) : GROUPS[0]
+  const k = it ? items.indexOf(it) : null
   const dlg = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     const d = dlg.current
@@ -990,19 +1100,18 @@ function InitModal({ items, kind, k, setK }: { items: Init[]; kind: string; k: n
     if (k !== null && !d.open) d.showModal()
     if (k === null && d.open) d.close()
   }, [k])
-  const it = k === null ? null : items[k]
-  const go = (d: number) => { if (k !== null) setK((k + d + items.length) % items.length) }
+  const go = (d: number) => { if (k !== null) setIt(items[(k + d + items.length) % items.length]) }
   const shut = () => dlg.current?.close()
   const n = k === null ? '' : String(k + 1).padStart(2, '0')
   const cat = it ? CATS.find(c => c[0] === it.cat)?.[1] : ''
   const prev = k === null ? null : items[(k - 1 + items.length) % items.length]
   const next = k === null ? null : items[(k + 1) % items.length]
   return (
-    <dialog ref={dlg} className="fx-im" aria-labelledby={`im-title-${kind}`} onClose={() => setK(null)}
+    <dialog ref={dlg} className="fx-im" aria-labelledby="im-title" onClose={() => setIt(null)}
       onClick={e => { if (e.target === e.currentTarget) shut() }}
       onKeyDown={e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1) }}>
       {it && (
-        <div className="fx-im-in" key={k}>
+        <div className="fx-im-in" key={it.name}>
           <button type="button" className="fx-im-x" onClick={shut} aria-label="Close"><I n="close" size={24} stroke={2} /></button>
           <figure className={`fx-im-ph${it.photo ? '' : ' plain'}`}>
             {it.photo
@@ -1012,17 +1121,19 @@ function InitModal({ items, kind, k, setK }: { items: Init[]; kind: string; k: n
           </figure>
           <div className="fx-im-bd">
             <p className="fx-label"><i aria-hidden="true" />{kind} · {cat} · {n} / {items.length}</p>
-            <h2 id={`im-title-${kind}`}>{it.name}</h2>
+            <h2 id="im-title">{it.name}</h2>
             <p className="sub">{it.sub}</p>
             <p className="desc">{INIT_DESC[it.name]}</p>
             <div className="btns">
-              <a className="fx-dc-btn" href={GIVEHOPE_URL || '#donate'} {...ext(GIVEHOPE_URL)}
-                onClick={GIVEHOPE_URL ? undefined : e => { e.preventDefault(); shut(); openDonate(it.name) }}>
-                <span>Donate to {it.name}</span><I n="arrow" size={18} stroke={2.2} />
-              </a>
+              {it.soon
+                ? <a className="fx-dc-btn" href={mail(`Please tell me about ${it.name}`)}><span>Ask us about {it.name}</span><I n="arrow" size={18} stroke={2.2} /></a>
+                : <a className="fx-dc-btn" href={GIVEHOPE_URL || '#donate'} {...ext(GIVEHOPE_URL)}
+                  onClick={GIVEHOPE_URL ? undefined : e => { e.preventDefault(); shut(); openDonate(it.name) }}>
+                  <span>Donate to {it.name}</span><I n="arrow" size={18} stroke={2.2} />
+                </a>}
               <a className="fx-dc-btn ghost" href={LINKS.volunteer}><span>Volunteer</span></a>
             </div>
-            <p className="fx-80g"><I n="badge" size={18} stroke={2} />{TAX_LINE}</p>
+            {!it.soon && <p className="fx-80g"><I n="badge" size={18} stroke={2} />{TAX_LINE}</p>}
             <div className="fx-im-nav">
               <button type="button" onClick={() => go(-1)}><I n="left" size={18} stroke={2.2} /><span><small>Previous</small>{prev?.name}</span></button>
               <button type="button" onClick={() => go(1)}><span><small>Next</small>{next?.name}</span><I n="right" size={18} stroke={2.2} /></button>
@@ -1044,15 +1155,15 @@ export function WhatsApp() {
 }
 
 /* ---------------- footer ---------------- */
-const QUICK: [string, string][] = [['Our story', ABOUT_PAGE], ['Stories', '#stories'], ['Certifications', LINKS.certificates]]
+const QUICK: [string, string][] = [['About us', ABOUT_PAGE], ['Stories', '#stories'], ['Inspiration', '#inspiration'], ['District teams', '#districts'], ['Certifications', LINKS.certificates]]
 const INVOLVED: [string, string][] = [['Donate to a cause', '#donate'], ['Give Hope', '#give-hope'], ['Volunteer with us', LINKS.volunteer], ['Partner with us (CSR)', LINKS.partner], ['Nominate a hero', LINKS.nominate]]
-/** Every programme and project by name; a click goes to its card. */
-/** The footer's three lists: the heading, its class, where the heading goes, and the names with their links. */
-const names = (list: Init[]) => list.map((p): [string, string] => [p.name, cardHref(p)])
+/** The footer's lists, the same groups as "Our work" in the menu: the heading, its class, where the heading goes,
+    and every name with its link (a click goes to its card). */
 const FOOT_WORK: [string, string, string, [string, string][]][] = [
-  ['Programs', 'programs', '#initiatives', names(PROJECTS)],
-  ['Our initiatives', 'ours', '#founder', [['Give Hope', '#give-hope'], ['NGO Navigator', '#founder'], ['IndiaNGOs', '#founder']]],
-  ['Concepts', 'concepts', '#programmes', names(CONCEPTS)],
+  ['Projects', 'projects', '#all-projects', PROJECTS.map(toItem)],
+  ['Programmes', 'progs', '#all-programmes', PROGRAMMES.map(toItem)],
+  ['Concepts', 'concepts', '#programmes', CONCEPTS.map(toItem)],
+  ['Our initiatives', 'ours', '#our-initiatives', OUR_OWN],
 ]
 export function Footer({ base = '' }: { base?: string }) {
   return (
@@ -1083,7 +1194,7 @@ export function Footer({ base = '' }: { base?: string }) {
           </figure>
           {FOOT_WORK.map(([title, cls, all, items]) => (
             <nav key={title} className={`fx-foot-work ${cls}`} aria-label={title}>
-              <h2><a href={at(base, all)}>{title}</a></h2>
+              <h2><a href={at(base, all)} onClick={e => { if (!base && goToCard(all)) e.preventDefault() }}>{title}</a></h2>
               <ul>{items.map(([name, h]) => (
                 <li key={name}><a href={at(base, h)} onClick={e => { if (!base && goToCard(h)) e.preventDefault() }}>{name}</a></li>
               ))}</ul>
@@ -1114,7 +1225,7 @@ export function Footer({ base = '' }: { base?: string }) {
         <div className="fx-foot-base">
           <p>© {new Date().getFullYear()} Change NGO. All rights reserved.</p>
           <p className="certs">80G · 12A · NITI Aayog · CSR · ISO 9001:2015</p>
-          <p className="tag">People · Programs · Impact</p>
+          <p className="tag">People · Programmes · Impact</p>
         </div>
         {!base && <FilmCredits />}
       </div>
@@ -1183,7 +1294,7 @@ function FilmModal({ film, close }: { film: Film | null; close: () => void }) {
 }
 
 /* ---------------- phone tab bar ---------------- */
-const TABS: [string, string, string][] = [['top', 'Home', 'home'], ['initiatives', 'Initiatives', 'grid'], ['give-hope', 'Donate', 'donate'], ['stories', 'Impact', 'chart']]
+const TABS: [string, string, string][] = [['top', 'Home', 'home'], ['initiatives', 'Our work', 'grid'], ['give-hope', 'Donate', 'donate'], ['stories', 'Impact', 'chart']]
 export function TabBar({ openMenu, base = '' }: { openMenu: () => void; base?: string }) {
   const [active, setActive] = useState('top')
   useEffect(() => {
@@ -1208,8 +1319,7 @@ export default function Home() {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [story, setStory] = useState(false)
-  const [initK, setInitK] = useState<number | null>(null)
-  const [progK, setProgK] = useState<number | null>(null)
+  const [item, setItem] = useState<Init | null>(null)   // the project, programme or concept open in the pop-up
   const [film, setFilm] = useState<Film | null>(null)
   const closeFilm = useCallback(() => setFilm(null), [])
   const closeStory = useCallback(() => setStory(false), [])
@@ -1237,15 +1347,16 @@ export default function Home() {
         <Hero watch={() => setStory(true)} />
         <Founder />
         <Numbers />
-        <Initiatives query={query} setQuery={setQuery} openInit={setInitK} openProg={setProgK} />
-        <Programmes open={setProgK} />
+        <Initiatives query={query} setQuery={setQuery} open={setItem} />
+        <Concepts open={setItem} />
         <Causes />
         <GiveHope />
+        <NewsSection />
         <DistrictTeam />
         <ImpactWall watch={() => setStory(true)} play={setFilm} />
         <Reels />
         <YouTube />
-        <Inspiration openProject={setInitK} />
+        <Inspiration openProject={k => setItem(PROJECTS[k])} />
       </main>
       <Footer />
       <ToTop />
@@ -1255,9 +1366,8 @@ export default function Home() {
       <ShareCard />
       <JoinForm />
       <StoryModal open={story} close={closeStory} />
-      <InitModal items={PROJECTS} kind="Project" k={initK} setK={setInitK} />
+      <InitModal it={item} setIt={setItem} />
       <FilmModal film={film} close={closeFilm} />
-      <InitModal items={PROGRAMS} kind="Programme" k={progK} setK={setProgK} />
     </>
   )
 }

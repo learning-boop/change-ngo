@@ -24,7 +24,7 @@ export const HOME = '/'
 export const ABOUT_PAGE = '/about'
 
 /** Where each call to action goes. Pages that don't exist here yet point to a section or an email instead. */
-const mail = (subject: string) => `mailto:info@change.ngo?subject=${encodeURIComponent(subject)}`
+export const mail = (subject: string) => `mailto:info@change.ngo?subject=${encodeURIComponent(subject)}`
 export const LINKS = {
   donate: '/#donate',              // the donation box on the home page
   volunteer: mail('I would like to volunteer'),

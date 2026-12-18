@@ -4,9 +4,10 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { CERTS, Counter, HOME, LINKS, img, useReveal, useTouchColour } from '../shared'
 import { I } from './icons'
-import { INIT_DESC, PROGRAMS } from './data'
+import { INIT_DESC, PROGRAMMES } from './data'
 import { CHANGE_MAKERS, FOUNDERS, Footer, Header, TabBar, ToTop, WALL_STORIES, WhatsApp } from './Home'
 import { DonateForm } from './Donate'
+import { JoinForm } from './Join'
 import { Cursor, LitWords, Words, canMove, settleOn, useMotion } from './motion'
 
 const FILM = '/video/hero-community.mp4'
@@ -153,7 +154,7 @@ function Who() {
         <h2 id="who-title" className="fx-sr">Who we are</h2>
         <p className="ab2-who-big fx-lit"><LitWords t="Change NGO is a non-profit building a better, safer and more equitable society," /><em><LitWords t="especially for those in need." /></em></p>
         <div className="ab2-who-cols reveal">
-          <p>Since 2023 we have worked on social awareness, advocacy and direct aid: food, health camps, education and emergency help, delivered through thirteen projects and four programmes that anyone can join.</p>
+          <p>Since 2023 we have worked on social awareness, advocacy and direct aid: food, health camps, education and emergency help, delivered through thirteen projects, six programmes and six concepts that anyone can join.</p>
           <p>At the heart of our work is a simple belief: every individual deserves the opportunity to thrive. Working hand in hand with volunteers, donors and partners, we build solutions that last.</p>
         </div>
       </div>
@@ -290,7 +291,7 @@ function Faces() {
     window.scrollTo({ top: s.getBoundingClientRect().top + window.scrollY + x + 1, behavior: canMove() ? 'smooth' : 'auto' })
   }
   return (
-    <section ref={sec} className="ab2-faces" aria-labelledby="fa-title">
+    <section ref={sec} className="ab2-faces" id="people" aria-labelledby="fa-title">
       <div className="ab2-faces-pin">
         <div className="h2-wrap">
           <div className="ab2-head row">
@@ -335,7 +336,7 @@ function Programmes() {
           <RailNav at={rail.at} n={rail.n} go={rail.go} fits={rail.fits} label="Move through the programmes" />
         </div>
         <ul ref={rail.ref} className="ab2-rail ab2-prog-rail">
-          {PROGRAMS.map(p => (
+          {PROGRAMMES.filter(p => !p.soon).map(p => (
             <li key={p.name} className="ab2-prog">
               <div className="ph">{p.photo && <img src={img(p.photo)} alt="" loading="lazy" style={{ objectPosition: p.pos }} />}</div>
               <div className="tx">
@@ -346,7 +347,7 @@ function Programmes() {
             </li>
           ))}
         </ul>
-        <a className="fx-link" href={`${HOME}#programmes`}>See every project and programme <I n="arrow" size={18} stroke={2.2} /></a>
+        <a className="fx-link" href={`${HOME}#initiatives`}>See every project and programme <I n="arrow" size={18} stroke={2.2} /></a>
       </div>
     </section>
   )
@@ -356,7 +357,7 @@ function Programmes() {
 function Guide() {
   const [k, setK] = useState(0)
   return (
-    <section className="ab2-guide" aria-labelledby="gu-title">
+    <section className="ab2-guide" id="purpose" aria-labelledby="gu-title">
       <div className="h2-wrap ab2-guide-in">
         <div className="ab2-guide-ph">
           {VALUES.map(([t, , p], n) => <img key={t} className={n === k ? 'on' : ''} src={img(p)} alt="" loading="lazy" />)}
@@ -382,7 +383,7 @@ function Guide() {
 /* ---------------- 7. a commitment to care: our numbers ---------------- */
 function Stats() {
   return (
-    <section className="ab2-stats" aria-labelledby="st-title">
+    <section className="ab2-stats" id="impact" aria-labelledby="st-title">
       <div className="h2-wrap">
         <div className="ab2-head">
           <h2 id="st-title" className="fx-split fx-in"><Words t="A commitment" /><em><Words t="to care" start={2} /></em></h2>
@@ -520,6 +521,7 @@ export default function About() {
       <WhatsApp />
       <TabBar openMenu={() => setOpen(true)} base={HOME} />
       <DonateForm />
+      <JoinForm />
     </>
   )
 }

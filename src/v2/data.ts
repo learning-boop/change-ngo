@@ -4,7 +4,7 @@ export type Cat = 'edu' | 'hea' | 'env' | 'com' | 'inn'
 export const CATS: [Cat, string][] = [['edu', 'Education'], ['hea', 'Health'], ['env', 'Environment'], ['com', 'Community'], ['inn', 'Innovation']]
 
 /** The 19 initiatives. `photo` is a picture in public/images (null = a coloured icon tile); `crop` hides a logo printed in the bottom corner. */
-export type Init = { name: string; sub: string; icon: string; cat: Cat; photo: string | null; pos?: string; crop?: boolean }
+export type Init = { name: string; sub: string; icon: string; cat: Cat; photo: string | null; pos?: string; crop?: boolean; soon?: boolean }
 export const INITS: Init[] = [
   { name: 'Vidya', sub: 'Support My School', icon: 'book', cat: 'edu', photo: 'ananya' },
   { name: 'Ankur', sub: 'Child Development: Autism, Down Syndrome, Speech', icon: 'sprout', cat: 'hea', photo: 'ankur', pos: '45% 40%' },
@@ -27,32 +27,42 @@ export const INITS: Init[] = [
   { name: 'Change Lab', sub: 'Social Innovation Laboratory', icon: 'flask', cat: 'inn', photo: 'digital-classroom' },
 ]
 
-/* ---------- the 13 projects (the "Ways to create change" cards), in Change NGO's own order ----------
-   Rare, Smile, Naari and Nyaya have no write-up on Change NGO's site yet: their
+/* ---------- the 13 projects, the 6 programmes and the 6 concepts, grouped as in Change NGO's site plan ----------
+   `soon`: Change NGO has not sent a description yet, so the card says so and asks for no donations.
+   When the words arrive: write them in INIT_DESC, give the item a photo and take `soon` away.
+   Rare, Smile, Naari, Nyaya and Support My School have no write-up on Change NGO's site yet: their
    subtitles, photos and lines below are ours and should be checked with Change NGO. */
 export const PROJECTS: Init[] = [
-  { name: 'Arogya', sub: 'Health for All', icon: 'pulse', cat: 'hea', photo: 'child-health', pos: '70% 40%' },
-  { name: 'Rare', sub: 'Rare Conditions', icon: 'heart', cat: 'hea', photo: 'hands-together', pos: '70% 50%' },
   { name: 'Annapurna', sub: 'Food Distribution', icon: 'bowl', cat: 'com', photo: 'master-sai', pos: '38% 35%' },
-  { name: 'Suraksha', sub: 'Child Welfare', icon: 'shield', cat: 'com', photo: 'suraksha', pos: '65% 40%' },
-  { name: 'Smile', sub: 'Spreading Smiles', icon: 'star', cat: 'com', photo: 'campaign-girl', pos: '75% 35%' },
+  { name: 'Arogya', sub: 'Health for All', icon: 'pulse', cat: 'hea', photo: 'child-health', pos: '70% 40%' },
+  { name: 'Ekatha', sub: 'Unity', icon: 'people', cat: 'com', photo: null, soon: true },
   { name: 'Haritha', sub: 'Green India', icon: 'leaf', cat: 'env', photo: 'news-green-andhra' },
   { name: 'Jeeva', sub: 'For Animals', icon: 'paw', cat: 'env', photo: 'jeeva', pos: '30% 45%' },
-  { name: 'Sahaya', sub: 'Livelihood Initiative', icon: 'brief', cat: 'com', photo: 'news-stem' },
-  { name: 'Vikas', sub: 'Village Development', icon: 'huts', cat: 'com', photo: 'vikas-grandmother', pos: '50% 30%' },
-  { name: 'Vidya', sub: 'Support My School', icon: 'book', cat: 'edu', photo: 'ananya' },
-  { name: 'Naari', sub: 'Women Empowerment', icon: 'star', cat: 'com', photo: 'aashraya', pos: '33% 35%' },
   { name: 'Nyaya', sub: 'Justice for All', icon: 'shield', cat: 'com', photo: 'hero-reach', pos: '55% 50%' },
+  { name: 'Naari', sub: 'Women Empowerment', icon: 'star', cat: 'com', photo: 'aashraya', pos: '33% 35%' },
+  { name: 'Mukthi', sub: 'Freedom', icon: 'heart', cat: 'com', photo: null, soon: true },
+  { name: 'Suraksha', sub: 'Child Welfare', icon: 'shield', cat: 'com', photo: 'suraksha', pos: '65% 40%' },
+  { name: 'Sahaya', sub: 'Livelihood Initiative', icon: 'brief', cat: 'com', photo: 'news-stem' },
+  { name: 'Vidya', sub: 'Education for Every Child', icon: 'book', cat: 'edu', photo: 'ananya' },
+  { name: 'Vikas', sub: 'Village Development', icon: 'huts', cat: 'com', photo: 'vikas-grandmother', pos: '50% 30%' },
   { name: 'Yuva', sub: 'Youth Empowerment', icon: 'star', cat: 'edu', photo: 'yuva-kids', pos: '40% 40%' },
 ]
-
-/* ---------- the 4 programmes (their own section) ----------
-   Give Hope's card is written from its own section on the home page. */
-export const PROGRAMS: Init[] = [
-  { name: 'Life Saver', sub: 'CPR & Emergency Action', icon: 'heart', cat: 'hea', photo: 'hero-help', pos: '42% 50%' },
+export const PROGRAMMES: Init[] = [
+  { name: 'Aashraya', sub: 'Elder · Women · Child Care Village', icon: 'house', cat: 'com', photo: 'aashraya', pos: '33% 35%' },
+  { name: 'Ankur', sub: 'Autism · Down Syndrome · Speech', icon: 'sprout', cat: 'hea', photo: 'ankur', pos: '45% 40%' },
+  { name: 'Smile', sub: 'Spreading Smiles', icon: 'star', cat: 'com', photo: 'campaign-girl', pos: '75% 35%' },
+  { name: 'Rare', sub: 'Rare Conditions', icon: 'heart', cat: 'hea', photo: 'hands-together', pos: '70% 50%' },
+  { name: 'WISH', sub: 'Details coming soon', icon: 'star', cat: 'com', photo: null, soon: true },
+  { name: 'Support My School', sub: 'Better Schools for Children', icon: 'school', cat: 'edu', photo: 'digital-classroom' },
+]
+/** The concepts: ideas anyone can join or bring to their own street (their own section). */
+export const CONCEPTS: Init[] = [
   { name: 'Swachh Maan', sub: 'Clean · Caring · Conscious', icon: 'broom', cat: 'env', photo: 'swachh-kids' },
+  { name: 'Life Saver', sub: 'CPR & Emergency Action', icon: 'heart', cat: 'hea', photo: 'hero-help', pos: '42% 50%' },
   { name: 'Life Changer', sub: 'Honouring Change Makers', icon: 'award', cat: 'com', photo: 'hands-together', pos: '76% 50%' },
-  { name: 'Give Hope', sub: 'Crowdfunding by Change NGO', icon: 'star', cat: 'com', photo: 'wish-gift', pos: '30% 40%' },
+  { name: 'The WTR', sub: 'Clean Drinking Water for All', icon: 'drop', cat: 'hea', photo: 'wtr-water', pos: '40% 45%' },
+  { name: 'Social Passport', sub: 'A Digital Record of Volunteering & Impact', icon: 'idcard', cat: 'inn', photo: 'hero-reach', pos: '50% 50%' },
+  { name: 'Human Library', sub: 'Share Time, Share Knowledge', icon: 'chat', cat: 'edu', photo: 'passport-volunteer', pos: '64% 40%' },
 ]
 
 /* ---------- what each initiative does (shown when a card is opened) ----------
@@ -79,6 +89,10 @@ export const INIT_DESC: Record<string, string> = {
   'Smile': 'Small acts of joy, care and celebration for children and elders who need them most.',
   'Naari': 'Standing with women: skills, health, safety and the confidence to lead their families and communities.',
   'Nyaya': 'Justice within reach: legal awareness and help for people who could not otherwise afford it.',
+  'Ekatha': 'Ekatha means unity. Change NGO will share the details of this project here soon.',
+  'Mukthi': 'Mukthi means freedom. Change NGO will share the details of this project here soon.',
+  'WISH': 'Change NGO will share the details of this programme here soon.',
+  'Support My School': 'Helping village and government schools give children what they need to learn, from slates and books to digital classrooms.',
   'Give Hope': 'Change NGO’s crowdfunding platform, where people come together to support real people with real needs, for real change.',
   'Life Saver': 'Training people in CPR and emergency action, and running health check-ups and awareness for children, so more hands are ready when every second counts.',
   'Swachh Maan': 'A clean India begins with a clean mind and a caring heart. More than a cleanliness drive: a movement for responsible citizenship, inspired by Mahatma Gandhi.',
